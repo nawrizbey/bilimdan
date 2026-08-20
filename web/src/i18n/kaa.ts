@@ -338,4 +338,61 @@ export const kaa = {
     INVALID_LOCATION: 'Aymaq yamasa mektep tańlawında qátelik bar',
     INVALID_CREDENTIALS: 'Paydalanıwshı atı yamasa parol qáte',
   },
+
+  // Public landing page at "/" (logged-out visitors — jury members, school
+  // directors, journalists). The product name is never embedded inside these
+  // strings — components render APP_NAME from ../lib/brand separately, next
+  // to the translated text (see A1).
+  landing: {
+    navLogin: 'Kiriw',
+    heroBadge: 'Qaraqalpaqstan 5–6-klass oqıwshıları ushın',
+    heroTagline:
+      'Ana tilinde (qaraqalpaqsha) islewshi, ilimiy tiykarlanǵan qaytalaw sistema (SRS) hám oyın arqalı ingliz tili sózlerin úyretetuǵın platforma.',
+    ctaDemo: '👀 Demo sifatida kóriw',
+    ctaDemoLoading: 'Kirilmekte…',
+    ctaLogin: 'Kiriw →',
+    ctaDemoError: 'Demo akkauntqa kiriw ámelge aspadı. Birazdan qayta urınıp kóriń.',
+    heroChipSrs: 'SRS qaytalaw sisteması',
+    heroChipExercises: 'Kóp basqıshlı jattığıwlar',
+    heroChipGame: 'XP, seriya hám reyting',
+
+    problemEyebrow: 'Másele',
+    problemTitle: 'Nege ádettegi qollanbalar jetkilikli emes',
+    problemLangTitle: 'Til үstine til tosıgi',
+    problemLangBody:
+      'Dúnya júzilik qollanbalar qaraqalpaq tilin qollamaydı. Kóplegen oqıwshı ingliz tilin basqa bir shet tili arqalı úyreniwge májbúr boladı — bul úyreniwdi ádewir qıyınlastıradı.',
+    problemMethodTitle: 'Ilimiy tiykarlanǵan metodika joq',
+    problemMethodBody:
+      'Mektepte sóz jattaw dәptar-lugat usılında qaladı. Qaytalaw aralıǵın esaplaytuǵın sistema (SRS) qollanılmaǵanda, jattalǵan sózlerdiń úlken bólegi bir neshe hápte ishinde umıtıladı.',
+    problemTeacherTitle: 'Muǵallimde baqlaw quralı joq',
+    problemTeacherBody:
+      'Klasstaǵı hár bir oqıwshınıń qaysı sózdi biletuǵının, qaysısında qıynalatuǵının kóriwdiń texnikalıq múmkinshiligi joq — baha tek gezekli baqlaw jumısı arqalı qoyıladı.',
+
+    howEyebrow: 'Qalay isleydi',
+    howTitle: 'Úsh tiykarǵı bólek',
+    howSrsTitle: 'SRS qaytalaw dvigateli',
+    howSrsBody:
+      'Hár bir sóz oqıwshınıń jeke umıtıw iymegine qaray dәl kerekli waqıtta qayta kórsetiledi — sóz aqılda uzaqraq saqlanadı.',
+    howExercisesTitle: 'Kóp basqıshlı jattığıwlar',
+    howExercisesBody:
+      'Hár bir sóz birneshe qádem arqalı ótiledi — tanısıwdan baslap, jazıp kóriwge shekem:',
+    howGameTitle: 'Oyınlastırıw',
+    howGameBody:
+      'XP ballar, kúnlik seriya (streak) hám reyting — 10–12 jastaǵı oqıwshı ushın hár kúni qaytadan kirgi keletuǵın sebep.',
+
+    teacherEyebrow: 'Muǵallimler ushın',
+    teacherTitle: 'Klassıńızdı real waqıtta kóriń',
+    teacherBody:
+      'Muǵallim óziniń klassın jaratadı, oqıwshılar bir qosılıw kodı arqalı qosıladı. Sonnan keyin hár bir oqıwshınıń bilgen sózleri, XP-si, seriyası hám eń qıyın kórgen sózleri bir bette kórinedi.',
+    teacherMockTitle: 'Klass tizimi',
+    teacherMockCol1: 'Atı',
+    teacherMockCol2: 'Bilgen sózler',
+    teacherMockCol3: 'XP',
+    teacherMockCol4: 'Seriya',
+    teacherCta: 'Mektebińiz ushın',
+
+    footerTagline: 'Qaraqalpaqstan mektepleri ushın jaratılmaqta.',
+    footerContactPrefix: 'Mektep-hamkorlıq boyınsha baylanıs:',
+    footerRights: 'Barlıq huqıqlar qorǵalǵan.',
+  },
 };
