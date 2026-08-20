@@ -81,6 +81,7 @@ model User {
   dailyQuestProgress DailyQuestProgress[]
   teacherClasses    Class[]       @relation("TeacherClasses")
   classMemberships  ClassMember[]
+  activityDays      ActivityDay[]
 
   @@index([districtId, xp])
   @@index([regionId, xp])
@@ -276,6 +277,33 @@ model UserBadge {
   badge Badge @relation(fields: [badgeId], references: [id])
 
   @@unique([userId, badgeId])
+}
+
+// One row per (user, day) — the aggregate usage record the analytics API
+// (TASK.md C1) reads. Upserted at the DB chokepoints that already write on
+// every graded event (learn /answer, /session-complete, quiz/listen
+// /answer, battle match end) rather than from a dedicated client heartbeat,
+// so there is no extra request per event. `dateKey` is 'YYYY-MM-DD' in
+// Uzbekistan local time — the same `uzDateKey` shift `DailyQuestProgress`
+// uses (server/src/lib/quests.ts), so the two tables roll over at the same
+// local midnight. `activeMs` is derived from real timings already collected
+// (per-answer `responseMs` for the learn module; the existing per-question
+// minute heuristic for quiz/listen/battle) — never a client-reported
+// duration. See server/src/lib/activity.ts for the write path and
+// server/src/routes/admin.ts (`GET /api/admin/metrics`) for the read path.
+model ActivityDay {
+  id           Int    @id @default(autoincrement())
+  userId       Int
+  dateKey      String
+  activeMs     Int    @default(0)
+  sessionCount Int    @default(0)
+  answerCount  Int    @default(0)
+  newWordCount Int    @default(0)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, dateKey])
+  @@index([dateKey])
 }
 
 enum BattleMatchStatus {

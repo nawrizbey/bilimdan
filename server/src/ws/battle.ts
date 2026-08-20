@@ -4,6 +4,7 @@ import { URL } from 'node:url';
 import { prisma } from '../db';
 import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
+import { recordActivity } from '../lib/activity';
 
 const QUESTION_SECONDS = 10;
 const MATCH_START_DELAY_MS = 3000;
@@ -305,6 +306,9 @@ async function endMatch(match: ActiveMatch, abandonedBy?: number) {
       xpGain: xpAwarded,
       extra: { [counterField]: { increment: 1 } },
     });
+    // Usage analytics (TASK.md C1) — a completed match is this module's
+    // session boundary, mirroring learn's /session-complete.
+    await recordActivity(p.userId, { sessionCount: 1 });
     send(p, {
       type: 'match:end',
       winnerId,
@@ -400,6 +404,9 @@ function handleAnswerSubmit(conn: Connection, data: { qIndex?: number; choice?: 
 
   match.answered[conn.userId] = data.choice;
   void awardProgress(conn.userId, { minutes: QUESTION_MINUTES });
+  // Usage analytics (TASK.md C1) — same QUESTION_MINUTES heuristic already
+  // used above for goal-minutes, not a new timing measurement.
+  void recordActivity(conn.userId, { answerCount: 1, activeMs: QUESTION_MINUTES * 60_000 });
 
   const [p1, p2] = match.players;
   if (match.answered[p1.userId] !== undefined && match.answered[p2.userId] !== undefined) {

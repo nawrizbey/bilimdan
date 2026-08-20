@@ -9,6 +9,7 @@ import { badRequest, notFound } from '../lib/errors';
 import { initialSrsState, nextLevel, reviewWord, type SrsState } from '../lib/srs';
 import { gradeTypedAnswer } from '../lib/typing';
 import { recordBlockCompleted, recordCorrectAnswer, recordNewWordLearned } from '../lib/quests';
+import { recordActivity } from '../lib/activity';
 import {
   blockProgressMapKey,
   buildBlockQueue,
@@ -445,6 +446,11 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
       data: { answered: [...answered, entry] },
     });
 
+    // Usage analytics (TASK.md C1) — one upsert per real answer, no new
+    // request. activeMs comes straight from the response timing already
+    // collected for this event, never a client heartbeat.
+    await recordActivity(userId, { answerCount: 1, activeMs: entry.responseMs, newWordCount: newlyKnown ? 1 : 0 }, now);
+
     res.json({ level, due: srs.due, correct, correctIndex: storedItem.correctIndex, almost });
   } catch (err) {
     next(err);
@@ -555,6 +561,10 @@ learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async 
       where: { id: sessionIdNum },
       data: { completedAt: new Date(), xpAwarded: xpGain },
     });
+
+    // Usage analytics (TASK.md C1) — a completed session is the one place we
+    // have a genuine session boundary; count it once here.
+    await recordActivity(userId, { sessionCount: 1 });
 
     res.json({ user, xpGained: xpGain, correctCount, itemsTotal, newWordsLearned });
   } catch (err) {
