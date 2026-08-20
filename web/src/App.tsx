@@ -6,6 +6,7 @@ import { RequireTeacher } from './components/RequireTeacher';
 import { RouteLoader } from './components/RouteLoader';
 import { useAppStore } from './store/useAppStore';
 
+const LandingScreen = lazy(() => import('./screens/LandingScreen').then((m) => ({ default: m.LandingScreen })));
 const LoginScreen = lazy(() => import('./screens/LoginScreen').then((m) => ({ default: m.LoginScreen })));
 const SignupScreen = lazy(() => import('./screens/SignupScreen').then((m) => ({ default: m.SignupScreen })));
 const DashboardScreen = lazy(() => import('./screens/DashboardScreen').then((m) => ({ default: m.DashboardScreen })));
@@ -32,6 +33,7 @@ function App() {
   return (
     <Suspense fallback={<RouteLoader />}>
       <Routes>
+        <Route path="/" element={<LandingScreen />} />
         <Route path="/login" element={<LoginScreen />} />
         <Route path="/signup" element={<SignupScreen />} />
         <Route
@@ -65,7 +67,7 @@ function App() {
           <Route path="settings" element={<SettingsScreen />} />
         </Route>
         <Route path="/admin/*" element={<AdminApp />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   );
