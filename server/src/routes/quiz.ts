@@ -3,6 +3,7 @@ import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { rateLimit } from '../middleware/rateLimit';
 import { awardProgress } from '../lib/progress';
+import { recordActivity } from '../lib/activity';
 import { badRequest, notFound } from '../lib/errors';
 
 export const quizRouter = Router();
@@ -37,6 +38,10 @@ quizRouter.post('/answer', requireAuth, rateLimit(30, 60_000), async (req, res, 
       minutes: QUESTION_MINUTES,
       xpGain: correct ? QUIZ_CORRECT_XP : 0,
     });
+    // Usage analytics (TASK.md C1) — quiz has no per-question responseMs, so
+    // activeMs reuses the same QUESTION_MINUTES heuristic already used for
+    // goal-minutes above, not a new client-timed measurement.
+    await recordActivity(req.userId!, { answerCount: 1, activeMs: QUESTION_MINUTES * 60_000 });
 
     res.json({ correct, user });
   } catch (err) {

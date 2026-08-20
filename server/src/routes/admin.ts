@@ -1,6 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '../db';
 import { badRequest, notFound } from '../lib/errors';
+import { computeAdminMetrics, resolveRange } from '../lib/metrics';
 
 export const adminRouter = Router();
 
@@ -44,6 +45,29 @@ adminRouter.get('/stats', async (_req, res, next) => {
       unitCount,
       questionCount: { quiz: quizCount, battle: battleCount, listen: listenCount },
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * TASK.md C1 — real usage metrics for the PTA 2026 application (§8 DAU/avg
+ * session/words-learned, §9's weekly-retention >= 40% KPI). Reads exclusively
+ * from `ActivityDay` (upserted inline at the learn/quiz/listen/battle
+ * chokepoints — see server/src/lib/activity.ts) plus exact `LearnSession`/
+ * `BattleMatch` timestamps for session duration. Demo/seed accounts
+ * (`demo_` username prefix) are excluded from every figure below — see
+ * server/src/lib/metrics.ts's module docstring and working agreement #6 in
+ * TASK.md. `ActivityDay` history predating the C1 migration (2026-08-20) is
+ * a backfilled APPROXIMATION, not a real-time measurement — see
+ * `meta.historicalDataCaveat` in the response and
+ * server/src/backfillActivityDay.ts.
+ */
+adminRouter.get('/metrics', async (req, res, next) => {
+  try {
+    const range = resolveRange(req.query.from, req.query.to);
+    const metrics = await computeAdminMetrics(range);
+    res.json(metrics);
   } catch (err) {
     next(err);
   }
