@@ -1,7 +1,7 @@
-# Handoff: Bilimdon — 5–6-sinf ingliz tili so'z o'rganish platformasi
+# Handoff: Bilimdan — 5–6-sinf ingliz tili so'z o'rganish platformasi
 
 ## Overview
-**Bilimdon** — O'zbekiston 5–6-sinf o'quvchilari uchun ingliz tili so'zlarini
+**Bilimdan** — O'zbekiston 5–6-sinf o'quvchilari uchun ingliz tili so'zlarini
 o'yin (gamifikatsiya) orqali yodlashga mo'ljallangan veb-platforma. Kuniga ~30
 daqiqa mashg'ulotga moslangan. Asosiy funksiyalar: flashcard so'z o'rganish,
 mikrofon orqali talaffuz mashqi, naushnik orqali tinglab tushunish, jonli batl
@@ -87,7 +87,7 @@ content) qismlariga bo'linadi. Holat `screen` o'zgaruvchisi orqali boshqariladi.
 - **Maqsad:** Hisobga kirish.
 - **Layout:** ekran ikkiga bo'lingan. Chap (flex:1) — yashil gradient panel
   (`#22C55E→#16A34A→#15803D`), mascot (suzuvchi to'tiqush SVG), brend nomi
-  "Bilimdon" (44px Baloo 2), 3 ta xususiyat ro'yxati (🎙️/⚔️/🏆). O'ng (480px)
+  "Bilimdan" (44px Baloo 2), 3 ta xususiyat ro'yxati (🎙️/⚔️/🏆). O'ng (480px)
   — oq forma: foydalanuvchi nomi, parol inputlari, "Eslab qolish", "Parolni
   unutdingizmi?", **Kirish** tugmasi (yashil), **Demo sifatida ko'rish**
   tugmasi, "Ro'yxatdan o'ting" havolasi.

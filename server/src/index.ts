@@ -66,5 +66,5 @@ const server = http.createServer(app);
 setupBattleWebSocket(server);
 
 server.listen(port, () => {
-  console.log(`Bilimdon API listening on http://localhost:${port}`);
+  console.log(`Bilimdan API listening on http://localhost:${port}`);
 });

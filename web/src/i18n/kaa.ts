@@ -1,6 +1,11 @@
 // Karakalpak (Qaraqalpaq tili) UI strings. This is the only locale wired up right
 // now (see ./index.ts) — adding Uzbek later means writing a uz.ts with the same
 // key shape and registering it as a second resource + a language switcher.
+//
+// The product name is NOT a translatable string — it comes from ../lib/brand so
+// every locale renders the same brand.
+import { APP_NAME } from '../lib/brand';
+
 export const kaa = {
   common: {
     cancel: 'Biykarlaw',
@@ -11,7 +16,7 @@ export const kaa = {
     home: 'Bas bet',
     submitting: 'Kútiń…',
     networkError: 'Tarmaqqa qosılıwda qátelik. Qayta urınıp kóriń.',
-    appName: 'Bilimdon',
+    appName: APP_NAME,
     minutes: 'minut',
     words: 'sóz',
     you: '(siz)',
@@ -273,7 +278,7 @@ export const kaa = {
 
   login: {
     appTagline: 'Sóz úyreniw platforması',
-    heroTitle: 'Bilimdon',
+    heroTitle: APP_NAME,
     heroSubtitle: "5–6-klass oqıwshıları ushın ingliz tili sózlerin oyın arqalı úyreniw platforması",
     featureMic: 'Mikrofon arqalı aytılıw jattıǵıwı',
     featureBattle: 'Dostlar menen janlı atıspa oyınları',

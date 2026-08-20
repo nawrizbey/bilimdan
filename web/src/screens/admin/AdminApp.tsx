@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Routes, Route, Navigate, NavLink, useLocation } from 'react-router-dom';
 import { AdminLogin } from './AdminLogin';
+import { APP_NAME } from '../../lib/brand';
 import { AdminStats } from './AdminStats';
 import { AdminUnits } from './AdminUnits';
 import { AdminQuestions } from './AdminQuestions';
@@ -26,7 +27,7 @@ function AdminLayout({ onLogout }: { onLogout: () => void }) {
       {/* Sidebar */}
       <aside className="w-52 bg-slate-800 flex-none flex flex-col">
         <div className="px-5 py-5 border-b border-slate-700">
-          <span className="text-white font-bold text-base">Bilimdon Admin</span>
+          <span className="text-white font-bold text-base">{APP_NAME} Admin</span>
         </div>
         <nav className="flex-1 py-4 flex flex-col gap-1 px-2">
           {NAV.map((item) => {
