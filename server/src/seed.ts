@@ -20,6 +20,10 @@ interface UnitContent {
   title: string;
   order: number;
   emoji: string;
+  // TASK.md D2 — real, verified textbook citation (extracted from the book's own
+  // Contents page, not guessed), not stored in the DB — a content-file-only audit
+  // trail so the "DTS/textbook-aligned" claim is checkable by anyone.
+  source?: { book: string; unit: number; page: number };
   words?: { en: string; ipa: string; kaa: string; uz?: string | null; ru?: string | null; example: string; emoji: string }[];
 }
 interface McqQuestion {
