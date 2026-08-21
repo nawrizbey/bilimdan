@@ -156,6 +156,15 @@ export const uz: DeepStringRecord<typeof kaa> = {
     rosterEmpty: "Bu sinfda hali o'quvchi yo'q",
     hardWordsTitle: "Qiyin so'zlar (sinf bo'yicha)",
     hardWordsEmpty: "Qiyin so'z topilmadi",
+    // TASK.md B4 — at-risk signal. Neutral, actionable wording only; never "weak"/"bad".
+    riskPanelTitle: "💛 Yordam kerak",
+    riskPanelEmpty: "Hozircha yordam kerak bo'lgan o'quvchi yo'q — hammasi yaxshi! 🎉",
+    riskFilterToggle: "Faqat e'tibor talab qiluvchilarni ko'rsatish",
+    riskInactive: "Ancha vaqtdan beri faol emas",
+    riskStruggling: 'Mashqlarda qiynalyapti',
+    riskBehind: 'Sinfdan orqada qolyapti',
+    riskStreakBroken: 'Seriyasi yaqinda uzildi',
+    riskDotAria: "E'tibor darajasi: {{level}}",
   },
 
   quiz: {

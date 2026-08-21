@@ -153,6 +153,15 @@ export const kaa = {
     rosterEmpty: 'Bul klasta hali oqıwshı joq',
     hardWordsTitle: 'Qıyın sózler (klass boyınsha)',
     hardWordsEmpty: 'Qıyın sóz tabılmadı',
+    // TASK.md B4 — at-risk signal. Neutral, actionable wording only; never "weak"/"bad".
+    riskPanelTitle: '💛 Kewil bóliw kerek',
+    riskPanelEmpty: 'Házirshe kewil bóliw kerek oqıwshı joq — barlıǵı jaqsı! 🎉',
+    riskFilterToggle: 'Tek itibar kerek bolǵanlardı kórsetiw',
+    riskInactive: 'Kópten beri belsendi emes',
+    riskStruggling: 'Jattığıwlarda qıynalıp atır',
+    riskBehind: 'Klasstan artta qalıp atır',
+    riskStreakBroken: 'Seriyası jaqında úzildi',
+    riskDotAria: 'Itibar dárejesi: {{level}}',
   },
 
   quiz: {

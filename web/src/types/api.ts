@@ -214,6 +214,14 @@ export interface TeacherClass {
   createdAt: string;
 }
 
+// TASK.md B4. Never exposed on any student-facing endpoint — teacher-only.
+export type RiskFlag = 'inactive' | 'struggling' | 'behind' | 'streakBroken';
+export type RiskLevel = 'none' | 'watch' | 'high';
+export interface StudentRisk {
+  flags: RiskFlag[];
+  level: RiskLevel;
+}
+
 export interface ClassRosterEntry {
   userId: number;
   fullName: string;
@@ -222,6 +230,7 @@ export interface ClassRosterEntry {
   streak: number;
   lastActiveDate: string | null;
   blocksThisWeek: number;
+  risk: StudentRisk;
 }
 
 export interface HardWordAggregate {
