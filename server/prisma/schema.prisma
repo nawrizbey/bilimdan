@@ -144,6 +144,25 @@ model Word {
   order    Int
   unit     Unit               @relation(fields: [unitId], references: [id])
   progress UserWordProgress[]
+  examples WordExample[]
+}
+
+// TASK.md D1 — Claude-generated example sentences, cached per (wordId,
+// level, lang) so the API is called at most once per combination that ever
+// gets requested, then reused by every student forever. `sentences` is a
+// fixed-shape JSON array (2 entries, each {en, gloss}) rather than a second
+// table since it's never queried by its contents, only read back whole.
+model WordExample {
+  id        Int      @id @default(autoincrement())
+  wordId    Int
+  level     Int
+  lang      String // 'kaa' | 'uz' — the gloss language, mirrors User.uiLang
+  sentences Json
+  createdAt DateTime @default(now())
+
+  word Word @relation(fields: [wordId], references: [id])
+
+  @@unique([wordId, level, lang])
 }
 
 model UserWordProgress {

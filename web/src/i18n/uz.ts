@@ -233,6 +233,9 @@ export const uz: DeepStringRecord<typeof kaa> = {
     unitComplete: 'Tugallandi',
     continue: 'Davom etish →',
     gotIt: 'Tushundim →',
+    // TASK.md D1 — AI example sentences, hides itself with no server key.
+    aiExampleBtn: '✨ Boshqa misol',
+    aiExampleLoading: 'Yaratilmoqda…',
     check: 'Tekshirish',
     correct: "To'g'ri! ✓",
     almostCorrect: "Deyarli to'g'ri! Yozilishini tekshiring: {{answer}}",

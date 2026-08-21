@@ -17,6 +17,7 @@ import { adminRouter } from './routes/admin';
 import { questsRouter } from './routes/quests';
 import { teacherRouter } from './routes/teacher';
 import { schoolRouter } from './routes/school';
+import { aiRouter } from './routes/ai';
 import { classesRouter } from './routes/classes';
 import { setupBattleWebSocket } from './ws/battle';
 import { AppError } from './lib/errors';
@@ -51,6 +52,7 @@ app.use('/api/admin', adminRouter);
 app.use('/api/quests', questsRouter);
 app.use('/api/teacher', teacherRouter);
 app.use('/api/school', schoolRouter);
+app.use('/api/ai', aiRouter);
 app.use('/api/classes', classesRouter);
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {

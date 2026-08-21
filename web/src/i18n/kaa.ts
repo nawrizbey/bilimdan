@@ -230,6 +230,9 @@ export const kaa = {
     unitComplete: 'Tamamlandı',
     continue: 'Dawam etiw →',
     gotIt: 'Túsindim →',
+    // TASK.md D1 — AI example sentences, hides itself with no server key.
+    aiExampleBtn: '✨ Basqa mısal',
+    aiExampleLoading: 'Jasalmakta…',
     check: 'Tekseriw',
     correct: 'Durıs! ✓',
     almostCorrect: 'Payıtları durıs! Jazılıwın tekserıń: {{answer}}',

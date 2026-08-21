@@ -233,6 +233,18 @@ export interface ClassRosterEntry {
   risk: StudentRisk;
 }
 
+// --- AI example sentences (TASK.md D1, hides itself with no server key) ---
+
+export interface AiExampleSentence {
+  en: string;
+  gloss: string;
+}
+
+export interface AiExampleResponse {
+  examples: AiExampleSentence[];
+  source: 'ai' | 'cache' | 'fallback';
+}
+
 export interface HardWordAggregate {
   wordId: number;
   en: string;
