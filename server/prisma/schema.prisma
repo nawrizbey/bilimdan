@@ -133,7 +133,9 @@ model Word {
   unitId   Int
   en       String
   ipa      String
-  uz       String
+  kaa      String // Karakalpak (the app's primary UI language). Was misleadingly named `uz` — see TASK.md B2.
+  uz       String? // Uzbek — nullable: filled for the current 179-word corpus, not guaranteed for future content.
+  ru       String? // Russian — nullable, unfilled for now (see TASK.md B1 decision #4). A future content pass, not a blocker.
   example  String
   emoji    String
   order    Int
@@ -231,6 +233,9 @@ model QuizQuestion {
   options      String[]
   correctIndex Int
   order        Int
+  lang         String   @default("kaa") // TASK.md B2 — 'kaa' | 'uz'. Listen has no lang column: it's all-English by design (see wordText.ts).
+
+  @@index([lang])
 }
 
 model ListenQuestion {
@@ -247,6 +252,9 @@ model BattleQuestion {
   options      String[]
   correctIndex Int
   order        Int
+  lang         String   @default("kaa") // TASK.md B2 — 'kaa' | 'uz'.
+
+  @@index([lang])
 }
 
 enum BadgeCriteriaType {

@@ -13,7 +13,8 @@ interface Word {
   id: number;
   en: string;
   ipa: string;
-  uz: string;
+  kaa: string;
+  uz?: string | null;
   example: string;
   emoji: string;
   order: number;
@@ -37,7 +38,7 @@ export function AdminUnits() {
   // Add word form
   const [wEn, setWEn] = useState('');
   const [wIpa, setWIpa] = useState('');
-  const [wUz, setWUz] = useState('');
+  const [wKaa, setWKaa] = useState('');
   const [wExample, setWExample] = useState('');
   const [wEmoji, setWEmoji] = useState('');
   const [addingWord, setAddingWord] = useState(false);
@@ -115,15 +116,15 @@ export function AdminUnits() {
 
   async function addWord() {
     setWordError('');
-    if (!wEn.trim() || !wUz.trim()) { setWordError('English and translation required'); return; }
+    if (!wEn.trim() || !wKaa.trim()) { setWordError('English and translation required'); return; }
     if (selectedUnitId == null) return;
     setAddingWord(true);
     try {
       await adminFetch(`/units/${selectedUnitId}/words`, {
         method: 'POST',
-        body: JSON.stringify({ en: wEn.trim(), ipa: wIpa.trim(), uz: wUz.trim(), example: wExample.trim(), emoji: wEmoji.trim() || '📝' }),
+        body: JSON.stringify({ en: wEn.trim(), ipa: wIpa.trim(), kaa: wKaa.trim(), example: wExample.trim(), emoji: wEmoji.trim() || '📝' }),
       });
-      setWEn(''); setWIpa(''); setWUz(''); setWExample(''); setWEmoji('');
+      setWEn(''); setWIpa(''); setWKaa(''); setWExample(''); setWEmoji('');
       void fetchWords(selectedUnitId);
     } catch {
       setWordError('Failed to add word');
@@ -228,7 +229,7 @@ export function AdminUnits() {
             <div className="grid grid-cols-2 gap-2 mb-2">
               <input className="border border-slate-300 rounded px-3 py-2 text-sm" placeholder="English (en)" value={wEn} onChange={(e) => setWEn(e.target.value)} />
               <input className="border border-slate-300 rounded px-3 py-2 text-sm" placeholder="IPA (optional)" value={wIpa} onChange={(e) => setWIpa(e.target.value)} />
-              <input className="border border-slate-300 rounded px-3 py-2 text-sm" placeholder="Translation (uz/kaa)" value={wUz} onChange={(e) => setWUz(e.target.value)} />
+              <input className="border border-slate-300 rounded px-3 py-2 text-sm" placeholder="Translation (kaa)" value={wKaa} onChange={(e) => setWKaa(e.target.value)} />
               <input className="border border-slate-300 rounded px-3 py-2 text-sm" placeholder="Emoji (optional)" value={wEmoji} onChange={(e) => setWEmoji(e.target.value)} />
               <input className="border border-slate-300 rounded px-3 py-2 text-sm col-span-2" placeholder="Example sentence (optional)" value={wExample} onChange={(e) => setWExample(e.target.value)} />
             </div>
@@ -261,7 +262,7 @@ export function AdminUnits() {
                     <tr key={w.id} className="border-b border-slate-100 hover:bg-slate-50">
                       <td className="px-4 py-3 font-medium">{w.emoji} {w.en}</td>
                       <td className="px-4 py-3 text-slate-400 font-mono text-xs">{w.ipa}</td>
-                      <td className="px-4 py-3 text-slate-600">{w.uz}</td>
+                      <td className="px-4 py-3 text-slate-600">{w.kaa}</td>
                       <td className="px-4 py-3 text-slate-400 text-xs max-w-xs truncate">{w.example}</td>
                       <td className="px-4 py-3 text-right">
                         <button

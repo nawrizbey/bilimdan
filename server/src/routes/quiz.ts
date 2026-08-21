@@ -5,6 +5,7 @@ import { rateLimit } from '../middleware/rateLimit';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
 import { badRequest, notFound } from '../lib/errors';
+import { parseWordLang } from '../lib/wordText';
 
 export const quizRouter = Router();
 
@@ -13,9 +14,10 @@ const QUIZ_CORRECT_XP = 15;
 
 const QUIZ_COUNT = 10;
 
-quizRouter.get('/', requireAuth, async (_req, res, next) => {
+quizRouter.get('/', requireAuth, async (req, res, next) => {
   try {
-    const all = await prisma.quizQuestion.findMany();
+    const lang = parseWordLang(req.query.lang);
+    const all = await prisma.quizQuestion.findMany({ where: { lang } });
     // Shuffle on every request so each quiz session has a different order.
     const questions = all.sort(() => Math.random() - 0.5).slice(0, QUIZ_COUNT);
     res.json({ questions });

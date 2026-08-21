@@ -20,7 +20,7 @@ interface UnitContent {
   title: string;
   order: number;
   emoji: string;
-  words?: { en: string; ipa: string; uz: string; example: string; emoji: string }[];
+  words?: { en: string; ipa: string; kaa: string; uz?: string | null; ru?: string | null; example: string; emoji: string }[];
 }
 interface McqQuestion {
   question: string;
@@ -224,15 +224,25 @@ const UNITS = loadContent<UnitContent[]>('units.json');
 
 // Mirrors the Learn flow's Test phase format ("X" sóziniń awdarması qaysı?) for
 // pedagogical consistency, rather than the old mixed-English clue format.
-const QUIZ_QUESTIONS = loadContent<McqQuestion[]>('quiz.json');
+// quiz-uz.json/battle-uz.json (TASK.md B2) are a structural mirror of these —
+// same target word, same distractor set, same correctIndex, options/question
+// substituted through each word's `uz` translation — so the two languages
+// stay pedagogically equivalent. The "X sóziniń awdarması qaysı?" /
+// "X inglizshede qalay aytıladı?" prompt phrasing itself stays Karakalpak in
+// both files for now — that's UI chrome, not word content, and is B1's job.
+const QUIZ_QUESTIONS_KAA = loadContent<McqQuestion[]>('quiz.json');
+const QUIZ_QUESTIONS_UZ = loadContent<McqQuestion[]>('quiz-uz.json');
 
 // Tests recognizing similar-sounding ENGLISH words from a spoken English
 // sentence — intentionally stays English end-to-end, that's the point of the
-// exercise. (Currently orphaned: the standalone Listen screen was removed from
-// the frontend nav, but the route/data are kept — see web session notes.)
+// exercise. No lang split needed: the content is already language-neutral
+// (identical under kaa or uz UI). (Currently orphaned: the standalone Listen
+// screen was removed from the frontend nav, but the route/data are kept —
+// see web session notes.)
 const LISTEN_QUESTIONS = loadContent<ListenQuestionContent[]>('listen.json');
 
-const BATTLE_QUESTIONS = loadContent<McqQuestion[]>('battle.json');
+const BATTLE_QUESTIONS_KAA = loadContent<McqQuestion[]>('battle.json');
+const BATTLE_QUESTIONS_UZ = loadContent<McqQuestion[]>('battle-uz.json');
 
 const BADGES: { key: string; title: string; desc: string; emoji: string; criteriaType: 'STREAK_GTE' | 'WORDS_KNOWN_GTE' | 'BATTLE_WINS_GTE' | 'SPEAK_ATTEMPTS_GTE'; criteriaValue: number }[] = [
   { key: 'olovli_start', title: 'Otlı baslaw', desc: '7 kún izbe-iz', emoji: '🔥', criteriaType: 'STREAK_GTE', criteriaValue: 7 },
@@ -315,7 +325,17 @@ async function main() {
       const createdUnit = await prisma.unit.create({ data: { title: unit.title, order: unit.order, emoji: unit.emoji } });
       if (unit.words) {
         await prisma.word.createMany({
-          data: unit.words.map((w, i) => ({ unitId: createdUnit.id, en: w.en, ipa: w.ipa, uz: w.uz, example: w.example, emoji: w.emoji, order: i })),
+          data: unit.words.map((w, i) => ({
+            unitId: createdUnit.id,
+            en: w.en,
+            ipa: w.ipa,
+            kaa: w.kaa,
+            uz: w.uz ?? null,
+            ru: w.ru ?? null,
+            example: w.example,
+            emoji: w.emoji,
+            order: i,
+          })),
         });
       }
     }
@@ -328,11 +348,21 @@ async function main() {
   // the simplest way to keep translated content in sync.
   console.log('Seeding quiz/listen/battle questions...');
   await prisma.quizQuestion.deleteMany({});
-  await prisma.quizQuestion.createMany({ data: QUIZ_QUESTIONS.map((q, i) => ({ ...q, order: i })) });
+  await prisma.quizQuestion.createMany({
+    data: [
+      ...QUIZ_QUESTIONS_KAA.map((q, i) => ({ ...q, order: i, lang: 'kaa' })),
+      ...QUIZ_QUESTIONS_UZ.map((q, i) => ({ ...q, order: i, lang: 'uz' })),
+    ],
+  });
   await prisma.listenQuestion.deleteMany({});
   await prisma.listenQuestion.createMany({ data: LISTEN_QUESTIONS.map((q, i) => ({ ...q, order: i })) });
   await prisma.battleQuestion.deleteMany({});
-  await prisma.battleQuestion.createMany({ data: BATTLE_QUESTIONS.map((q, i) => ({ ...q, order: i })) });
+  await prisma.battleQuestion.createMany({
+    data: [
+      ...BATTLE_QUESTIONS_KAA.map((q, i) => ({ ...q, order: i, lang: 'kaa' })),
+      ...BATTLE_QUESTIONS_UZ.map((q, i) => ({ ...q, order: i, lang: 'uz' })),
+    ],
+  });
 
   console.log('Seeding badges...');
   for (const badge of BADGES) {

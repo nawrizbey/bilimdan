@@ -10,6 +10,7 @@ import { initialSrsState, nextLevel, reviewWord, type SrsState } from '../lib/sr
 import { gradeTypedAnswer } from '../lib/typing';
 import { recordBlockCompleted, recordCorrectAnswer, recordNewWordLearned } from '../lib/quests';
 import { recordActivity } from '../lib/activity';
+import { parseWordLang, resolveWordText, type WordLang } from '../lib/wordText';
 import {
   blockProgressMapKey,
   buildBlockQueue,
@@ -42,7 +43,7 @@ const XP_TABLE: Record<string, number> = {
   speak: 3,
 };
 
-type WordRow = { id: number; unitId: number; en: string; ipa: string; uz: string; example: string; emoji: string };
+type WordRow = { id: number; unitId: number; en: string; ipa: string; kaa: string; uz: string | null; example: string; emoji: string };
 type AnsweredEntry = { wordId: number; exercise: string; correct: boolean; responseMs: number; newlyKnown: boolean };
 
 /** What actually gets persisted in `LearnSession.items` — includes the
@@ -57,26 +58,31 @@ const MCQ_EXERCISES = new Set(['mcq_en2kaa', 'mcq_kaa2en', 'listen_pick', 'fill_
 const TYPO_TOLERANT_EXERCISES = new Set(['type_en', 'dictation']);
 const EXACT_TYPING_EXERCISES = new Set(['letter_tiles']);
 
-function publicWord(w: WordRow) {
-  return { id: w.id, en: w.en, ipa: w.ipa, kaa: w.uz, example: w.example, emoji: w.emoji };
+// The response key stays `kaa` regardless of `lang` — B1 (TASK.md) is what
+// eventually gives the client a language-neutral field name plus a
+// persisted per-user preference; until then this is the minimal-diff shape
+// that keeps every existing (no `?lang=`) caller byte-identical while still
+// letting `?lang=uz` swap in the Uzbek text underneath the same key.
+function publicWord(w: WordRow, lang: WordLang) {
+  return { id: w.id, en: w.en, ipa: w.ipa, kaa: resolveWordText(w, lang), example: w.example, emoji: w.emoji };
 }
 
 /** Computes options + the correct answer index for MCQ-family items. This is
  * the answer key — it must never be sent to the client before grading. */
-function buildStoredItems(items: QueueItem[], allWords: WordRow[]): StoredItem[] {
+function buildStoredItems(items: QueueItem[], allWords: WordRow[], lang: WordLang): StoredItem[] {
   const byId = new Map(allWords.map((w) => [w.id, w]));
   return items.map((item) => {
     const word = byId.get(item.wordId)!;
     const unitWords = allWords.filter((w) => w.unitId === word.unitId);
     switch (item.exercise) {
       case 'mcq_en2kaa': {
-        const { options, correctIndex } = buildOptions(word, unitWords, allWords, 'uz');
+        const { options, correctIndex } = buildOptions(word, unitWords, allWords, (w) => resolveWordText(w, lang));
         return { wordId: item.wordId, exercise: item.exercise, options, correctIndex };
       }
       case 'mcq_kaa2en':
       case 'listen_pick':
       case 'fill_blank': {
-        const { options, correctIndex } = buildOptions(word, unitWords, allWords, 'en');
+        const { options, correctIndex } = buildOptions(word, unitWords, allWords, (w) => w.en);
         return { wordId: item.wordId, exercise: item.exercise, options, correctIndex };
       }
       default:
@@ -88,11 +94,11 @@ function buildStoredItems(items: QueueItem[], allWords: WordRow[]): StoredItem[]
 /** Formats stored items for the client: attaches the word payload and keeps
  * `options` (needed to render the choices), but strips `correctIndex` — the
  * server alone knows the answer key until `/answer` grades an attempt. */
-function toPublicItems(storedItems: StoredItem[], allWords: WordRow[]) {
+function toPublicItems(storedItems: StoredItem[], allWords: WordRow[], lang: WordLang) {
   const byId = new Map(allWords.map((w) => [w.id, w]));
   return storedItems.map((item) => {
     const word = byId.get(item.wordId)!;
-    return { wordId: item.wordId, exercise: item.exercise, word: publicWord(word), options: item.options };
+    return { wordId: item.wordId, exercise: item.exercise, word: publicWord(word, lang), options: item.options };
   });
 }
 
@@ -167,6 +173,13 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
   try {
     const userId = req.userId!;
     const now = new Date();
+    // `?lang=` only affects how words are DISPLAYED (and, for mcq_en2kaa, which
+    // language the 4 options are drawn in) — baked into `storedItems` once here
+    // and persisted, so a resumed session keeps showing what it started with
+    // regardless of the `lang` on a later /session-active call. No real client
+    // sends this yet (B1 wires up the switcher); it defaults to `kaa`, today's
+    // only behavior.
+    const lang = parseWordLang(req.query.lang);
     const { type } = req.body ?? {};
     if (type !== 'lesson' && type !== 'review' && type !== 'hard') throw badRequest("Sessiya túri qáte");
 
@@ -195,7 +208,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
 
       const items = buildBlockQueue(lessonWordIds, block);
       const allWords = await prisma.word.findMany();
-      const storedItems = buildStoredItems(items, allWords);
+      const storedItems = buildStoredItems(items, allWords, lang);
 
       const session = await prisma.learnSession.create({
         data: {
@@ -214,7 +227,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
         sessionId: session.id,
         type: 'lesson',
         unit: { id: unitId, title: unitStatus.title, emoji: unitStatus.emoji },
-        items: toPublicItems(storedItems, allWords),
+        items: toPublicItems(storedItems, allWords, lang),
       });
       return;
     }
@@ -235,7 +248,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
       const progressMap = new Map<number, ProgressLite>(hardRows.map((r) => [r.wordId, { level: r.level, state: r.state }]));
       const items = buildReviewQueue(hardRows.map((r) => r.wordId), progressMap);
       const allWords = await prisma.word.findMany();
-      const storedItems = buildStoredItems(items, allWords);
+      const storedItems = buildStoredItems(items, allWords, lang);
 
       const session = await prisma.learnSession.create({
         data: { userId, type: 'hard', unitId: null, lessonIndex: null, items: storedItems as unknown as Prisma.InputJsonValue, answered: [] },
@@ -245,7 +258,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
         sessionId: session.id,
         type: 'hard',
         unit: null,
-        items: toPublicItems(storedItems, allWords),
+        items: toPublicItems(storedItems, allWords, lang),
       });
       return;
     }
@@ -262,7 +275,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
     const progressMap = new Map<number, ProgressLite>(dueRows.map((r) => [r.wordId, { level: r.level, state: r.state }]));
     const items = buildReviewQueue(dueRows.map((r) => r.wordId), progressMap);
     const allWords = await prisma.word.findMany();
-    const storedItems = buildStoredItems(items, allWords);
+    const storedItems = buildStoredItems(items, allWords, lang);
 
     const session = await prisma.learnSession.create({
       data: { userId, type: 'review', unitId: null, lessonIndex: null, items: storedItems as unknown as Prisma.InputJsonValue, answered: [] },
@@ -272,7 +285,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
       sessionId: session.id,
       type: 'review',
       unit: null,
-      items: toPublicItems(storedItems, allWords),
+      items: toPublicItems(storedItems, allWords, lang),
     });
   } catch (err) {
     next(err);
@@ -459,6 +472,7 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
 
 learnRouter.get('/session-active', requireAuth, async (req, res, next) => {
   try {
+    const lang = parseWordLang(req.query.lang);
     const session = await prisma.learnSession.findFirst({
       where: { userId: req.userId!, completedAt: null },
       orderBy: { startedAt: 'desc' },
@@ -478,7 +492,7 @@ learnRouter.get('/session-active', requireAuth, async (req, res, next) => {
       sessionId: session.id,
       type: session.type,
       unit,
-      items: toPublicItems(storedItems, allWords),
+      items: toPublicItems(storedItems, allWords, lang),
       answered: session.answered,
     });
   } catch (err) {

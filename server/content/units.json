@@ -7,70 +7,90 @@
       {
         "en": "Brazil",
         "ipa": "/brəˈzɪl/",
+        "kaa": "Braziliya",
         "uz": "Braziliya",
+        "ru": null,
         "example": "Brazil is famous for its beautiful beaches and football.",
         "emoji": "🇧🇷"
       },
       {
         "en": "China",
         "ipa": "/ˈtʃaɪnə/",
-        "uz": "Qıtay",
+        "kaa": "Qıtay",
+        "uz": "Xitoy",
+        "ru": null,
         "example": "China has the longest wall in the world.",
         "emoji": "🇨🇳"
       },
       {
         "en": "Colombia",
         "ipa": "/kəˈlɒmbiə/",
+        "kaa": "Kolumbiya",
         "uz": "Kolumbiya",
+        "ru": null,
         "example": "Colombia grows a lot of coffee every year.",
         "emoji": "🇨🇴"
       },
       {
         "en": "France",
         "ipa": "/frɑːns/",
+        "kaa": "Fransiya",
         "uz": "Fransiya",
+        "ru": null,
         "example": "France is famous for the Eiffel Tower in Paris.",
         "emoji": "🇫🇷"
       },
       {
         "en": "Italy",
         "ipa": "/ˈɪtəli/",
+        "kaa": "Italiya",
         "uz": "Italiya",
+        "ru": null,
         "example": "Italy is well known for pizza and pasta.",
         "emoji": "🇮🇹"
       },
       {
         "en": "Mexico",
         "ipa": "/ˈmeksɪkəʊ/",
+        "kaa": "Meksika",
         "uz": "Meksika",
+        "ru": null,
         "example": "Mexico is located in North America.",
         "emoji": "🇲🇽"
       },
       {
         "en": "Russia",
         "ipa": "/ˈrʌʃə/",
+        "kaa": "Rossiya",
         "uz": "Rossiya",
+        "ru": null,
         "example": "Russia is the largest country in the world.",
         "emoji": "🇷🇺"
       },
       {
         "en": "Spain",
         "ipa": "/speɪn/",
+        "kaa": "Ispaniya",
         "uz": "Ispaniya",
+        "ru": null,
         "example": "Spain has many sunny beaches and old castles.",
         "emoji": "🇪🇸"
       },
       {
         "en": "the United Kingdom",
         "ipa": "/ðə juːˌnaɪtɪd ˈkɪŋdəm/",
-        "uz": "Ullı Britaniya",
+        "kaa": "Ullı Britaniya",
+        "uz": "Buyuk Britaniya",
+        "ru": null,
         "example": "The United Kingdom includes England, Scotland, and Wales.",
         "emoji": "🇬🇧"
       },
       {
         "en": "the United States",
         "ipa": "/ðə juːˌnaɪtɪd ˈsteɪts/",
-        "uz": "Qurama Shtatlar",
+        "kaa": "Qurama Shtatlar",
+        "uz": "Qo'shma Shtatlar",
+        "ru": null,
         "example": "The United States has fifty states and two oceans.",
         "emoji": "🇺🇸"
       }
@@ -84,70 +104,90 @@
       {
         "en": "artistic",
         "ipa": "/ɑːˈtɪstɪk/",
-        "uz": "Ónerpaz",
+        "kaa": "Ónerpaz",
+        "uz": "Ijodkor",
+        "ru": null,
         "example": "My sister is artistic and loves painting pictures.",
         "emoji": "🎨"
       },
       {
         "en": "friendly",
         "ipa": "/ˈfrendli/",
-        "uz": "Dostana",
+        "kaa": "Dostana",
+        "uz": "Do'stona",
+        "ru": null,
         "example": "Our new neighbor is very friendly and kind.",
         "emoji": "😊"
       },
       {
         "en": "funny",
         "ipa": "/ˈfʌni/",
-        "uz": "Kúlkili",
+        "kaa": "Kúlkili",
+        "uz": "Kulgili",
+        "ru": null,
         "example": "My brother is funny and always makes us laugh.",
         "emoji": "😂"
       },
       {
         "en": "hardworking",
         "ipa": "/ˌhɑːdˈwɜːkɪŋ/",
-        "uz": "Miynetsúyer",
+        "kaa": "Miynetsúyer",
+        "uz": "Mehnatsevar",
+        "ru": null,
         "example": "My father is hardworking and never stops early.",
         "emoji": "💪"
       },
       {
         "en": "kind",
         "ipa": "/kaɪnd/",
-        "uz": "Meyirban",
+        "kaa": "Meyirban",
+        "uz": "Mehribon",
+        "ru": null,
         "example": "Our teacher is kind and helps every student.",
         "emoji": "💛"
       },
       {
         "en": "naughty",
         "ipa": "/ˈnɔːti/",
-        "uz": "Erke",
+        "kaa": "Erke",
+        "uz": "Shaddod",
+        "ru": null,
         "example": "The naughty puppy chewed my new shoes.",
         "emoji": "😈"
       },
       {
         "en": "shy",
         "ipa": "/ʃaɪ/",
-        "uz": "Uyatshań",
+        "kaa": "Uyatshań",
+        "uz": "Uyatchan",
+        "ru": null,
         "example": "The shy boy didn't want to speak in class.",
         "emoji": "😳"
       },
       {
         "en": "smart",
         "ipa": "/smɑːt/",
-        "uz": "Aqıllı",
+        "kaa": "Aqıllı",
+        "uz": "Aqlli",
+        "ru": null,
         "example": "She is smart and always gets good grades.",
         "emoji": "🧠"
       },
       {
         "en": "sporty",
         "ipa": "/ˈspɔːti/",
-        "uz": "Sportshı",
+        "kaa": "Sportshı",
+        "uz": "Sportchan",
+        "ru": null,
         "example": "My cousin is sporty and plays football every day.",
         "emoji": "⚽"
       },
       {
         "en": "talkative",
         "ipa": "/ˈtɔːkətɪv/",
-        "uz": "Sózmar",
+        "kaa": "Sózmar",
+        "uz": "Gapdon",
+        "ru": null,
         "example": "My little sister is talkative and never stops chatting.",
         "emoji": "🗣️"
       }
@@ -161,70 +201,90 @@
       {
         "en": "cry",
         "ipa": "/kraɪ/",
-        "uz": "Jılaw",
+        "kaa": "Jılaw",
+        "uz": "Yig'lash",
+        "ru": null,
         "example": "The little boy started to cry when he fell down.",
         "emoji": "😢"
       },
       {
         "en": "help others",
         "ipa": "/help ˈʌðəz/",
-        "uz": "Basqalarǵa járdem beriw",
+        "kaa": "Basqalarǵa járdem beriw",
+        "uz": "Boshqalarga yordam berish",
+        "ru": null,
         "example": "We should always help others when they need us.",
         "emoji": "🤝"
       },
       {
         "en": "hop",
         "ipa": "/hɒp/",
-        "uz": "Sekiriw",
+        "kaa": "Sekiriw",
+        "uz": "Sakrash",
+        "ru": null,
         "example": "The children like to hop over the small puddles.",
         "emoji": "🦘"
       },
       {
         "en": "litter",
         "ipa": "/ˈlɪtə/",
-        "uz": "Qoqıs taslaw",
+        "kaa": "Qoqıs taslaw",
+        "uz": "Axlat tashlash",
+        "ru": null,
         "example": "Please don't litter in the school playground.",
         "emoji": "🚯"
       },
       {
         "en": "shout",
         "ipa": "/ʃaʊt/",
-        "uz": "Qıyqırıw",
+        "kaa": "Qıyqırıw",
+        "uz": "Qichqirish",
+        "ru": null,
         "example": "Don't shout so loudly near the classroom windows.",
         "emoji": "📢"
       },
       {
         "en": "skip",
         "ipa": "/skɪp/",
-        "uz": "Atlap júriw",
+        "kaa": "Atlap júriw",
+        "uz": "Sakrab yurish",
+        "ru": null,
         "example": "The girls skip happily around the playground.",
         "emoji": "🤸"
       },
       {
         "en": "laugh",
         "ipa": "/lɑːf/",
-        "uz": "Kúliw",
+        "kaa": "Kúliw",
+        "uz": "Kulish",
+        "ru": null,
         "example": "We all laugh together at his funny jokes.",
         "emoji": "😄"
       },
       {
         "en": "text a friend",
         "ipa": "/tekst ə frend/",
-        "uz": "Dosqa xabar jazıw",
+        "kaa": "Dosqa xabar jazıw",
+        "uz": "Do'stga xabar yozish",
+        "ru": null,
         "example": "She likes to text a friend during the break time.",
         "emoji": "💬"
       },
       {
         "en": "throw a ball",
         "ipa": "/θrəʊ ə bɔːl/",
-        "uz": "Dop laqtırıw",
+        "kaa": "Dop laqtırıw",
+        "uz": "To'p uloqtirish",
+        "ru": null,
         "example": "The boys throw a ball to each other in the yard.",
         "emoji": "🏐"
       },
       {
         "en": "use a cell phone",
         "ipa": "/juːz ə sel fəʊn/",
-        "uz": "Mobil telefon paydalanıw",
+        "kaa": "Mobil telefon paydalanıw",
+        "uz": "Mobil telefondan foydalanish",
+        "ru": null,
         "example": "Students shouldn't use a cell phone during the lesson.",
         "emoji": "📱"
       }
@@ -238,70 +298,90 @@
       {
         "en": "crab",
         "ipa": "/kræb/",
-        "uz": "Shayan",
+        "kaa": "Shayan",
+        "uz": "Qisqichbaqa",
+        "ru": null,
         "example": "The crab walked sideways along the sandy beach.",
         "emoji": "🦀"
       },
       {
         "en": "dolphin",
         "ipa": "/ˈdɒlfɪn/",
+        "kaa": "Delfin",
         "uz": "Delfin",
+        "ru": null,
         "example": "Dolphins are very intelligent and friendly sea animals.",
         "emoji": "🐬"
       },
       {
         "en": "jellyfish",
         "ipa": "/ˈdʒelifɪʃ/",
+        "kaa": "Meduza",
         "uz": "Meduza",
+        "ru": null,
         "example": "Be careful, that jellyfish can sting you in the water.",
         "emoji": "🪼"
       },
       {
         "en": "octopus",
         "ipa": "/ˈɒktəpəs/",
-        "uz": "Segizayaq",
+        "kaa": "Segizayaq",
+        "uz": "Sakkizoyoq",
+        "ru": null,
         "example": "An octopus has eight long arms and three hearts.",
         "emoji": "🐙"
       },
       {
         "en": "seal",
         "ipa": "/siːl/",
-        "uz": "Itbalıq",
+        "kaa": "Itbalıq",
+        "uz": "Tyulen",
+        "ru": null,
         "example": "The seal swam gracefully near the icy shore.",
         "emoji": "🦭"
       },
       {
         "en": "shark",
         "ipa": "/ʃɑːk/",
+        "kaa": "Akula",
         "uz": "Akula",
+        "ru": null,
         "example": "Sharks have many sharp teeth and swim very fast.",
         "emoji": "🦈"
       },
       {
         "en": "starfish",
         "ipa": "/ˈstɑːfɪʃ/",
-        "uz": "Júldız balıq",
+        "kaa": "Júldız balıq",
+        "uz": "Dengiz yulduzi",
+        "ru": null,
         "example": "We found an orange starfish on the beach yesterday.",
         "emoji": "⭐"
       },
       {
         "en": "stingray",
         "ipa": "/ˈstɪŋreɪ/",
+        "kaa": "Skat",
         "uz": "Skat",
+        "ru": null,
         "example": "The stingray hid under the sand at the bottom of the sea.",
         "emoji": "🐟"
       },
       {
         "en": "turtle",
         "ipa": "/ˈtɜːtl/",
-        "uz": "Tasbaqa",
+        "kaa": "Tasbaqa",
+        "uz": "Toshbaqa",
+        "ru": null,
         "example": "The turtle slowly crawled across the warm sand.",
         "emoji": "🐢"
       },
       {
         "en": "whale",
         "ipa": "/weɪl/",
+        "kaa": "Kit",
         "uz": "Kit",
+        "ru": null,
         "example": "The whale is the biggest animal living in the ocean.",
         "emoji": "🐋"
       }
@@ -315,70 +395,90 @@
       {
         "en": "digital camera",
         "ipa": "/ˈdɪdʒɪtl ˈkæmərə/",
-        "uz": "Sanlı kamera",
+        "kaa": "Sanlı kamera",
+        "uz": "Raqamli kamera",
+        "ru": null,
         "example": "She took amazing photos with her new digital camera.",
         "emoji": "📷"
       },
       {
         "en": "e-reader",
         "ipa": "/ˈiː riːdə/",
-        "uz": "Elektron kitap oqıǵısh",
+        "kaa": "Elektron kitap oqıǵısh",
+        "uz": "Elektron kitob o'qigich",
+        "ru": null,
         "example": "He reads many books on his e-reader every night.",
         "emoji": "📖"
       },
       {
         "en": "games console",
         "ipa": "/ɡeɪmz ˈkɒnsəʊl/",
-        "uz": "Oyın konsolı",
+        "kaa": "Oyın konsolı",
+        "uz": "O'yin konsoli",
+        "ru": null,
         "example": "My brother plays football games on his games console.",
         "emoji": "🎮"
       },
       {
         "en": "headphones",
         "ipa": "/ˈhedfəʊnz/",
-        "uz": "Naushnik",
+        "kaa": "Naushnik",
+        "uz": "Quloqchin",
+        "ru": null,
         "example": "I listen to music using my headphones on the bus.",
         "emoji": "🎧"
       },
       {
         "en": "laptop",
         "ipa": "/ˈlæptɒp/",
+        "kaa": "Noutbuk",
         "uz": "Noutbuk",
+        "ru": null,
         "example": "She writes her school reports on a laptop computer.",
         "emoji": "💻"
       },
       {
         "en": "MP4 player",
         "ipa": "/ˌem piː fɔː ˈpleɪə/",
+        "kaa": "MP4 pleer",
         "uz": "MP4 pleer",
+        "ru": null,
         "example": "He listens to songs and watches videos on his MP4 player.",
         "emoji": "🎵"
       },
       {
         "en": "smartphone",
         "ipa": "/ˈsmɑːtfəʊn/",
+        "kaa": "Smartfon",
         "uz": "Smartfon",
+        "ru": null,
         "example": "Almost every student has a smartphone these days.",
         "emoji": "📱"
       },
       {
         "en": "tablet",
         "ipa": "/ˈtæblɪt/",
+        "kaa": "Planshet",
         "uz": "Planshet",
+        "ru": null,
         "example": "The children watched cartoons on the tablet after school.",
         "emoji": "📲"
       },
       {
         "en": "television",
         "ipa": "/ˈtelɪvɪʒn/",
+        "kaa": "Televizor",
         "uz": "Televizor",
+        "ru": null,
         "example": "The whole family watched the news on television together.",
         "emoji": "📺"
       },
       {
         "en": "video camera",
         "ipa": "/ˈvɪdiəʊ ˈkæmərə/",
+        "kaa": "Video kamera",
         "uz": "Video kamera",
+        "ru": null,
         "example": "The photographer recorded the wedding with a video camera.",
         "emoji": "🎥"
       }
@@ -392,70 +492,90 @@
       {
         "en": "cave",
         "ipa": "/keɪv/",
-        "uz": "Úńgir",
+        "kaa": "Úńgir",
+        "uz": "G'or",
+        "ru": null,
         "example": "A group of bats was sleeping inside the dark cave.",
         "emoji": "🦇"
       },
       {
         "en": "desert",
         "ipa": "/ˈdezət/",
-        "uz": "Shól",
+        "kaa": "Shól",
+        "uz": "Cho'l",
+        "ru": null,
         "example": "It rarely rains in the hot, dry desert.",
         "emoji": "🏜️"
       },
       {
         "en": "forest",
         "ipa": "/ˈfɒrɪst/",
-        "uz": "Orman",
+        "kaa": "Orman",
+        "uz": "O'rmon",
+        "ru": null,
         "example": "We walked through the green forest and saw many birds.",
         "emoji": "🌲"
       },
       {
         "en": "island",
         "ipa": "/ˈaɪlənd/",
-        "uz": "Aral",
+        "kaa": "Aral",
+        "uz": "Orol",
+        "ru": null,
         "example": "The small island in the lake has no people living there.",
         "emoji": "🏝️"
       },
       {
         "en": "jungle",
         "ipa": "/ˈdʒʌŋɡl/",
-        "uz": "Tropikalıq orman",
+        "kaa": "Tropikalıq orman",
+        "uz": "Tropik ormon",
+        "ru": null,
         "example": "Tigers and monkeys live in the thick jungle.",
         "emoji": "🌴"
       },
       {
         "en": "lake",
         "ipa": "/leɪk/",
-        "uz": "Kól",
+        "kaa": "Kól",
+        "uz": "Ko'l",
+        "ru": null,
         "example": "We swam in the cool water of the lake.",
         "emoji": "🏞️"
       },
       {
         "en": "mountain",
         "ipa": "/ˈmaʊntɪn/",
-        "uz": "Taw",
+        "kaa": "Taw",
+        "uz": "Tog'",
+        "ru": null,
         "example": "It took us five hours to climb the tall mountain.",
         "emoji": "⛰️"
       },
       {
         "en": "river",
         "ipa": "/ˈrɪvə/",
-        "uz": "Dárya",
+        "kaa": "Dárya",
+        "uz": "Daryo",
+        "ru": null,
         "example": "The river flows from the mountains to the sea.",
         "emoji": "🌊"
       },
       {
         "en": "volcano",
         "ipa": "/vɒlˈkeɪnəʊ/",
-        "uz": "Vulkan",
+        "kaa": "Vulkan",
+        "uz": "Vulqon",
+        "ru": null,
         "example": "The volcano erupted and sent smoke into the sky.",
         "emoji": "🌋"
       },
       {
         "en": "waterfall",
         "ipa": "/ˈwɔːtəfɔːl/",
-        "uz": "Sharshama",
+        "kaa": "Sharshama",
+        "uz": "Sharshara",
+        "ru": null,
         "example": "The waterfall crashed down over the tall rocks.",
         "emoji": "💦"
       }
@@ -469,70 +589,90 @@
       {
         "en": "clean the bathroom",
         "ipa": "/kliːn ðə ˈbɑːθruːm/",
-        "uz": "Hammamdı tazalaw",
+        "kaa": "Hammamdı tazalaw",
+        "uz": "Hammomni tozalash",
+        "ru": null,
         "example": "Please clean the bathroom before our guests arrive today.",
         "emoji": "🛁"
       },
       {
         "en": "cook dinner",
         "ipa": "/kʊk ˈdɪnə/",
-        "uz": "Keshki tamaqtı pisiriw",
+        "kaa": "Keshki tamaqtı pisiriw",
+        "uz": "Kechki ovqat pishirish",
+        "ru": null,
         "example": "My mother likes to cook dinner for the whole family.",
         "emoji": "🍳"
       },
       {
         "en": "dry the dishes",
         "ipa": "/draɪ ðə ˈdɪʃɪz/",
-        "uz": "Idıstı súrtiw",
+        "kaa": "Idıstı súrtiw",
+        "uz": "Idishlarni artish",
+        "ru": null,
         "example": "Can you dry the dishes after I wash them, please?",
         "emoji": "🧽"
       },
       {
         "en": "make my bed",
         "ipa": "/meɪk maɪ bed/",
-        "uz": "Tósegimdi jıynaw",
+        "kaa": "Tósegimdi jıynaw",
+        "uz": "To'shagimni yig'ishtirish",
+        "ru": null,
         "example": "I always make my bed before I go to school.",
         "emoji": "🛏️"
       },
       {
         "en": "set the table",
         "ipa": "/set ðə ˈteɪbl/",
-        "uz": "Dastarhandı jayıw",
+        "kaa": "Dastarhandı jayıw",
+        "uz": "Dasturxon yozish",
+        "ru": null,
         "example": "Could you set the table before dinner is ready?",
         "emoji": "🍽️"
       },
       {
         "en": "take the trash out",
         "ipa": "/teɪk ðə træʃ aʊt/",
-        "uz": "Qoqıstı shığarıw",
+        "kaa": "Qoqıstı shığarıw",
+        "uz": "Axlatni chiqarish",
+        "ru": null,
         "example": "It's your turn to take the trash out tonight.",
         "emoji": "🗑️"
       },
       {
         "en": "sweep the floor",
         "ipa": "/swiːp ðə flɔː/",
-        "uz": "Poldı súpiriw",
+        "kaa": "Poldı súpiriw",
+        "uz": "Polni supurish",
+        "ru": null,
         "example": "She swept the floor with a broom every morning.",
         "emoji": "🧹"
       },
       {
         "en": "clean my bedroom",
         "ipa": "/kliːn maɪ ˈbedruːm/",
-        "uz": "Bólmemdi tazalaw",
+        "kaa": "Bólmemdi tazalaw",
+        "uz": "Xonamni tozalash",
+        "ru": null,
         "example": "I need to clean my bedroom before my friends visit.",
         "emoji": "🧼"
       },
       {
         "en": "wash my clothes",
         "ipa": "/wɒʃ maɪ kləʊðz/",
-        "uz": "Kiyimlerimdi juwıw",
+        "kaa": "Kiyimlerimdi juwıw",
+        "uz": "Kiyimlarimni yuvish",
+        "ru": null,
         "example": "I wash my clothes every weekend with my sister.",
         "emoji": "🧺"
       },
       {
         "en": "water the plants",
         "ipa": "/ˈwɔːtə ðə plɑːnts/",
-        "uz": "Gúllerdi suwgarıw",
+        "kaa": "Gúllerdi suwgarıw",
+        "uz": "Gullarni sug'orish",
+        "ru": null,
         "example": "She waters the plants on the balcony every evening.",
         "emoji": "🪴"
       }
@@ -546,70 +686,90 @@
       {
         "en": "angry",
         "ipa": "/ˈæŋɡri/",
-        "uz": "Ashıwlı",
+        "kaa": "Ashıwlı",
+        "uz": "Jahldor",
+        "ru": null,
         "example": "He was angry when he lost his favorite pen.",
         "emoji": "😠"
       },
       {
         "en": "bored",
         "ipa": "/bɔːd/",
-        "uz": "Zerikken",
+        "kaa": "Zerikken",
+        "uz": "Zerikkan",
+        "ru": null,
         "example": "The students felt bored during the long lecture.",
         "emoji": "😑"
       },
       {
         "en": "excited",
         "ipa": "/ɪkˈsaɪtɪd/",
-        "uz": "Tolqınlanǵan",
+        "kaa": "Tolqınlanǵan",
+        "uz": "Hayajonlangan",
+        "ru": null,
         "example": "The children were excited about the school trip tomorrow.",
         "emoji": "🤩"
       },
       {
         "en": "hungry",
         "ipa": "/ˈhʌŋɡri/",
-        "uz": "Aş",
+        "kaa": "Aş",
+        "uz": "Och",
+        "ru": null,
         "example": "I am hungry, so let's have lunch now.",
         "emoji": "😋"
       },
       {
         "en": "interested",
         "ipa": "/ˈɪntrəstɪd/",
-        "uz": "Qızıqqan",
+        "kaa": "Qızıqqan",
+        "uz": "Qiziqqan",
+        "ru": null,
         "example": "She is very interested in learning new foreign languages.",
         "emoji": "🤔"
       },
       {
         "en": "scared",
         "ipa": "/skeəd/",
-        "uz": "Qorqqan",
+        "kaa": "Qorqqan",
+        "uz": "Qo'rqqan",
+        "ru": null,
         "example": "The little boy was scared of the dark room.",
         "emoji": "😨"
       },
       {
         "en": "surprised",
         "ipa": "/səˈpraɪzd/",
-        "uz": "Tań qalǵan",
+        "kaa": "Tań qalǵan",
+        "uz": "Hayratlangan",
+        "ru": null,
         "example": "We were surprised to see snow in April.",
         "emoji": "😲"
       },
       {
         "en": "thirsty",
         "ipa": "/ˈθɜːsti/",
-        "uz": "Shóllegen",
+        "kaa": "Shóllegen",
+        "uz": "Chanqagan",
+        "ru": null,
         "example": "After the run, he was very thirsty for water.",
         "emoji": "🥤"
       },
       {
         "en": "tired",
         "ipa": "/ˈtaɪəd/",
-        "uz": "Sharshaǵan",
+        "kaa": "Sharshaǵan",
+        "uz": "Charchagan",
+        "ru": null,
         "example": "She was tired after working all day long.",
         "emoji": "😴"
       },
       {
         "en": "worried",
         "ipa": "/ˈwʌrid/",
-        "uz": "Alańdaǵan",
+        "kaa": "Alańdaǵan",
+        "uz": "Xavotirlangan",
+        "ru": null,
         "example": "My mother was worried when I came home late.",
         "emoji": "😟"
       }
@@ -623,70 +783,90 @@
       {
         "en": "bodyboarding",
         "ipa": "/ˈbɒdibɔːdɪŋ/",
-        "uz": "Tolqında taqta menen suzıw",
+        "kaa": "Tolqında taqta menen suzıw",
+        "uz": "To'lqinda taxtada suzish",
+        "ru": null,
         "example": "We tried bodyboarding at the beach during our summer holiday.",
         "emoji": "🌊"
       },
       {
         "en": "canoeing",
         "ipa": "/kəˈnuːɪŋ/",
-        "uz": "Kanoeda esiw",
+        "kaa": "Kanoeda esiw",
+        "uz": "Kanoeda eshkak eshish",
+        "ru": null,
         "example": "They went canoeing down the river last weekend.",
         "emoji": "🛶"
       },
       {
         "en": "go-carting",
         "ipa": "/ˈɡəʊkɑːtɪŋ/",
-        "uz": "Kartingde jarısıw",
+        "kaa": "Kartingde jarısıw",
+        "uz": "Kartingda poyga qilish",
+        "ru": null,
         "example": "My brother loves go-carting with his friends on Saturdays.",
         "emoji": "🏎️"
       },
       {
         "en": "hiking",
         "ipa": "/ˈhaɪkɪŋ/",
-        "uz": "Piyada sayaqatlaw",
+        "kaa": "Piyada sayaqatlaw",
+        "uz": "Piyoda sayohat qilish",
+        "ru": null,
         "example": "Our family enjoys hiking in the mountains every summer.",
         "emoji": "🥾"
       },
       {
         "en": "rock climbing",
         "ipa": "/rɒk ˈklaɪmɪŋ/",
-        "uz": "Qayaǵa tırmasıw",
+        "kaa": "Qayaǵa tırmasıw",
+        "uz": "Qoyaga tirmashish",
+        "ru": null,
         "example": "He learned rock climbing at an outdoor adventure camp.",
         "emoji": "🧗"
       },
       {
         "en": "rowing",
         "ipa": "/ˈrəʊɪŋ/",
-        "uz": "Qayıq esiw",
+        "kaa": "Qayıq esiw",
+        "uz": "Qayiqda eshkak eshish",
+        "ru": null,
         "example": "The team practiced rowing on the lake every morning.",
         "emoji": "🚣"
       },
       {
         "en": "scuba diving",
         "ipa": "/ˈskuːbə ˌdaɪvɪŋ/",
-        "uz": "Aqualang menen suwǵa shómiw",
+        "kaa": "Aqualang menen suwǵa shómiw",
+        "uz": "Akvalang bilan suvga sho'ng'ish",
+        "ru": null,
         "example": "She wants to try scuba diving in the sea someday.",
         "emoji": "🤿"
       },
       {
         "en": "snorkeling",
         "ipa": "/ˈsnɔːkəlɪŋ/",
-        "uz": "Trubka menen suzıw",
+        "kaa": "Trubka menen suzıw",
+        "uz": "Nay bilan suzish",
+        "ru": null,
         "example": "We saw colorful fish while snorkeling near the coral reef.",
         "emoji": "🐠"
       },
       {
         "en": "trampolining",
         "ipa": "/ˌtræmpəˈliːnɪŋ/",
-        "uz": "Batutta sekiriw",
+        "kaa": "Batutta sekiriw",
+        "uz": "Batutda sakrash",
+        "ru": null,
         "example": "The children had fun trampolining in the park yesterday.",
         "emoji": "🤸"
       },
       {
         "en": "windsurfing",
         "ipa": "/ˈwɪndsɜːfɪŋ/",
-        "uz": "Jel taqtasında suzıw",
+        "kaa": "Jel taqtasında suzıw",
+        "uz": "Shamol taxtasida suzish",
+        "ru": null,
         "example": "He is learning windsurfing at the beach this summer.",
         "emoji": "🏄"
       }
@@ -700,63 +880,81 @@
       {
         "en": "spring",
         "ipa": "/sprɪŋ/",
-        "uz": "Báhár",
+        "kaa": "Báhár",
+        "uz": "Bahor",
+        "ru": null,
         "example": "In spring, flowers bloom and the weather gets warmer.",
         "emoji": "🌷"
       },
       {
         "en": "summer",
         "ipa": "/ˈsʌmə/",
-        "uz": "Jaz",
+        "kaa": "Jaz",
+        "uz": "Yoz",
+        "ru": null,
         "example": "We often swim in the river during summer.",
         "emoji": "☀️"
       },
       {
         "en": "fall",
         "ipa": "/fɔːl/",
-        "uz": "Kúz",
+        "kaa": "Kúz",
+        "uz": "Kuz",
+        "ru": null,
         "example": "The leaves turn orange and yellow in fall.",
         "emoji": "🍂"
       },
       {
         "en": "winter",
         "ipa": "/ˈwɪntə/",
-        "uz": "Qıs",
+        "kaa": "Qıs",
+        "uz": "Qish",
+        "ru": null,
         "example": "It snows a lot in winter.",
         "emoji": "❄️"
       },
       {
         "en": "monsoon",
         "ipa": "/mɒnˈsuːn/",
+        "kaa": "Musson",
         "uz": "Musson",
+        "ru": null,
         "example": "The monsoon brings heavy rain to many countries in Asia.",
         "emoji": "🌧️"
       },
       {
         "en": "drought",
         "ipa": "/draʊt/",
-        "uz": "Qurǵaqshılıq",
+        "kaa": "Qurǵaqshılıq",
+        "uz": "Qurg'oqchilik",
+        "ru": null,
         "example": "The long drought dried up the small river near our village.",
         "emoji": "🏜️"
       },
       {
         "en": "flood",
         "ipa": "/flʌd/",
-        "uz": "Tasqın",
+        "kaa": "Tasqın",
+        "uz": "Suv toshqini",
+        "ru": null,
         "example": "The flood damaged many houses along the river bank.",
         "emoji": "🌊"
       },
       {
         "en": "storm",
         "ipa": "/stɔːm/",
-        "uz": "Boran",
+        "kaa": "Boran",
+        "uz": "Bo'ron",
+        "ru": null,
         "example": "A big storm destroyed many trees.",
         "emoji": "🌪️"
       },
       {
         "en": "thunder and lightning",
         "ipa": "/ˈθʌndə ənd ˈlaɪtnɪŋ/",
-        "uz": "Gúrildew hám shaqmaq",
+        "kaa": "Gúrildew hám shaqmaq",
+        "uz": "Momaqaldiroq va chaqmoq",
+        "ru": null,
         "example": "We saw thunder and lightning during the night storm.",
         "emoji": "⛈️"
       }
@@ -770,70 +968,90 @@
       {
         "en": "blanket",
         "ipa": "/ˈblæŋkɪt/",
-        "uz": "Kórpe",
+        "kaa": "Kórpe",
+        "uz": "Adyol",
+        "ru": null,
         "example": "I always bring a warm blanket when we go camping.",
         "emoji": "🛏️"
       },
       {
         "en": "bowl",
         "ipa": "/bəʊl/",
-        "uz": "Kasa",
+        "kaa": "Kasa",
+        "uz": "Kosa",
+        "ru": null,
         "example": "She poured hot soup into a small bowl.",
         "emoji": "🥣"
       },
       {
         "en": "cup",
         "ipa": "/kʌp/",
-        "uz": "Kese",
+        "kaa": "Kese",
+        "uz": "Piyola",
+        "ru": null,
         "example": "He drank hot tea from a cup by the fire.",
         "emoji": "☕"
       },
       {
         "en": "map",
         "ipa": "/mæp/",
-        "uz": "Karta",
+        "kaa": "Karta",
+        "uz": "Xarita",
+        "ru": null,
         "example": "We used a map to find the camping site.",
         "emoji": "🗺️"
       },
       {
         "en": "plate",
         "ipa": "/pleɪt/",
-        "uz": "Tabaq",
+        "kaa": "Tabaq",
+        "uz": "Likopcha",
+        "ru": null,
         "example": "Put the food on your plate before we eat.",
         "emoji": "🍽️"
       },
       {
         "en": "backpack",
         "ipa": "/ˈbækpæk/",
+        "kaa": "Ryukzak",
         "uz": "Ryukzak",
+        "ru": null,
         "example": "My backpack is full of clothes and snacks.",
         "emoji": "🎒"
       },
       {
         "en": "sleeping bag",
         "ipa": "/ˈsliːpɪŋ bæg/",
-        "uz": "Uyqı qapı",
+        "kaa": "Uyqı qapı",
+        "uz": "Uyqu xaltasi",
+        "ru": null,
         "example": "I slept warmly in my sleeping bag last night.",
         "emoji": "🛌"
       },
       {
         "en": "tent",
         "ipa": "/tent/",
-        "uz": "Shatır",
+        "kaa": "Shatır",
+        "uz": "Chodir",
+        "ru": null,
         "example": "We set up our tent near the lake.",
         "emoji": "⛺"
       },
       {
         "en": "flashlight",
         "ipa": "/ˈflæʃlaɪt/",
-        "uz": "Fonarik",
+        "kaa": "Fonarik",
+        "uz": "Fonar",
+        "ru": null,
         "example": "We used a flashlight to see in the dark forest.",
         "emoji": "🔦"
       },
       {
         "en": "water bottle",
         "ipa": "/ˈwɔːtə ˈbɒtl/",
-        "uz": "Suw shishesi",
+        "kaa": "Suw shishesi",
+        "uz": "Suv shishasi",
+        "ru": null,
         "example": "Don't forget to fill your water bottle before the hike.",
         "emoji": "🥤"
       }
@@ -847,70 +1065,90 @@
       {
         "en": "do acrobatics",
         "ipa": "/duː ˌækrəˈbætɪks/",
-        "uz": "Akrobatika kórsetiw",
+        "kaa": "Akrobatika kórsetiw",
+        "uz": "Akrobatika ko'rsatish",
+        "ru": null,
         "example": "The gymnast can do amazing acrobatics on the stage.",
         "emoji": "🎪"
       },
       {
         "en": "do cartwheels",
         "ipa": "/duː ˈkɑːtwiːlz/",
-        "uz": "Aylanba atlaw",
+        "kaa": "Aylanba atlaw",
+        "uz": "Charxpalak aylanish",
+        "ru": null,
         "example": "My sister loves to do cartwheels in the garden.",
         "emoji": "🤸"
       },
       {
         "en": "do tricks",
         "ipa": "/duː trɪks/",
-        "uz": "Ámeller kórsetiw",
+        "kaa": "Ámeller kórsetiw",
+        "uz": "Tryuk ko'rsatish",
+        "ru": null,
         "example": "The clown did funny tricks to make children laugh.",
         "emoji": "🎩"
       },
       {
         "en": "juggle",
         "ipa": "/ˈdʒʌgl/",
-        "uz": "Jonglyorlıq etiw",
+        "kaa": "Jonglyorlıq etiw",
+        "uz": "Jonglyorlik qilish",
+        "ru": null,
         "example": "He can juggle three balls at the same time.",
         "emoji": "🤹"
       },
       {
         "en": "make sculptures",
         "ipa": "/meɪk ˈskʌlptʃəz/",
-        "uz": "Músin jasaw",
+        "kaa": "Músin jasaw",
+        "uz": "Haykal yasash",
+        "ru": null,
         "example": "The artist makes beautiful sculptures out of clay.",
         "emoji": "🗿"
       },
       {
         "en": "paint portraits",
         "ipa": "/peɪnt ˈpɔːtrɪts/",
-        "uz": "Portret sızıw",
+        "kaa": "Portret sızıw",
+        "uz": "Portret chizish",
+        "ru": null,
         "example": "She likes to paint portraits of her friends and family.",
         "emoji": "🖼️"
       },
       {
         "en": "play instruments",
         "ipa": "/pleɪ ˈɪnstrəmənts/",
-        "uz": "Muzıka áspaplarında oynaw",
+        "kaa": "Muzıka áspaplarında oynaw",
+        "uz": "Musiqa asboblarida chalish",
+        "ru": null,
         "example": "Many students learn to play instruments at school.",
         "emoji": "🎸"
       },
       {
         "en": "do street dancing",
         "ipa": "/duː striːt ˈdɑːnsɪŋ/",
-        "uz": "Kóshe biyin orınlaw",
+        "kaa": "Kóshe biyin orınlaw",
+        "uz": "Ko'cha raqsi qilish",
+        "ru": null,
         "example": "The boys practice street dancing every afternoon in the park.",
         "emoji": "🕺"
       },
       {
         "en": "read poetry",
         "ipa": "/riːd ˈpəʊɪtri/",
-        "uz": "Óleń oqıw",
+        "kaa": "Óleń oqıw",
+        "uz": "She'r o'qish",
+        "ru": null,
         "example": "He reads poetry beautifully in front of the whole class.",
         "emoji": "📜"
       },
       {
         "en": "tell jokes",
         "ipa": "/tel dʒəʊks/",
-        "uz": "Anekdot aytıw",
+        "kaa": "Anekdot aytıw",
+        "uz": "Latifa aytish",
+        "ru": null,
         "example": "My best friend always tells jokes to make us laugh.",
         "emoji": "😂"
       }
@@ -924,70 +1162,90 @@
       {
         "en": "curry",
         "ipa": "/ˈkʌri/",
+        "kaa": "Karri",
         "uz": "Karri",
+        "ru": null,
         "example": "My favourite dish is chicken curry with rice.",
         "emoji": "🍛"
       },
       {
         "en": "dumplings",
         "ipa": "/ˈdʌmplɪŋz/",
-        "uz": "Dumpling",
+        "kaa": "Dumpling",
+        "uz": "Chuchvara",
+        "ru": null,
         "example": "We ate hot dumplings for dinner last night.",
         "emoji": "🥟"
       },
       {
         "en": "fish and chips",
         "ipa": "/fɪʃ ənd tʃɪps/",
-        "uz": "Balıq hám kartoshka",
+        "kaa": "Balıq hám kartoshka",
+        "uz": "Baliq va qovurilgan kartoshka",
+        "ru": null,
         "example": "In England, people often eat fish and chips on Fridays.",
         "emoji": "🍟"
       },
       {
         "en": "kebabs",
         "ipa": "/kɪˈbæbz/",
-        "uz": "Kebab",
+        "kaa": "Kebab",
+        "uz": "Kabob",
+        "ru": null,
         "example": "We cooked kebabs on the fire during our picnic.",
         "emoji": "🍢"
       },
       {
         "en": "noodles",
         "ipa": "/ˈnuːdlz/",
-        "uz": "Lapsha",
+        "kaa": "Lapsha",
+        "uz": "Lag'mon",
+        "ru": null,
         "example": "She likes eating noodles with vegetables for lunch.",
         "emoji": "🍜"
       },
       {
         "en": "paella",
         "ipa": "/paɪˈelə/",
+        "kaa": "Paelya",
         "uz": "Paelya",
+        "ru": null,
         "example": "Paella is a famous rice dish from Spain.",
         "emoji": "🥘"
       },
       {
         "en": "rice and beans",
         "ipa": "/raɪs ənd biːnz/",
-        "uz": "Gúrish hám lobiya",
+        "kaa": "Gúrish hám lobiya",
+        "uz": "Guruch va loviya",
+        "ru": null,
         "example": "Rice and beans are a popular meal in many countries.",
         "emoji": "🍚"
       },
       {
         "en": "stew",
         "ipa": "/stjuː/",
-        "uz": "Sorpa",
+        "kaa": "Sorpa",
+        "uz": "Dimlama",
+        "ru": null,
         "example": "My grandmother makes delicious stew with meat and potatoes.",
         "emoji": "🍲"
       },
       {
         "en": "sushi",
         "ipa": "/ˈsuːʃi/",
+        "kaa": "Sushi",
         "uz": "Sushi",
+        "ru": null,
         "example": "Sushi is a traditional Japanese food made with rice and fish.",
         "emoji": "🍣"
       },
       {
         "en": "tacos",
         "ipa": "/ˈtækəʊz/",
+        "kaa": "Tako",
         "uz": "Tako",
+        "ru": null,
         "example": "We made tacos with beef, cheese and vegetables.",
         "emoji": "🌮"
       }
@@ -1001,70 +1259,90 @@
       {
         "en": "clarinet",
         "ipa": "/ˌklærɪˈnet/",
+        "kaa": "Klarnet",
         "uz": "Klarnet",
+        "ru": null,
         "example": "My brother learned to play the clarinet last year.",
         "emoji": "🎶"
       },
       {
         "en": "cymbals",
         "ipa": "/ˈsɪmbəlz/",
+        "kaa": "Tarelka",
         "uz": "Tarelka",
+        "ru": null,
         "example": "The drummer hit the cymbals loudly at the end of the song.",
         "emoji": "🥁"
       },
       {
         "en": "drums",
         "ipa": "/drʌmz/",
+        "kaa": "Baraban",
         "uz": "Baraban",
+        "ru": null,
         "example": "He plays the drums in a rock band.",
         "emoji": "🥁"
       },
       {
         "en": "electric guitar",
         "ipa": "/ɪˌlektrɪk ɡɪˈtɑː/",
+        "kaa": "Elektr gitara",
         "uz": "Elektr gitara",
+        "ru": null,
         "example": "She bought a new electric guitar for her birthday.",
         "emoji": "🎸"
       },
       {
         "en": "flute",
         "ipa": "/fluːt/",
+        "kaa": "Fleyta",
         "uz": "Fleyta",
+        "ru": null,
         "example": "The girl practises the flute every afternoon after school.",
         "emoji": "🪈"
       },
       {
         "en": "keyboard",
         "ipa": "/ˈkiːbɔːd/",
+        "kaa": "Klaviatura",
         "uz": "Klaviatura",
+        "ru": null,
         "example": "He composes songs using an electronic keyboard at home.",
         "emoji": "🎹"
       },
       {
         "en": "saxophone",
         "ipa": "/ˈsæksəfəʊn/",
+        "kaa": "Saksofon",
         "uz": "Saksofon",
+        "ru": null,
         "example": "The musician played a beautiful tune on the saxophone.",
         "emoji": "🎷"
       },
       {
         "en": "trombone",
         "ipa": "/trɒmˈbəʊn/",
+        "kaa": "Trombon",
         "uz": "Trombon",
+        "ru": null,
         "example": "The trombone makes a deep, rich sound in the band.",
         "emoji": "🎶"
       },
       {
         "en": "trumpet",
         "ipa": "/ˈtrʌmpɪt/",
+        "kaa": "Truba",
         "uz": "Truba",
+        "ru": null,
         "example": "He blew the trumpet loudly during the parade.",
         "emoji": "🎺"
       },
       {
         "en": "violin",
         "ipa": "/ˌvaɪəˈlɪn/",
+        "kaa": "Skripka",
         "uz": "Skripka",
+        "ru": null,
         "example": "She has played the violin since she was six years old.",
         "emoji": "🎻"
       }
@@ -1078,70 +1356,90 @@
       {
         "en": "dictionary",
         "ipa": "/ˈdɪkʃənri/",
-        "uz": "Sózlik",
+        "kaa": "Sózlik",
+        "uz": "Lug'at",
+        "ru": null,
         "example": "I looked up the new word in my English dictionary.",
         "emoji": "📖"
       },
       {
         "en": "e-book",
         "ipa": "/ˈiːbʊk/",
-        "uz": "Elektron kitap",
+        "kaa": "Elektron kitap",
+        "uz": "Elektron kitob",
+        "ru": null,
         "example": "She reads an e-book on her tablet every night.",
         "emoji": "📱"
       },
       {
         "en": "email",
         "ipa": "/ˈiːmeɪl/",
+        "kaa": "Elektron xat",
         "uz": "Elektron xat",
+        "ru": null,
         "example": "He sent me an email about the school trip yesterday.",
         "emoji": "📧"
       },
       {
         "en": "encyclopedia",
         "ipa": "/ɪnˌsaɪkləˈpiːdiə/",
-        "uz": "Entsiklopediya",
+        "kaa": "Entsiklopediya",
+        "uz": "Ensiklopediya",
+        "ru": null,
         "example": "This encyclopedia has information about animals from around the world.",
         "emoji": "📚"
       },
       {
         "en": "letter",
         "ipa": "/ˈletə/",
+        "kaa": "Xat",
         "uz": "Xat",
+        "ru": null,
         "example": "My grandmother wrote me a letter last summer.",
         "emoji": "✉️"
       },
       {
         "en": "magazine",
         "ipa": "/ˌmæɡəˈziːn/",
+        "kaa": "Jurnal",
         "uz": "Jurnal",
+        "ru": null,
         "example": "My sister buys a fashion magazine every month.",
         "emoji": "📰"
       },
       {
         "en": "newspaper",
         "ipa": "/ˈnjuːzˌpeɪpə/",
+        "kaa": "Gazeta",
         "uz": "Gazeta",
+        "ru": null,
         "example": "My father reads the newspaper every morning with his tea.",
         "emoji": "🗞️"
       },
       {
         "en": "online game",
         "ipa": "/ˈɒnlaɪn ɡeɪm/",
-        "uz": "Onlayn oyın",
+        "kaa": "Onlayn oyın",
+        "uz": "Onlayn o'yin",
+        "ru": null,
         "example": "The boys play an online game together after finishing homework.",
         "emoji": "🎮"
       },
       {
         "en": "text message",
         "ipa": "/tekst ˈmesɪdʒ/",
-        "uz": "Qısqa xabar",
+        "kaa": "Qısqa xabar",
+        "uz": "Qisqa xabar",
+        "ru": null,
         "example": "She sent a text message to her friend about the party.",
         "emoji": "💬"
       },
       {
         "en": "website",
         "ipa": "/ˈwebsaɪt/",
+        "kaa": "Sayt",
         "uz": "Sayt",
+        "ru": null,
         "example": "The library's website has information about new books.",
         "emoji": "🌐"
       }
@@ -1155,70 +1453,90 @@
       {
         "en": "aluminum",
         "ipa": "/əˈluːmɪnəm/",
+        "kaa": "Alyuminiy",
         "uz": "Alyuminiy",
+        "ru": null,
         "example": "This drink can is made of lightweight aluminum.",
         "emoji": "🥫"
       },
       {
         "en": "cardboard",
         "ipa": "/ˈkɑːdbɔːd/",
+        "kaa": "Karton",
         "uz": "Karton",
+        "ru": null,
         "example": "We packed all the old books in a cardboard box.",
         "emoji": "📦"
       },
       {
         "en": "electricity",
         "ipa": "/ɪˌlekˈtrɪsɪti/",
+        "kaa": "Elektr",
         "uz": "Elektr",
+        "ru": null,
         "example": "The village finally got electricity two years ago.",
         "emoji": "⚡"
       },
       {
         "en": "gas",
         "ipa": "/ɡæs/",
+        "kaa": "Gaz",
         "uz": "Gaz",
+        "ru": null,
         "example": "We cook our dinner every night using gas.",
         "emoji": "🔥"
       },
       {
         "en": "glass",
         "ipa": "/ɡlɑːs/",
+        "kaa": "Shisha",
         "uz": "Shisha",
+        "ru": null,
         "example": "Please put the empty glass bottles in this bin.",
         "emoji": "🍾"
       },
       {
         "en": "paper",
         "ipa": "/ˈpeɪpə/",
-        "uz": "Qaǵaz",
+        "kaa": "Qaǵaz",
+        "uz": "Qog'oz",
+        "ru": null,
         "example": "She wrote a short letter on a piece of paper.",
         "emoji": "📄"
       },
       {
         "en": "plastic",
         "ipa": "/ˈplæstɪk/",
+        "kaa": "Plastik",
         "uz": "Plastik",
+        "ru": null,
         "example": "Plastic bottles can take hundreds of years to break down.",
         "emoji": "🥤"
       },
       {
         "en": "solar power",
         "ipa": "/ˈsəʊlə ˈpaʊə/",
-        "uz": "Quyash energiyası",
+        "kaa": "Quyash energiyası",
+        "uz": "Quyosh energiyasi",
+        "ru": null,
         "example": "Our new school building runs entirely on solar power.",
         "emoji": "☀️"
       },
       {
         "en": "water",
         "ipa": "/ˈwɔːtə/",
-        "uz": "Suw",
+        "kaa": "Suw",
+        "uz": "Suv",
+        "ru": null,
         "example": "Every plant in the garden needs water to grow.",
         "emoji": "💧"
       },
       {
         "en": "wind power",
         "ipa": "/wɪnd ˈpaʊə/",
-        "uz": "Jel energiyası",
+        "kaa": "Jel energiyası",
+        "uz": "Shamol energiyasi",
+        "ru": null,
         "example": "Wind power is a clean way to make electricity.",
         "emoji": "🌬️"
       }
@@ -1232,70 +1550,90 @@
       {
         "en": "astronaut",
         "ipa": "/ˈæstrənɔːt/",
+        "kaa": "Kosmonavt",
         "uz": "Kosmonavt",
+        "ru": null,
         "example": "The astronaut floated freely inside the space station.",
         "emoji": "👨‍🚀"
       },
       {
         "en": "Earth",
         "ipa": "/ɜːθ/",
-        "uz": "Jer",
+        "kaa": "Jer",
+        "uz": "Yer",
+        "ru": null,
         "example": "The Earth takes exactly one year to orbit the Sun.",
         "emoji": "🌍"
       },
       {
         "en": "Mars",
         "ipa": "/mɑːz/",
+        "kaa": "Mars",
         "uz": "Mars",
+        "ru": null,
         "example": "Scientists sent a small robot to explore Mars.",
         "emoji": "🔴"
       },
       {
         "en": "planets",
         "ipa": "/ˈplænɪts/",
-        "uz": "Planetalar",
+        "kaa": "Planetalar",
+        "uz": "Sayyoralar",
+        "ru": null,
         "example": "There are eight planets moving around our Sun.",
         "emoji": "🪐"
       },
       {
         "en": "space laboratory",
         "ipa": "/speɪs ləˈbɒrətri/",
-        "uz": "Kosmos laboratoriyası",
+        "kaa": "Kosmos laboratoriyası",
+        "uz": "Kosmik laboratoriya",
+        "ru": null,
         "example": "Astronauts carry out experiments inside the space laboratory.",
         "emoji": "🔬"
       },
       {
         "en": "space station",
         "ipa": "/speɪs ˈsteɪʃn/",
-        "uz": "Kosmos stansiyası",
+        "kaa": "Kosmos stansiyası",
+        "uz": "Kosmik stansiya",
+        "ru": null,
         "example": "The crew will live on the space station for six months.",
         "emoji": "🛰️"
       },
       {
         "en": "spacecraft",
         "ipa": "/ˈspeɪskrɑːft/",
-        "uz": "Kosmos kemesi",
+        "kaa": "Kosmos kemesi",
+        "uz": "Kosmik kema",
+        "ru": null,
         "example": "The spacecraft landed safely back on Earth this morning.",
         "emoji": "🚀"
       },
       {
         "en": "spacesuit",
         "ipa": "/ˈspeɪssuːt/",
-        "uz": "Kosmos kostyumı",
+        "kaa": "Kosmos kostyumı",
+        "uz": "Skafandr",
+        "ru": null,
         "example": "He put on his spacesuit before going outside to work.",
         "emoji": "🧑‍🚀"
       },
       {
         "en": "stars",
         "ipa": "/stɑːz/",
-        "uz": "Jıldızlar",
+        "kaa": "Jıldızlar",
+        "uz": "Yulduzlar",
+        "ru": null,
         "example": "The astronomer counted hundreds of stars through her telescope.",
         "emoji": "⭐"
       },
       {
         "en": "the Moon",
         "ipa": "/ðə muːn/",
-        "uz": "Ay",
+        "kaa": "Ay",
+        "uz": "Oy",
+        "ru": null,
         "example": "The first astronauts walked on the Moon in 1969.",
         "emoji": "🌙"
       }
@@ -1309,70 +1647,90 @@
       {
         "en": "clown",
         "ipa": "/klaʊn/",
+        "kaa": "Kloun",
         "uz": "Kloun",
+        "ru": null,
         "example": "The clown made all the children laugh loudly.",
         "emoji": "🤡"
       },
       {
         "en": "costume",
         "ipa": "/ˈkɒstjuːm/",
+        "kaa": "Kostyum",
         "uz": "Kostyum",
+        "ru": null,
         "example": "She wore a colorful costume for the school parade.",
         "emoji": "👗"
       },
       {
         "en": "dancer",
         "ipa": "/ˈdɑːnsə/",
-        "uz": "Biyshi",
+        "kaa": "Biyshi",
+        "uz": "Raqqos",
+        "ru": null,
         "example": "The dancer performed a beautiful traditional dance on stage.",
         "emoji": "💃"
       },
       {
         "en": "dragon",
         "ipa": "/ˈdræɡən/",
-        "uz": "Ajdarha",
+        "kaa": "Ajdarha",
+        "uz": "Ajdaho",
+        "ru": null,
         "example": "A giant paper dragon led the festival parade downtown.",
         "emoji": "🐉"
       },
       {
         "en": "fireworks",
         "ipa": "/ˈfaɪəwɜːks/",
+        "kaa": "Salyut",
         "uz": "Salyut",
+        "ru": null,
         "example": "Bright fireworks lit up the night sky over the city.",
         "emoji": "🎆"
       },
       {
         "en": "float",
         "ipa": "/fləʊt/",
-        "uz": "Bayram arbası",
+        "kaa": "Bayram arbası",
+        "uz": "Bayram aravasi",
+        "ru": null,
         "example": "A colorful float moved slowly through the crowded street.",
         "emoji": "🎊"
       },
       {
         "en": "amusement park",
         "ipa": "/əˈmjuːzmənt pɑːk/",
-        "uz": "Attraksion baǵı",
+        "kaa": "Attraksion baǵı",
+        "uz": "Attraksionlar bog'i",
+        "ru": null,
         "example": "We rode the roller coaster at the amusement park all day.",
         "emoji": "🎡"
       },
       {
         "en": "mask",
         "ipa": "/mɑːsk/",
-        "uz": "Maska",
+        "kaa": "Maska",
+        "uz": "Niqob",
+        "ru": null,
         "example": "He wore a scary mask for the celebration last night.",
         "emoji": "🎭"
       },
       {
         "en": "musician",
         "ipa": "/mjuːˈzɪʃn/",
-        "uz": "Muzıkant",
+        "kaa": "Muzıkant",
+        "uz": "Musiqachi",
+        "ru": null,
         "example": "A musician played the drum during the whole parade.",
         "emoji": "🎸"
       },
       {
         "en": "pirate",
         "ipa": "/ˈpaɪərət/",
-        "uz": "Qaraqshı",
+        "kaa": "Qaraqshı",
+        "uz": "Qaroqchi",
+        "ru": null,
         "example": "The boy dressed up as a pirate for the party.",
         "emoji": "🏴‍☠️"
       }

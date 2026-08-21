@@ -211,41 +211,47 @@ function shuffle<T>(arr: T[], rng: () => number): T[] {
   return copy;
 }
 
-/** Builds 4 multiple-choice options for `word[field]`, drawing distractors from
+/** Builds 4 multiple-choice options for `pick(word)`, drawing distractors from
  * the same unit first and padding from the global word pool if the unit is too
- * small. `field` is 'en' for English-answer exercises (mcq_kaa2en, listen_pick,
- * fill_blank) or 'uz' (the Karakalpak column) for mcq_en2kaa. */
-export function buildOptions<W extends { id: number; en: string; uz: string }>(
+ * small. `pick` selects the text to quiz on — `(w) => w.en` for English-answer
+ * exercises (mcq_kaa2en, listen_pick, fill_blank), or the translation for the
+ * requesting user's language (mcq_en2kaa) — see `resolveWordText` in
+ * `./wordText`, which is what call sites pass in for that case. Distractors
+ * must come from the same `pick` so a kaa question never leaks a uz option. */
+export function buildOptions<W extends { id: number }>(
   word: W,
   unitWords: W[],
   allWords: W[],
-  field: 'en' | 'uz',
+  pick: (w: W) => string,
   rng: () => number = Math.random,
 ): { options: string[]; correctIndex: number } {
-  const correct = word[field];
+  const correct = pick(word);
   const seen = new Set([correct]);
 
   const fromUnit = shuffle(
-    unitWords.filter((w) => w.id !== word.id && !seen.has(w[field])),
+    unitWords.filter((w) => w.id !== word.id && !seen.has(pick(w))),
     rng,
   );
   const distractors: string[] = [];
   for (const w of fromUnit) {
     if (distractors.length >= 3) break;
-    if (seen.has(w[field])) continue;
-    distractors.push(w[field]);
-    seen.add(w[field]);
+    const text = pick(w);
+    if (seen.has(text)) continue;
+    distractors.push(text);
+    seen.add(text);
   }
 
   if (distractors.length < 3) {
     const fromGlobal = shuffle(
-      allWords.filter((w) => w.id !== word.id && !seen.has(w[field])),
+      allWords.filter((w) => w.id !== word.id && !seen.has(pick(w))),
       rng,
     );
     for (const w of fromGlobal) {
       if (distractors.length >= 3) break;
-      distractors.push(w[field]);
-      seen.add(w[field]);
+      const text = pick(w);
+      if (seen.has(text)) continue;
+      distractors.push(text);
+      seen.add(text);
     }
   }
 

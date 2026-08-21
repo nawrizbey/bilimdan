@@ -133,7 +133,7 @@ adminRouter.get('/units/:id/words', async (req, res, next) => {
     const words = await prisma.word.findMany({
       where: { unitId },
       orderBy: { order: 'asc' },
-      select: { id: true, en: true, ipa: true, uz: true, example: true, emoji: true, order: true },
+      select: { id: true, en: true, ipa: true, kaa: true, uz: true, ru: true, example: true, emoji: true, order: true },
     });
     res.json({ words });
   } catch (err) {
@@ -144,11 +144,11 @@ adminRouter.get('/units/:id/words', async (req, res, next) => {
 adminRouter.post('/units/:id/words', async (req, res, next) => {
   try {
     const unitId = Number(req.params.id);
-    const { en, ipa, uz, example, emoji } = req.body ?? {};
+    const { en, ipa, kaa, uz, ru, example, emoji } = req.body ?? {};
     const agg = await prisma.word.aggregate({ where: { unitId }, _max: { order: true } });
     const nextOrder = (agg._max.order ?? 0) + 1;
     const word = await prisma.word.create({
-      data: { unitId, en, ipa, uz, example, emoji, order: nextOrder },
+      data: { unitId, en, ipa, kaa, uz: uz ?? null, ru: ru ?? null, example, emoji, order: nextOrder },
     });
     res.json({ word });
   } catch (err) {
@@ -156,7 +156,7 @@ adminRouter.post('/units/:id/words', async (req, res, next) => {
   }
 });
 
-const WORD_FIELDS = ['en', 'ipa', 'uz', 'example', 'emoji'] as const;
+const WORD_FIELDS = ['en', 'ipa', 'kaa', 'example', 'emoji'] as const;
 
 /** Bulk word import — same row shape as server/content/units.json's `words`
  * arrays, so content can be prepared as a JSON file and pasted in wholesale
@@ -180,7 +180,7 @@ adminRouter.post('/units/:id/words/bulk', async (req, res, next) => {
           throw badRequest(`So'z #${i + 1}: '${field}' maydanı júdá kerek`, 'INVALID_WORDS');
         }
       }
-      return { en: w.en, ipa: w.ipa, uz: w.uz, example: w.example, emoji: w.emoji };
+      return { en: w.en, ipa: w.ipa, kaa: w.kaa, uz: typeof w.uz === 'string' ? w.uz : null, ru: typeof w.ru === 'string' ? w.ru : null, example: w.example, emoji: w.emoji };
     });
 
     const agg = await prisma.word.aggregate({ where: { unitId }, _max: { order: true } });

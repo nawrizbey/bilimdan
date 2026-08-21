@@ -138,7 +138,11 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
   clearBotFallback(p1.userId);
   clearBotFallback(p2.userId);
 
-  const questions = await prisma.battleQuestion.findMany({ orderBy: { order: 'asc' }, take: 3 });
+  // TASK.md B2 added a `lang` column (kaa/uz) to this table. The WebSocket
+  // protocol has no per-connection language preference yet (that's B1's
+  // job), so this stays hardcoded to 'kaa' — the only language that existed
+  // before B2, and today's exact behavior.
+  const questions = await prisma.battleQuestion.findMany({ where: { lang: 'kaa' }, orderBy: { order: 'asc' }, take: 3 });
   const dbMatch = await prisma.battleMatch.create({
     data: {
       player1Id: p1.userId,

@@ -3,6 +3,7 @@ import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { badRequest, forbidden, notFound } from '../lib/errors';
 import { generateJoinCode } from '../lib/classCode';
+import { parseWordLang, resolveWordText } from '../lib/wordText';
 
 export const teacherRouter = Router();
 
@@ -105,6 +106,7 @@ teacherRouter.get('/classes/:id/roster', async (req, res, next) => {
 
 teacherRouter.get('/classes/:id/hard-words', async (req, res, next) => {
   try {
+    const lang = parseWordLang(req.query.lang);
     const userId = req.userId!;
     await requireTeacher(userId);
     const classId = Number(req.params.id);
@@ -125,7 +127,7 @@ teacherRouter.get('/classes/:id/hard-words', async (req, res, next) => {
       take: HARD_WORDS_LIMIT,
     });
 
-    const words = await prisma.word.findMany({ where: { id: { in: lapseSums.map((l) => l.wordId) } }, select: { id: true, en: true, uz: true } });
+    const words = await prisma.word.findMany({ where: { id: { in: lapseSums.map((l) => l.wordId) } }, select: { id: true, en: true, kaa: true, uz: true } });
     const wordById = new Map(words.map((w) => [w.id, w]));
 
     res.json({
@@ -133,7 +135,7 @@ teacherRouter.get('/classes/:id/hard-words', async (req, res, next) => {
         .map((l) => {
           const word = wordById.get(l.wordId);
           if (!word) return null;
-          return { wordId: word.id, en: word.en, kaa: word.uz, totalLapses: l._sum.lapses ?? 0 };
+          return { wordId: word.id, en: word.en, kaa: resolveWordText(word, lang), totalLapses: l._sum.lapses ?? 0 };
         })
         .filter((w): w is NonNullable<typeof w> => w !== null),
     });

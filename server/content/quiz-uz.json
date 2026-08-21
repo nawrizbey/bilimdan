@@ -1,0 +1,602 @@
+[
+  {
+    "question": "\"the United States\" sóziniń awdarması qaysı?",
+    "options": [
+      "Qo'shma Shtatlar",
+      "Italiya",
+      "Kolumbiya",
+      "Buyuk Britaniya"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"trampolining\" sóziniń awdarması qaysı?",
+    "options": [
+      "Akvalang bilan suvga sho'ng'ish",
+      "Batutda sakrash",
+      "Qoyaga tirmashish",
+      "Shamol taxtasida suzish"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"make sculptures\" sóziniń awdarması qaysı?",
+    "options": [
+      "Musiqa asboblarida chalish",
+      "Ko'cha raqsi qilish",
+      "Charxpalak aylanish",
+      "Haykal yasash"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"dry the dishes\" sóziniń awdarması qaysı?",
+    "options": [
+      "Axlatni chiqarish",
+      "Idishlarni artish",
+      "Dasturxon yozish",
+      "Gullarni sug'orish"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"stew\" sóziniń awdarması qaysı?",
+    "options": [
+      "Karri",
+      "Dimlama",
+      "Lag'mon",
+      "Kabob"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"Aqlli\" inglizshede qalay aytıladı?",
+    "options": [
+      "talkative",
+      "smart",
+      "funny",
+      "sporty"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"kind\" sóziniń awdarması qaysı?",
+    "options": [
+      "Do'stona",
+      "Ijodkor",
+      "Gapdon",
+      "Mehribon"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"costume\" sóziniń awdarması qaysı?",
+    "options": [
+      "Ajdaho",
+      "Qaroqchi",
+      "Kostyum",
+      "Niqob"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"video camera\" sóziniń awdarması qaysı?",
+    "options": [
+      "Noutbuk",
+      "Video kamera",
+      "Elektron kitob o'qigich",
+      "Raqamli kamera"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"Idishlarni artish\" inglizshede qalay aytıladı?",
+    "options": [
+      "dry the dishes",
+      "set the table",
+      "clean my bedroom",
+      "cook dinner"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Qo'rqqan\" inglizshede qalay aytıladı?",
+    "options": [
+      "hungry",
+      "tired",
+      "scared",
+      "interested"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"whale\" sóziniń awdarması qaysı?",
+    "options": [
+      "Dengiz yulduzi",
+      "Kit",
+      "Delfin",
+      "Sakkizoyoq"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"sushi\" sóziniń awdarması qaysı?",
+    "options": [
+      "Kabob",
+      "Baliq va qovurilgan kartoshka",
+      "Sushi",
+      "Karri"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"Adyol\" inglizshede qalay aytıladı?",
+    "options": [
+      "tent",
+      "bowl",
+      "blanket",
+      "plate"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"map\" sóziniń awdarması qaysı?",
+    "options": [
+      "Likopcha",
+      "Xarita",
+      "Chodir",
+      "Kosa"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"canoeing\" sóziniń awdarması qaysı?",
+    "options": [
+      "Kartingda poyga qilish",
+      "Qoyaga tirmashish",
+      "Kanoeda eshkak eshish",
+      "Batutda sakrash"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"Colombia\" sóziniń awdarması qaysı?",
+    "options": [
+      "Ispaniya",
+      "Meksika",
+      "Buyuk Britaniya",
+      "Kolumbiya"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"Sportchan\" inglizshede qalay aytıladı?",
+    "options": [
+      "sporty",
+      "shy",
+      "funny",
+      "talkative"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"read poetry\" sóziniń awdarması qaysı?",
+    "options": [
+      "Portret chizish",
+      "Jonglyorlik qilish",
+      "Musiqa asboblarida chalish",
+      "She'r o'qish"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"hiking\" sóziniń awdarması qaysı?",
+    "options": [
+      "Qoyaga tirmashish",
+      "Piyoda sayohat qilish",
+      "Kartingda poyga qilish",
+      "To'lqinda taxtada suzish"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"Qish\" inglizshede qalay aytıladı?",
+    "options": [
+      "winter",
+      "storm",
+      "monsoon",
+      "fall"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Orol\" inglizshede qalay aytıladı?",
+    "options": [
+      "jungle",
+      "waterfall",
+      "volcano",
+      "island"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"hardworking\" sóziniń awdarması qaysı?",
+    "options": [
+      "Uyatchan",
+      "Ijodkor",
+      "Mehribon",
+      "Mehnatsevar"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"rowing\" sóziniń awdarması qaysı?",
+    "options": [
+      "Batutda sakrash",
+      "Nay bilan suzish",
+      "Qayiqda eshkak eshish",
+      "Qoyaga tirmashish"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"tablet\" sóziniń awdarması qaysı?",
+    "options": [
+      "Planshet",
+      "Noutbuk",
+      "Smartfon",
+      "Elektron kitob o'qigich"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"France\" sóziniń awdarması qaysı?",
+    "options": [
+      "Meksika",
+      "Fransiya",
+      "Xitoy",
+      "Buyuk Britaniya"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"worried\" sóziniń awdarması qaysı?",
+    "options": [
+      "Xavotirlangan",
+      "Qo'rqqan",
+      "Charchagan",
+      "Chanqagan"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"space station\" sóziniń awdarması qaysı?",
+    "options": [
+      "Oy",
+      "Kosmonavt",
+      "Kosmik kema",
+      "Kosmik stansiya"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"Kloun\" inglizshede qalay aytıladı?",
+    "options": [
+      "float",
+      "mask",
+      "pirate",
+      "clown"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"China\" sóziniń awdarması qaysı?",
+    "options": [
+      "Meksika",
+      "Xitoy",
+      "Italiya",
+      "Kolumbiya"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"jellyfish\" sóziniń awdarması qaysı?",
+    "options": [
+      "Meduza",
+      "Toshbaqa",
+      "Sakkizoyoq",
+      "Skat"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Zerikkan\" inglizshede qalay aytıladı?",
+    "options": [
+      "scared",
+      "surprised",
+      "bored",
+      "angry"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"bodyboarding\" sóziniń awdarması qaysı?",
+    "options": [
+      "To'lqinda taxtada suzish",
+      "Qoyaga tirmashish",
+      "Piyoda sayohat qilish",
+      "Kanoeda eshkak eshish"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"turtle\" sóziniń awdarması qaysı?",
+    "options": [
+      "Toshbaqa",
+      "Sakkizoyoq",
+      "Skat",
+      "Qisqichbaqa"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Kulgili\" inglizshede qalay aytıladı?",
+    "options": [
+      "sporty",
+      "funny",
+      "hardworking",
+      "naughty"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"angry\" sóziniń awdarması qaysı?",
+    "options": [
+      "Och",
+      "Hayratlangan",
+      "Jahldor",
+      "Xavotirlangan"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"scuba diving\" sóziniń awdarması qaysı?",
+    "options": [
+      "Akvalang bilan suvga sho'ng'ish",
+      "Piyoda sayohat qilish",
+      "Qayiqda eshkak eshish",
+      "Nay bilan suzish"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Paelya\" inglizshede qalay aytıladı?",
+    "options": [
+      "paella",
+      "kebabs",
+      "sushi",
+      "dumplings"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"Cho'l\" inglizshede qalay aytıladı?",
+    "options": [
+      "desert",
+      "volcano",
+      "lake",
+      "mountain"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"text message\" sóziniń awdarması qaysı?",
+    "options": [
+      "Elektron kitob",
+      "Lug'at",
+      "Onlayn o'yin",
+      "Qisqa xabar"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"dictionary\" sóziniń awdarması qaysı?",
+    "options": [
+      "Qisqa xabar",
+      "Sayt",
+      "Lug'at",
+      "Jurnal"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"astronaut\" sóziniń awdarması qaysı?",
+    "options": [
+      "Kosmonavt",
+      "Kosmik kema",
+      "Kosmik laboratoriya",
+      "Kosmik stansiya"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"MP4 player\" sóziniń awdarması qaysı?",
+    "options": [
+      "Raqamli kamera",
+      "O'yin konsoli",
+      "Planshet",
+      "MP4 pleer"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"volcano\" sóziniń awdarması qaysı?",
+    "options": [
+      "Ko'l",
+      "Tog'",
+      "Vulqon",
+      "G'or"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"Nay bilan suzish\" inglizshede qalay aytıladı?",
+    "options": [
+      "go-carting",
+      "windsurfing",
+      "snorkeling",
+      "rowing"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"text a friend\" sóziniń awdarması qaysı?",
+    "options": [
+      "Boshqalarga yordam berish",
+      "Do'stga xabar yozish",
+      "Yig'lash",
+      "Qichqirish"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"seal\" sóziniń awdarması qaysı?",
+    "options": [
+      "Skat",
+      "Dengiz yulduzi",
+      "Kit",
+      "Tyulen"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"Quloqchin\" inglizshede qalay aytıladı?",
+    "options": [
+      "headphones",
+      "MP4 player",
+      "smartphone",
+      "video camera"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"sweep the floor\" sóziniń awdarması qaysı?",
+    "options": [
+      "Kechki ovqat pishirish",
+      "Gullarni sug'orish",
+      "Polni supurish",
+      "Idishlarni artish"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"Russia\" sóziniń awdarması qaysı?",
+    "options": [
+      "Ispaniya",
+      "Kolumbiya",
+      "Italiya",
+      "Rossiya"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"interested\" sóziniń awdarması qaysı?",
+    "options": [
+      "Xavotirlangan",
+      "Hayratlangan",
+      "Qiziqqan",
+      "Charchagan"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"surprised\" sóziniń awdarması qaysı?",
+    "options": [
+      "Hayajonlangan",
+      "Hayratlangan",
+      "Jahldor",
+      "Charchagan"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"Earth\" sóziniń awdarması qaysı?",
+    "options": [
+      "Yer",
+      "Kosmik laboratoriya",
+      "Kosmonavt",
+      "Mars"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"set the table\" sóziniń awdarması qaysı?",
+    "options": [
+      "Xonamni tozalash",
+      "Dasturxon yozish",
+      "Idishlarni artish",
+      "To'shagimni yig'ishtirish"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"Xavotirlangan\" inglizshede qalay aytıladı?",
+    "options": [
+      "bored",
+      "scared",
+      "surprised",
+      "worried"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "question": "\"glass\" sóziniń awdarması qaysı?",
+    "options": [
+      "Gaz",
+      "Shisha",
+      "Elektr",
+      "Alyuminiy"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "\"tent\" sóziniń awdarması qaysı?",
+    "options": [
+      "Chodir",
+      "Uyqu xaltasi",
+      "Likopcha",
+      "Suv shishasi"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "question": "\"drums\" sóziniń awdarması qaysı?",
+    "options": [
+      "Klarnet",
+      "Klaviatura",
+      "Baraban",
+      "Truba"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"laptop\" sóziniń awdarması qaysı?",
+    "options": [
+      "O'yin konsoli",
+      "MP4 pleer",
+      "Noutbuk",
+      "Planshet"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "\"shout\" sóziniń awdarması qaysı?",
+    "options": [
+      "Do'stga xabar yozish",
+      "Kulish",
+      "Qichqirish",
+      "Sakrash"
+    ],
+    "correctIndex": 2
+  }
+]

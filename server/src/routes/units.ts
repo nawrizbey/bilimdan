@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { notFound } from '../lib/errors';
+import { parseWordLang, resolveWordText } from '../lib/wordText';
 
 export const unitsRouter = Router();
 
@@ -33,6 +34,7 @@ unitsRouter.get('/', requireAuth, async (req, res, next) => {
 
 unitsRouter.get('/:id/words', requireAuth, async (req, res, next) => {
   try {
+    const lang = parseWordLang(req.query.lang);
     const unitId = Number(req.params.id);
     const unit = await prisma.unit.findUnique({ where: { id: unitId } });
     if (!unit) throw notFound('Mavzu topilmadi');
@@ -49,7 +51,10 @@ unitsRouter.get('/:id/words', requireAuth, async (req, res, next) => {
         id: w.id,
         en: w.en,
         ipa: w.ipa,
-        uz: w.uz,
+        // Wire key stays `uz` for backward compatibility with existing
+        // clients (Oyınlar) even when it's carrying kaa or (later) other
+        // languages — see the identical note on learn.ts's publicWord.
+        uz: resolveWordText(w, lang),
         example: w.example,
         emoji: w.emoji,
         known: knownMap.get(w.id) ?? false,
