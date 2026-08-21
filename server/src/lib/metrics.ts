@@ -68,10 +68,15 @@ export function resolveRange(fromQ: unknown, toQ: unknown): MetricsRange {
 
 /** Working agreement #6 (TASK.md): demo/seed accounts must never be counted
  * in a metric that feeds the grant application. A3 seeds demo users behind
- * a `demo_` username prefix specifically so this filter can find them —
- * keep this in sync with that prefix if it ever changes. */
+ * a `demo_` username prefix so this filter can find them — plus the single
+ * legacy `demo` account from the original seed.ts (predates that
+ * convention, still used by the login screen's "Demo retinde kóriw"
+ * button), matched explicitly since it doesn't carry the prefix. Keep both
+ * arms in sync if either naming ever changes. */
+const DEMO_USERNAME_FILTER = { OR: [{ username: { startsWith: 'demo_' } }, { username: 'demo' }] };
+
 async function getDemoUserIds(): Promise<number[]> {
-  const rows = await prisma.user.findMany({ where: { username: { startsWith: 'demo_' } }, select: { id: true } });
+  const rows = await prisma.user.findMany({ where: DEMO_USERNAME_FILTER, select: { id: true } });
   return rows.map((r) => r.id);
 }
 
@@ -113,7 +118,7 @@ export interface AdminMetrics {
 export async function computeAdminMetrics(range: MetricsRange): Promise<AdminMetrics> {
   const demoUserIds = await getDemoUserIds();
   const excludeUserId = demoUserIds.length > 0 ? { notIn: demoUserIds } : undefined;
-  const excludeUsername = { not: { startsWith: 'demo_' } } as const;
+  const excludeUsername = { notIn: ['demo'], not: { startsWith: 'demo_' } };
 
   // Fetch one extra trailing week before `from` so a retention pair
   // (week N -> week N+1) whose week N starts just before the visible range
