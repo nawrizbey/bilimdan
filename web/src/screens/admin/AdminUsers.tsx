@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { adminFetch } from './adminApi';
 
+type AdminRole = 'student' | 'teacher' | 'director';
+
 interface AdminUser {
   id: number;
   username: string;
   fullName: string;
-  role: 'student' | 'teacher';
+  role: AdminRole;
   xp: number;
   streak: number;
   createdAt: string;
@@ -13,6 +15,12 @@ interface AdminUser {
   district: string;
   school: string;
 }
+
+const ROLE_BADGE_CLASS: Record<AdminRole, string> = {
+  teacher: 'bg-violet-100 text-violet-700',
+  director: 'bg-sky-100 text-sky-700',
+  student: 'bg-slate-100 text-slate-600',
+};
 
 export function AdminUsers() {
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -30,8 +38,8 @@ export function AdminUsers() {
     load();
   }, []);
 
-  async function toggleRole(user: AdminUser) {
-    const nextRole = user.role === 'teacher' ? 'student' : 'teacher';
+  async function setRole(user: AdminUser, nextRole: AdminRole) {
+    if (nextRole === user.role) return;
     setBusyId(user.id);
     try {
       await adminFetch(`/users/${user.id}/role`, { method: 'PATCH', body: JSON.stringify({ role: nextRole }) });
@@ -66,22 +74,19 @@ export function AdminUsers() {
                 <td className="py-2 px-3 text-slate-500">{u.school}</td>
                 <td className="py-2 px-3 text-slate-500">{u.xp}</td>
                 <td className="py-2 px-3">
-                  <span
-                    className={`px-2 py-[2px] rounded-full text-xs font-semibold ${
-                      u.role === 'teacher' ? 'bg-violet-100 text-violet-700' : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    {u.role}
-                  </span>
+                  <span className={`px-2 py-[2px] rounded-full text-xs font-semibold ${ROLE_BADGE_CLASS[u.role]}`}>{u.role}</span>
                 </td>
                 <td className="py-2 px-3">
-                  <button
-                    onClick={() => toggleRole(u)}
+                  <select
+                    value={u.role}
+                    onChange={(e) => setRole(u, e.target.value as AdminRole)}
                     disabled={busyId === u.id}
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-800 disabled:opacity-50"
+                    className="text-xs font-semibold text-slate-700 border border-slate-200 rounded px-1.5 py-1 disabled:opacity-50"
                   >
-                    {u.role === 'teacher' ? 'Demote to student' : 'Promote to teacher'}
-                  </button>
+                    <option value="student">student</option>
+                    <option value="teacher">teacher</option>
+                    <option value="director">director</option>
+                  </select>
                 </td>
               </tr>
             ))}

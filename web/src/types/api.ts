@@ -2,7 +2,7 @@ export interface ApiUser {
   id: number;
   username: string;
   fullName: string;
-  role: 'student' | 'teacher';
+  role: 'student' | 'teacher' | 'director';
   region: string;
   district: string;
   school: string;
@@ -238,6 +238,27 @@ export interface HardWordAggregate {
   en: string;
   kaa: string;
   totalLapses: number;
+}
+
+// --- School dashboard (director role, TASK.md B3) ---
+
+export interface SchoolOverview {
+  totals: {
+    studentsRegistered: number;
+    activeThisWeek: number;
+    wordsLearnedSchoolWide: number;
+    averageStreak: number;
+  };
+  sparkline: { dateKey: string; activeCount: number }[];
+}
+
+export interface SchoolClassSummary {
+  id: number;
+  name: string;
+  teacherName: string;
+  memberCount: number;
+  averageWordsKnown: number;
+  activeThisWeekShare: number;
 }
 
 export interface ApiQuizQuestion {

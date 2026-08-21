@@ -39,6 +39,7 @@ model School {
 enum UserRole {
   student
   teacher
+  director // TASK.md B3 — scoped to the user's existing schoolId, no new join table
 }
 
 model User {

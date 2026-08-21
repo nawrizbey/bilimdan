@@ -90,7 +90,7 @@ interface AppState {
   authStatus: AuthStatus;
   userId: number | null;
   studentName: string;
-  role: 'student' | 'teacher';
+  role: 'student' | 'teacher' | 'director';
   uiLang: SupportedLang;
   region: string;
   district: string;

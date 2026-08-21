@@ -17,7 +17,9 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const role = useAppStore((s) => s.role);
   const goalPct = Math.min(100, Math.round((goalDone / goalMin) * 100));
   const location = useLocation();
-  const navItems = NAV_ITEMS.filter((item) => !item.teacherOnly || role === 'teacher');
+  const navItems = NAV_ITEMS.filter(
+    (item) => (!item.teacherOnly || role === 'teacher') && (!item.directorOnly || role === 'director'),
+  );
 
   useEffect(() => {
     onClose();

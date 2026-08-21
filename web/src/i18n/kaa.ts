@@ -31,6 +31,7 @@ export const kaa = {
     listen: 'Tıńlap úyren',
     leaders: 'Reyting',
     teacher: 'Muǵallim',
+    school: 'Mektep',
     profile: 'Profil',
     settings: 'Sazlawlar',
     grade: '5–6 KLASS · INGLIZ TILI',
@@ -173,6 +174,23 @@ export const kaa = {
     riskBehind: 'Klasstan artta qalıp atır',
     riskStreakBroken: 'Seriyası jaqında úzildi',
     riskDotAria: 'Itibar dárejesi: {{level}}',
+  },
+
+  // TASK.md B3 — director-only school-level dashboard.
+  school: {
+    title: 'Mektep paneli',
+    statStudents: 'Dizimnen ótken oqıwshılar',
+    statActiveWeek: 'Bul apta belsendi',
+    statWordsLearned: 'Mektep boyınsha úyrenilgen sózler',
+    statAvgStreak: 'Ortasha seriya',
+    sparklineTitle: 'Aqırǵı 30 kún belsendiligi',
+    classesTitle: 'Mektep klassları',
+    classesEmpty: 'Bul mektepte hali klass joq',
+    classesName: 'Klass',
+    classesTeacher: 'Muǵallim',
+    classesMembers: 'Oqıwshılar',
+    classesAvgWords: 'Ortasha bilgen sózler',
+    classesActiveShare: 'Bul apta belsendi',
   },
 
   quiz: {

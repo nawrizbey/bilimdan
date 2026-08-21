@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { RequireAuth } from './components/RequireAuth';
+import { RequireDirector } from './components/RequireDirector';
 import { RequireTeacher } from './components/RequireTeacher';
 import { RouteLoader } from './components/RouteLoader';
 import { UpdateToast } from './components/UpdateToast';
@@ -23,6 +24,7 @@ const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => (
 const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 const AdminApp = lazy(() => import('./screens/admin/AdminApp').then((m) => ({ default: m.AdminApp })));
 const TeacherScreen = lazy(() => import('./screens/TeacherScreen').then((m) => ({ default: m.TeacherScreen })));
+const SchoolScreen = lazy(() => import('./screens/SchoolScreen').then((m) => ({ default: m.SchoolScreen })));
 
 function App() {
   const loadSession = useAppStore((s) => s.loadSession);
@@ -64,6 +66,14 @@ function App() {
               <RequireTeacher>
                 <TeacherScreen />
               </RequireTeacher>
+            }
+          />
+          <Route
+            path="school"
+            element={
+              <RequireDirector>
+                <SchoolScreen />
+              </RequireDirector>
             }
           />
           <Route path="profile" element={<ProfileScreen />} />

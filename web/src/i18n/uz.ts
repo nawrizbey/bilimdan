@@ -34,6 +34,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
     listen: "Tinglab o'rgan",
     leaders: 'Reyting',
     teacher: "O'qituvchi",
+    school: 'Maktab',
     profile: 'Profil',
     settings: 'Sozlamalar',
     grade: '5–6 SINF · INGLIZ TILI',
@@ -176,6 +177,23 @@ export const uz: DeepStringRecord<typeof kaa> = {
     riskBehind: 'Sinfdan orqada qolyapti',
     riskStreakBroken: 'Seriyasi yaqinda uzildi',
     riskDotAria: "E'tibor darajasi: {{level}}",
+  },
+
+  // TASK.md B3 — director-only school-level dashboard.
+  school: {
+    title: 'Maktab paneli',
+    statStudents: "Ro'yxatdan o'tgan o'quvchilar",
+    statActiveWeek: 'Bu hafta faol',
+    statWordsLearned: "Maktab bo'yicha o'rganilgan so'zlar",
+    statAvgStreak: "O'rtacha seriya",
+    sparklineTitle: "So'nggi 30 kun faolligi",
+    classesTitle: 'Maktab sinflari',
+    classesEmpty: "Bu maktabda hali sinf yo'q",
+    classesName: 'Sinf',
+    classesTeacher: "O'qituvchi",
+    classesMembers: "O'quvchilar",
+    classesAvgWords: "O'rtacha bilgan so'zlar",
+    classesActiveShare: 'Bu hafta faol',
   },
 
   quiz: {

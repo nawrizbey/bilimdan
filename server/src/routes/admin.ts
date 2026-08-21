@@ -370,7 +370,9 @@ adminRouter.patch('/users/:id/role', async (req, res, next) => {
     const id = Number(req.params.id);
     const { role } = req.body ?? {};
     if (!id) throw badRequest('User id qáte');
-    if (role !== 'student' && role !== 'teacher') throw badRequest("role 'student' yamasa 'teacher' bolıwı kerek");
+    if (role !== 'student' && role !== 'teacher' && role !== 'director') {
+      throw badRequest("role 'student', 'teacher' yamasa 'director' bolıwı kerek");
+    }
 
     const user = await prisma.user.findUnique({ where: { id } });
     if (!user) throw notFound('Paydalanıwshı tabılmadı');
