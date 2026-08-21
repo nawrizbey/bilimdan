@@ -17,7 +17,7 @@ export function LoginScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [showForgotMessage, setShowForgotMessage] = useState(false);
 
-  const doLogin = async (u: string, p: string) => {
+  const doLogin = async (u: string, p: string, redirectTo = '/app/dashboard') => {
     if (!u.trim() || !p.trim()) {
       setError(t('login.fillBoth'));
       return;
@@ -26,7 +26,7 @@ export function LoginScreen() {
     setSubmitting(true);
     try {
       await login(u.trim(), p, rememberMe);
-      navigate('/app/dashboard');
+      navigate(redirectTo);
     } catch (err) {
       setError(err instanceof ApiError ? getErrorMessage(t, err) : t('common.networkError'));
     } finally {
@@ -40,6 +40,8 @@ export function LoginScreen() {
   };
 
   const handleDemoLogin = () => doLogin('demo', 'demo1234');
+  // TASK.md A3 — server/src/seedDemo.ts creates this account (npm run seed:demo).
+  const handleDemoTeacherLogin = () => doLogin('demo_muǵallim', 'demo1234', '/app/teacher');
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-app-bg">
@@ -159,6 +161,14 @@ export function LoginScreen() {
             className="w-full bg-white text-[#475569] border-2 border-border rounded-[15px] py-3 font-sans font-extrabold text-[14px] cursor-pointer mb-[22px] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {t('login.demoLogin')}
+          </button>
+          <button
+            type="button"
+            onClick={handleDemoTeacherLogin}
+            disabled={submitting}
+            className="w-full bg-transparent text-text-softer border-none py-1 font-sans font-bold text-[13px] cursor-pointer mb-[18px] underline decoration-dotted disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {t('login.demoTeacherLogin')}
           </button>
 
           <div className="text-center text-[14px] font-bold text-text-softer">

@@ -293,6 +293,7 @@ export const kaa = {
       "Házirshe bul múmkinshilik joq. Paroldı qayta tiklew ushın oqıtıwshıńızǵa yaki mektep basshılıǵına jolıǵıń.",
     submit: 'Kiriw →',
     demoLogin: "👀 Demo retinde kóriw",
+    demoTeacherLogin: '🧑‍🏫 Muǵallim retinde kóriw',
     noAccount: 'Akkauntıńız joqpa?',
     signupLink: 'Dizimnen ótiń',
     fillBoth: 'Paydalanıwshı atı hám paroldı kiritiń',
