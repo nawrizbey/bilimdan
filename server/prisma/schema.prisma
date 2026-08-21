@@ -60,6 +60,7 @@ model User {
   sfxEnabled      Boolean   @default(true)
   headEnabled     Boolean   @default(true)
   notifyEnabled   Boolean   @default(false)
+  uiLang          String    @default("kaa") // TASK.md B1 — 'kaa' | 'uz'. Follows the account across devices.
   wordsKnownCount Int       @default(0)
   speakAttemptsCount Int    @default(0)
   battleWins      Int       @default(0)

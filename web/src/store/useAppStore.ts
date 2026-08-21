@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api, ApiError, getToken, setToken } from '../lib/api';
+import i18nInstance, { isSupportedLang, setLang, type SupportedLang } from '../i18n';
 import {
   completeLearnSession as apiCompleteLearnSession,
   getActiveLearnSession,
@@ -90,6 +91,7 @@ interface AppState {
   userId: number | null;
   studentName: string;
   role: 'student' | 'teacher';
+  uiLang: SupportedLang;
   region: string;
   district: string;
   school: string;
@@ -202,6 +204,11 @@ interface AppState {
   toggleSetting: (key: keyof SettingsToggles) => Promise<void>;
   setGoalMin: (min: number) => Promise<void>;
   joinClass: (code: string) => Promise<string>;
+  // TASK.md B1 — switches the UI language immediately (client-side), and
+  // persists it server-side for a logged-in user so it follows the account
+  // across devices. Safe to call while logged out (e.g. from the landing
+  // page or login screen) — it just skips the server half then.
+  setUiLang: (lang: SupportedLang) => Promise<void>;
 }
 
 const emptySignupForm: SignupForm = {
@@ -216,11 +223,20 @@ const emptySignupForm: SignupForm = {
 let quizAdvanceTimeout: ReturnType<typeof setTimeout> | undefined;
 let listenAdvanceTimeout: ReturnType<typeof setTimeout> | undefined;
 
+/** Applying a user record also snaps the client's UI language to the
+ * account's saved preference — the point of persisting it server-side (B1)
+ * is that it follows the account across devices/browsers, so a stored
+ * preference always wins over whatever was previously showing. Only actually
+ * switches (and touches localStorage) when it's a real change. */
 function userToFields(user: ApiUser) {
+  if (isSupportedLang(user.uiLang) && i18nInstance.language !== user.uiLang) {
+    setLang(user.uiLang);
+  }
   return {
     userId: user.id,
     studentName: user.fullName.split(' ')[0] || user.username,
     role: user.role,
+    uiLang: isSupportedLang(user.uiLang) ? user.uiLang : 'kaa',
     region: user.region,
     district: user.district,
     school: user.school,
@@ -307,6 +323,7 @@ export const useAppStore = create<AppState>((set, get) => {
   userId: null,
   studentName: '',
   role: 'student',
+  uiLang: (isSupportedLang(i18nInstance.language) ? i18nInstance.language : 'kaa') as SupportedLang,
   region: '',
   district: '',
   school: '',
@@ -423,7 +440,7 @@ export const useAppStore = create<AppState>((set, get) => {
   loadUnitWords: async (unitId) => {
     set({ loadingUnitWords: true });
     try {
-      const { unit, words } = await api.get<UnitWordsResponse>(`/api/units/${unitId}/words`);
+      const { unit, words } = await api.get<UnitWordsResponse>(`/api/units/${unitId}/words?lang=${i18nInstance.language}`);
       set({
         currentUnitId: unit.id,
         currentUnitTitle: unit.title,
@@ -684,7 +701,7 @@ export const useAppStore = create<AppState>((set, get) => {
   quizQuestions: [],
   loadQuiz: async () => {
     if (get().quizQuestions.length > 0) return;
-    const { questions } = await api.get<{ questions: ApiQuizQuestion[] }>('/api/quiz');
+    const { questions } = await api.get<{ questions: ApiQuizQuestion[] }>(`/api/quiz?lang=${i18nInstance.language}`);
     set({ quizQuestions: questions });
   },
   qq: 0,
@@ -770,6 +787,13 @@ export const useAppStore = create<AppState>((set, get) => {
   joinClass: async (code) => {
     const { className } = await apiJoinClass(code);
     return className;
+  },
+  setUiLang: async (lang) => {
+    setLang(lang);
+    set({ uiLang: lang });
+    if (get().authStatus === 'authenticated') {
+      await syncUser(api.patch<{ user: ApiUser }>('/api/settings', { uiLang: lang }));
+    }
   },
   };
 });

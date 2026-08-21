@@ -26,6 +26,7 @@ export function serializeUser(user: UserWithLocation) {
     battleWins: user.battleWins,
     battleLosses: user.battleLosses,
     battleDraws: user.battleDraws,
+    uiLang: user.uiLang,
     settings: {
       mic: user.micEnabled,
       sfx: user.sfxEnabled,

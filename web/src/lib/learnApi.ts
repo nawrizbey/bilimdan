@@ -1,4 +1,5 @@
 import { api } from './api';
+import i18n from '../i18n';
 import type {
   BlockKey,
   ExerciseType,
@@ -15,19 +16,24 @@ export function getLearnPath() {
 }
 
 export function startLessonSession(unitId: number, lessonIndex: number, block: BlockKey) {
-  return api.post<LearnSessionStartResponse>('/api/learn/session-start', { type: 'lesson', unitId, lessonIndex, block });
+  return api.post<LearnSessionStartResponse>(`/api/learn/session-start?lang=${i18n.language}`, {
+    type: 'lesson',
+    unitId,
+    lessonIndex,
+    block,
+  });
 }
 
 export function startReviewSession() {
-  return api.post<LearnSessionStartResponse>('/api/learn/session-start', { type: 'review' });
+  return api.post<LearnSessionStartResponse>(`/api/learn/session-start?lang=${i18n.language}`, { type: 'review' });
 }
 
 export function startHardSession() {
-  return api.post<LearnSessionStartResponse>('/api/learn/session-start', { type: 'hard' });
+  return api.post<LearnSessionStartResponse>(`/api/learn/session-start?lang=${i18n.language}`, { type: 'hard' });
 }
 
 export function getActiveLearnSession() {
-  return api.get<{ session: null } | LearnSessionActiveData>('/api/learn/session-active');
+  return api.get<{ session: null } | LearnSessionActiveData>(`/api/learn/session-active?lang=${i18n.language}`);
 }
 
 export function postLearnAnswer(

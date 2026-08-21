@@ -9,14 +9,20 @@ export const profileRouter = Router();
 const userInclude = { region: true, district: true, school: true } as const;
 const ALLOWED_GOAL_MINUTES = [15, 20, 30, 45];
 
+const UI_LANGS = ['kaa', 'uz'] as const;
+
 profileRouter.patch('/settings', requireAuth, async (req, res, next) => {
   try {
-    const { mic, sfx, head, notify } = req.body ?? {};
-    const data: Record<string, boolean> = {};
+    const { mic, sfx, head, notify, uiLang } = req.body ?? {};
+    const data: Record<string, boolean | string> = {};
     if (typeof mic === 'boolean') data.micEnabled = mic;
     if (typeof sfx === 'boolean') data.sfxEnabled = sfx;
     if (typeof head === 'boolean') data.headEnabled = head;
     if (typeof notify === 'boolean') data.notifyEnabled = notify;
+    if (typeof uiLang === 'string') {
+      if (!(UI_LANGS as readonly string[]).includes(uiLang)) throw badRequest("Til noto'g'ri");
+      data.uiLang = uiLang;
+    }
 
     const user = await prisma.user.update({ where: { id: req.userId }, data, include: userInclude });
     res.json({ user: serializeUser(user) });

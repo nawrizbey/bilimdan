@@ -1,4 +1,5 @@
 import { api } from './api';
+import i18n from '../i18n';
 import type { ClassRosterEntry, HardWordAggregate, TeacherClass } from '../types/api';
 
 export function getTeacherClasses() {
@@ -14,5 +15,5 @@ export function getClassRoster(classId: number) {
 }
 
 export function getClassHardWords(classId: number) {
-  return api.get<{ hardWords: HardWordAggregate[] }>(`/api/teacher/classes/${classId}/hard-words`);
+  return api.get<{ hardWords: HardWordAggregate[] }>(`/api/teacher/classes/${classId}/hard-words?lang=${i18n.language}`);
 }

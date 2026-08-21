@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 
 const TOGGLES: { key: 'mic' | 'head' | 'sfx' | 'notify'; emoji: string; titleKey: string; descKey: string }[] = [
   { key: 'mic', emoji: '🎙️', titleKey: 'settings.micTitle', descKey: 'settings.micDesc' },
@@ -105,6 +106,11 @@ export function SettingsScreen() {
             );
           })}
         </div>
+      </div>
+
+      <div className="bg-white border border-border-2 rounded-[22px] p-[22px] mb-[18px]" style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}>
+        <div className="text-[11px] font-extrabold text-text-softer tracking-[.06em] mb-[14px]">{t('settings.languageSection')}</div>
+        <LanguageSwitcher variant="full" />
       </div>
 
       <div className="bg-white border border-border-2 rounded-[22px] p-[22px] mb-[18px]" style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}>

@@ -1,0 +1,413 @@
+// Uzbek (Latin script) UI strings — TASK.md B1. Mirrors kaa.ts key-for-key.
+// The `DeepStringRecord<typeof kaa>` annotation below is the compile-time
+// guard (see ./types.ts) that keeps this file from drifting out of sync —
+// a key added to kaa.ts and forgotten here fails `tsc`.
+//
+// The product name is NOT a translatable string — it comes from ../lib/brand
+// so every locale renders the same brand.
+import { APP_NAME } from '../lib/brand';
+import { kaa } from './kaa';
+import type { DeepStringRecord } from './types';
+
+export const uz: DeepStringRecord<typeof kaa> = {
+  common: {
+    cancel: 'Bekor qilish',
+    save: 'Saqlash',
+    retry: '↻ Qayta urinish',
+    loading: 'Yuklanmoqda…',
+    loadError: "Yuklab bo'lmadi",
+    home: 'Bosh sahifa',
+    submitting: 'Kuting…',
+    networkError: "Tarmoqqa ulanishda xatolik. Qayta urinib ko'ring.",
+    appName: APP_NAME,
+    minutes: 'daqiqa',
+    words: "so'z",
+    you: '(siz)',
+  },
+
+  nav: {
+    dashboard: 'Bosh sahifa',
+    learn: "So'z o'rganish",
+    battle: "O'yinlar",
+    liveBadge: 'JONLI',
+    quiz: 'Test / Viktorina',
+    listen: "Tinglab o'rgan",
+    leaders: 'Reyting',
+    teacher: "O'qituvchi",
+    profile: 'Profil',
+    settings: 'Sozlamalar',
+    grade: '5–6 SINF · INGLIZ TILI',
+    ariaMain: 'Asosiy navigatsiya',
+    closeMenu: 'Menyuni yopish',
+    todayGoal: 'Bugungi maqsad',
+  },
+
+  routeLoader: {
+    loading: 'Yuklanmoqda…',
+  },
+
+  offline: {
+    banner: "Internet yo'q — javoblaringiz saqlanmoqda, ulanganda avtomatik yuboriladi",
+  },
+
+  topbar: {
+    openMenu: 'Menyuni ochish',
+    searchPlaceholder: "So'z yoki mavzu qidirish…",
+    noResults: 'Hech narsa topilmadi',
+  },
+
+  dashboard: {
+    welcomeBadge: '👋 Xush kelibsiz',
+    greeting: 'Salom, {{name}}!',
+    minutesLeftWithUnit: "Bugun yana <b>{{remaining}} daqiqa</b> qoldi. Keling, <b>{{unit}}</b> mavzusini davom ettiramiz!",
+    minutesLeftWithReview: "Bugun yana <b>{{remaining}} daqiqa</b> qoldi. <b>{{count}} so'z</b> takrorlashni kutmoqda!",
+    minutesLeft: 'Bugun yana <b>{{remaining}} daqiqa</b> qoldi. Davom etamizmi?',
+    continueBtn: 'Davom ettirish →',
+    battleBtn: "🎮 O'yinlarga kirish",
+    goalRingLabel: 'maqsad',
+    todayLesson: "Bugungi mashg'ulot",
+    great: 'Ajoyib! Davom eting 💪',
+    streakDays: 'Ketma-ket kunlar',
+    day: 'kun',
+    totalWords: "Barcha so'zlar",
+    keepGoing: 'Davom eting!',
+    todayLessons: "Bugungi mashg'ulotlar",
+    aboutMinutes: '~30 daqiqa',
+    wordCountWithMinutes: "{{count}} so'z · ~{{mins}} daqiqa",
+    wordsPreparing: "So'zlar tayyorlanmoqda",
+    start: 'Boshlash',
+    dailyQuiz: 'Kunlik test',
+    quizMeta: '10 savol · 7 daqiqa',
+    schoolLeaderboard: 'Maktab reytingi',
+    seeFullLeaderboard: "To'liq reytingni ko'rish →",
+    questsTitle: 'Kunlik topshiriqlar',
+    questBlocks: '3 blok tugatish',
+    questNewWords: "2 ta yangi so'z o'rganish",
+    questCorrect: "20 ta to'g'ri javob berish",
+    questXp: '+{{xp}} XP',
+    questDone: 'Tugallandi ✓',
+  },
+
+  leaders: {
+    title: 'Reyting 🏆',
+    subtitle: "Hudud va maktab bo'yicha eng faol 5–6-sinf o'quvchilari",
+    scopeSchool: 'Maktab',
+    scopeDistrict: 'Tuman',
+    scopeRegion: 'Viloyat',
+    scopeRepublic: 'Respublika',
+    rankInSchool: 'Maktabda',
+    rankInDistrict: 'Tumanda',
+    rankInRegion: 'Viloyatda',
+    rankInRepublic: 'Respublikada',
+    wholeRepublicLabel: "Butun O'zbekiston",
+    noStudentsYet: "Bu guruhda hali o'quvchilar yo'q.",
+  },
+
+  profile: {
+    gradeLevel: '{{grade}}-sinf · Daraja {{level}}',
+    level: 'Daraja {{level}}',
+    xpToNextLevel: '{{xpInLevel}} / {{xpForNextLevel}} XP · {{nextLevel}}-darajagacha {{remaining}} XP',
+    statWords: "O'rganilgan so'z",
+    statStreak: 'Ketma-ket kun',
+    statWins: "G'alabalar",
+    statLevel: 'Daraja',
+    achievements: 'Yutuqlar va nishonlar',
+    badgesLoadError: "Yutuqlarni yuklab bo'lmadi",
+  },
+
+  settings: {
+    title: 'Sozlamalar ⚙️',
+    audioSection: 'AUDIO VA QURILMA',
+    micTitle: 'Mikrofon',
+    micDesc: 'Talaffuz mashqlari uchun',
+    headTitle: 'Quloqchin / Ovoz',
+    headDesc: "So'zlarni ovoz chiqarib o'qish uchun",
+    sfxTitle: 'Ovoz effektlari',
+    sfxDesc: "To'g'ri/noto'g'ri javob ovozlari",
+    notifyTitle: 'Bildirishnomalar',
+    notifyDesc: 'Har kuni mashq qilishni eslatish',
+    goalSection: 'KUNLIK MAQSAD',
+    goalLabel: "Har kungi mashg'ulot vaqti",
+    languageSection: 'TIL',
+    classSection: "SINFGA QO'SHILISH",
+    classCodePlaceholder: 'Sinf kodi (masalan: JYK8SP)',
+    classJoinBtn: "Qo'shilish",
+    classJoinSuccess: "«{{className}}» sinfiga muvaffaqiyatli qo'shildingiz",
+    logout: '↩ Akkauntdan chiqish',
+  },
+
+  teacher: {
+    title: "O'qituvchi paneli",
+    myClasses: 'Mening sinflarim',
+    createClassPlaceholder: 'Yangi sinf nomi (masalan: 5-A)',
+    createClassBtn: "+ Sinf qo'shish",
+    joinCodeLabel: "Qo'shilish kodi",
+    memberCount: "{{count}} o'quvchi",
+    noClasses: "Sizda hali sinf yo'q. Yangi sinf yarating.",
+    selectClassHint: "Rosterni ko'rish uchun sinfni tanlang",
+    rosterTitle: "O'quvchilar ro'yxati",
+    rosterName: 'Ismi',
+    rosterWords: "Bilgan so'zlar",
+    rosterXp: 'XP',
+    rosterStreak: 'Seriya',
+    rosterBlocksWeek: 'Bu hafta bloklar',
+    rosterLastActive: 'Oxirgi faollik',
+    rosterNever: 'Hech qachon',
+    rosterEmpty: "Bu sinfda hali o'quvchi yo'q",
+    hardWordsTitle: "Qiyin so'zlar (sinf bo'yicha)",
+    hardWordsEmpty: "Qiyin so'z topilmadi",
+  },
+
+  quiz: {
+    finished: 'Test tugadi!',
+    scoreLine: "Siz <b>{{score}}/{{total}}</b> to'g'ri javob berdingiz",
+    xpEarned: '+{{xp}} XP yutib oldingiz',
+    retry: '↻ Qaytadan',
+  },
+
+  listen: {
+    title: "Tinglab o'rgan",
+    subtitle: "Gapni o'qib, to'g'ri so'zni toping",
+    finished: 'Tugadi!',
+    scoreLine: "<b>{{score}}</b> / {{total}} to'g'ri javob",
+    xpEarned: "+{{xp}} XP qo'lga kiritdingiz",
+    retry: 'Qaytadan',
+  },
+
+  learn: {
+    title: "So'z o'rganish",
+    reviewTitle: '🔁 Takrorlash',
+    reviewDue: "{{count}} so'z takrorlashni kutmoqda",
+    reviewStart: 'Boshlash',
+    reviewEmpty: "Bugun takrorlash yo'q — hammasini ulgurdingiz! 🎉",
+    hardTitle: "🎯 Qiyin so'zlar",
+    hardDue: "{{count}} qiyin so'z — mashq qiling",
+    hardStart: 'Mashq qilish',
+    lessonLabel: '{{n}}-dars',
+    lockedToast: 'Avval oldingi darsni tugating',
+    blockIntro: "So'zlar bilan tanishish",
+    blockListen: 'Eshitib topish',
+    blockTranslate: 'Tarjima',
+    blockLetters: 'Harflarni topish',
+    blockSpeak: "Aytib ko'rish",
+    blockWrite: "Yozib ko'rish",
+    blockFinish: 'Natija',
+    unitComplete: 'Tugallandi',
+    continue: 'Davom etish →',
+    gotIt: 'Tushundim →',
+    check: 'Tekshirish',
+    correct: "To'g'ri! ✓",
+    almostCorrect: "Deyarli to'g'ri! Yozilishini tekshiring: {{answer}}",
+    incorrectAnswer: "To'g'ri javobi: {{answer}}",
+    repeatChip: '↻ Takrorlash',
+    heartsEmpty: "Diqqatliroq bo'ling! 💪",
+    exitConfirmTitle: 'Haqiqatan ham chiqasizmi?',
+    exitConfirm: 'Bu sessiyadagi yutuq saqlanmaydi.',
+    exitConfirmYes: 'Ha, chiqish',
+    // exercise prompts
+    promptMcqEn2Kaa: "Bu so'zning tarjimasi qaysi?",
+    promptMcqKaa2En: 'Inglizchasi qaysi?',
+    promptListenPick: 'Eshitganingizni tanlang',
+    promptTiles: "So'zni harflardan yig'ing",
+    promptType: 'Inglizcha yozing',
+    promptDictation: 'Eshitib yozing',
+    promptSpeak: "So'zni ovoz chiqarib ayting",
+    promptFillBlank: "Bo'sh joyga qaysi so'z keladi?",
+    typePlaceholder: "Inglizcha so'zni yozing…",
+    listenSample: 'Namunani tinglash',
+    micStart: 'Mikrofonni yoqish',
+    micStop: "To'xtatish",
+    micListening: 'Tinglayapman…',
+    speakGreat: 'Ajoyib! 🎉',
+    speakTryAgain: "Qaytadan urinib ko'ring 💪",
+    youSaid: 'Siz aytdingiz: "{{transcript}}"',
+    speakNotSupported: "Brauzeringiz ovozni tanishni qo'llab-quvvatlamaydi — avtomatik davom etamiz.",
+    speakMicFallback: "Mikrofon bir necha marta ishlamadi — avtomatik davom etamiz.",
+    // summary
+    summaryTitle: 'Dars tugadi! 🎉',
+    summaryReviewTitle: 'Takrorlash tugadi! 🎉',
+    summaryHardTitle: 'Mashq tugadi! 🎉',
+    summaryCorrect: "To'g'ri javoblar",
+    summaryNewWords: "Yangi so'zlar",
+    summaryXp: "To'plangan XP",
+    summaryContinue: 'Davom etish →',
+    summaryBackToPath: "Yo'lga qaytish",
+  },
+
+  battle: {
+    reconnectFailedTitle: 'Aloqa tiklanmadi',
+    reconnectFailedDesc:
+      "Internet aloqasi uzilib qoldi va o'yinga qayta ulanib bo'lmadi. Agar raqibingiz o'ynashni davom ettirgan bo'lsa, siz mag'lub bo'lgan deb hisoblangan bo'lishingiz mumkin.",
+    retryBtn: '⚔️ Qayta urinish',
+    title: "O'yinlar",
+    subtitle: "Haqiqiy o'quvchiga qarshi {{n}} savol bo'yicha tezkor musobaqa",
+    loginRequired: 'Tizimga kirish talab qilinadi',
+    connectError: 'Ulanishda xatolik yuz berdi',
+    findOpponent: '⚔️ Raqib qidirish',
+    searching: 'Raqib qidirilmoqda…',
+    waitOther: "Boshqa o'quvchining qo'shilishini kuting",
+    reconnecting: '📡 Aloqa uzildi, qayta ulanmoqda…',
+    confirmLeaveTitle: 'Haqiqatan ham chiqasizmi?',
+    confirmLeaveDesc: "Bu mag'lubiyat deb hisoblanadi va o'yin tugaydi.",
+    confirmLeaveYes: 'Ha, chiqish',
+    leaveAria: "O'yindan chiqish",
+    leaveBtn: '✕ Chiqish',
+    score: '{{score}} ball',
+    questionLabel: 'SAVOL {{n}}/{{total}}',
+    defaultOpponent: 'Raqib',
+    opponentFound: 'Raqib topildi!',
+    starting: 'Boshlanmoqda…',
+    answerFast: '⚡ TEZ JAVOB BERING',
+    opponentAnsweredCorrect: "{{name}} to'g'ri javob berdi",
+    opponentAnsweredWrong: "{{name}} noto'g'ri javob berdi",
+    finalScore: 'Yakuniy hisob',
+    rematch: "⚔️ Qaytadan o'ynash",
+    win: "G'alaba! 🏆",
+    lose: "Mag'lubiyat",
+    draw: 'Durrang',
+    friendSectionTitle: "Yoki do'st bilan o'ynang",
+    createRoom: '🔑 Xona yaratish',
+    joinRoom: "🚪 Kod bilan qo'shilish",
+    roomCodePlaceholder: 'KOD',
+    joinBtn: "Qo'shilish",
+    roomNotFound: 'Bunday kod topilmadi yoki muddati tugagan',
+    roomFull: "Bu xonaga boshqa o'yinchi qo'shilib bo'lgan",
+    roomWaitingTitle: "🤝 Do'stingizni kutmoqdamiz",
+    roomWaitingDesc: 'Bu kodni do\'stingizga ayting — u "Kod bilan qo\'shilish" orqali kiradi',
+  },
+
+  dailyReminder: {
+    body: 'Bugungi {{goalMin}} daqiqalik maqsadingizdan {{remaining}} daqiqa qoldi. Davom etamizmi? 💪',
+  },
+
+  login: {
+    appTagline: "So'z o'rganish platformasi",
+    heroTitle: APP_NAME,
+    heroSubtitle: "5–6-sinf o'quvchilari uchun ingliz tili so'zlarini o'yin orqali o'rganish platformasi",
+    featureMic: 'Mikrofon orqali talaffuz mashqi',
+    featureBattle: "Do'stlar bilan jonli musobaqa o'yinlari",
+    featureStreak: 'Kunlik maqsad, ketma-ket kunlar va reyting',
+    welcome: 'Xush kelibsiz! 👋',
+    subtitle: 'Davom etish uchun akkauntingizga kiring',
+    username: 'Foydalanuvchi nomi',
+    password: 'Parol',
+    rememberMe: 'Eslab qolish',
+    forgotPassword: 'Parolni unutdingizmi?',
+    forgotPasswordMessage:
+      "Hozircha bu imkoniyat yo'q. Parolni tiklash uchun o'qituvchingizga yoki maktab rahbariyatiga murojaat qiling.",
+    submit: 'Kirish →',
+    demoLogin: "👀 Demo sifatida ko'rish",
+    demoTeacherLogin: "🧑‍🏫 O'qituvchi sifatida ko'rish",
+    noAccount: "Akkauntingiz yo'qmi?",
+    signupLink: "Ro'yxatdan o'ting",
+    fillBoth: 'Foydalanuvchi nomi va parolni kiriting',
+  },
+
+  signup: {
+    title: 'Yangi akkaunt yaratish',
+    fullNamePlaceholder: 'Arman Davletov',
+    fullName: 'Ismi familiyasi',
+    username: 'Foydalanuvchi nomi',
+    usernamePlaceholder: 'arman_06a',
+    password: 'Parol',
+    fullNameError: "Ismingiz va familiyangizni to'liq kiriting",
+    usernameError: 'Kamida 3 belgi',
+    passwordError: 'Kamida 6 belgi',
+    regionError: 'Viloyatni tanlang',
+    districtError: 'Tumanni tanlang',
+    schoolError: 'Maktabni tanlang',
+    locationLabel: 'Hududingiz va maktabingiz',
+    regionPlaceholder: 'Viloyat / Respublikani tanlang',
+    districtPlaceholder: 'Shahar / Tuman',
+    schoolPlaceholder: 'Maktab',
+    gradeLabel: 'Sinfingizni tanlang',
+    grade: '{{grade}}-sinf',
+    submit: "Ro'yxatdan o'tish ✨",
+    haveAccount: 'Akkauntingiz bormi?',
+    loginLink: 'Kirish',
+  },
+
+  // Maps backend AppError `code`s (see lib/errorMessage.ts) to localized text.
+  // Codes not listed here fall back to the server's own (always Karakalpak —
+  // server-side strings are out of scope for TASK.md B1) message rather than
+  // rendering blank — see getErrorMessage(). Known gap, noted rather than
+  // fixed there: `forbidden()` (lib/errors.ts) shares one `FORBIDDEN` code
+  // across multiple distinctly-worded messages (teacher.ts), so a single
+  // translation for that code would lose meaning — left untranslated on
+  // purpose, falls back to the (Karakalpak) server message either way.
+  errors: {
+    BAD_REQUEST: "Ma'lumotlarda xatolik bor, qaytadan tekshiring",
+    UNAUTHORIZED: 'Tizimga qaytadan kiring',
+    NOT_FOUND: 'Topilmadi',
+    CONFLICT: 'Bu foydalanuvchi nomi band',
+    RATE_LIMITED: 'Juda tez urinyapsiz, biroz kuting',
+    INVALID_FULL_NAME: "Ismingiz va familiyangizni to'liq kiriting",
+    INVALID_USERNAME: "Foydalanuvchi nomi kamida 3 belgidan iborat bo'lsin",
+    INVALID_PASSWORD: "Parol kamida 6 belgidan iborat bo'lsin",
+    INVALID_GRADE: 'Sinfni tanlang',
+    INVALID_LOCATION: 'Hudud yoki maktab tanlashda xatolik bor',
+    INVALID_CREDENTIALS: "Foydalanuvchi nomi yoki parol noto'g'ri",
+    NO_HARD_WORDS: "Hozircha qiyin so'zlar yo'q",
+    NO_REVIEWS_DUE: "Bugun takrorlash yo'q",
+  },
+
+  // Public landing page at "/" (logged-out visitors — jury members, school
+  // directors, journalists). The product name is never embedded inside these
+  // strings — components render APP_NAME from ../lib/brand separately, next
+  // to the translated text (see A1). Some lines (heroTagline, problemLangBody)
+  // are adapted rather than translated literally — they reference "your own
+  // language" and must speak to an Uzbek reader the same way the kaa version
+  // speaks to a Karakalpak reader, not describe the kaa experience in Uzbek.
+  landing: {
+    navLogin: 'Kirish',
+    heroBadge: "Qoraqalpog'iston 5–6-sinf o'quvchilari uchun",
+    heroTagline:
+      "Ona tilida (o'zbekcha yoki qoraqalpoqcha) ishlaydigan, ilmiy asoslangan takrorlash tizimi (SRS) va o'yin orqali ingliz tili so'zlarini o'rgatuvchi platforma.",
+    ctaDemo: "👀 Demo sifatida ko'rish",
+    ctaDemoLoading: 'Kirilmoqda…',
+    ctaLogin: 'Kirish →',
+    ctaDemoError: "Demo akkauntga kirish amalga oshmadi. Birozdan so'ng qayta urinib ko'ring.",
+    heroChipSrs: 'SRS takrorlash tizimi',
+    heroChipExercises: "Ko'p bosqichli mashqlar",
+    heroChipGame: 'XP, seriya va reyting',
+
+    problemEyebrow: 'Muammo',
+    problemTitle: 'Nega odatiy ilovalar yetarli emas',
+    problemLangTitle: 'Til ustiga til to\'sig\'i',
+    problemLangBody:
+      "Global ilovalarda o'zbek va qoraqalpoq tillari sifatli qo'llab-quvvatlanmaydi. Ko'plab o'quvchi ingliz tilini boshqa bir chet tili orqali o'rganishga majbur bo'ladi — bu o'zlashtirishni ancha qiyinlashtiradi.",
+    problemMethodTitle: "Ilmiy asoslangan metodika yo'q",
+    problemMethodBody:
+      "Maktablarda so'z yodlash daftar-lug'at usulida qolmoqda. Takrorlash oralig'ini hisoblaydigan tizim (SRS) qo'llanilmagach, yodlangan so'zlarning katta qismi bir necha hafta ichida unutiladi.",
+    problemTeacherTitle: 'O\'qituvchida nazorat vositasi yo\'q',
+    problemTeacherBody:
+      "Sinfdagi har bir o'quvchining qaysi so'zni bilishi, qaysisida qiynalayotganini ko'rishning texnik imkoni yo'q — baho faqat navbatdagi nazorat ishi orqali qo'yiladi.",
+
+    howEyebrow: 'Qanday ishlaydi',
+    howTitle: 'Uch asosiy qism',
+    howSrsTitle: 'SRS takrorlash dvigateli',
+    howSrsBody:
+      "Har bir so'z o'quvchining shaxsiy unutish egri chizig'iga qarab aynan kerakli vaqtda qayta ko'rsatiladi — so'z xotirada uzoqroq saqlanadi.",
+    howExercisesTitle: "Ko'p bosqichli mashqlar",
+    howExercisesBody:
+      "Har bir so'z bir necha bosqich orqali o'tiladi — tanishishdan boshlab, yozib ko'rishgacha:",
+    howGameTitle: "O'yinlashtirish",
+    howGameBody:
+      "XP ballari, kunlik seriya (streak) va reyting — 10–12 yoshdagi o'quvchi uchun har kuni qaytib kelish sababi.",
+
+    teacherEyebrow: "O'qituvchilar uchun",
+    teacherTitle: 'Sinfingizni real vaqtda ko\'ring',
+    teacherBody:
+      "O'qituvchi o'z sinfini yaratadi, o'quvchilar bitta qo'shilish kodi orqali qo'shiladi. Shundan so'ng har bir o'quvchining bilgan so'zlari, XP-si, seriyasi va eng qiyin ko'rgan so'zlari bir sahifada ko'rinadi.",
+    teacherMockTitle: 'Sinf tizimi',
+    teacherMockCol1: 'Ismi',
+    teacherMockCol2: "Bilgan so'zlar",
+    teacherMockCol3: 'XP',
+    teacherMockCol4: 'Seriya',
+    teacherCta: 'Maktabingiz uchun',
+
+    footerTagline: "Qoraqalpog'iston maktablari uchun yaratilmoqda.",
+    footerContactPrefix: "Maktab-hamkorlik bo'yicha aloqa:",
+    footerRights: "Barcha huquqlar himoyalangan.",
+  },
+};

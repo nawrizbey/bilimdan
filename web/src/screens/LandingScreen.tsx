@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LogoMark } from '../components/LogoMark';
 import { MascotIcon } from '../components/MascotIcon';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { useAppStore } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
@@ -168,12 +169,15 @@ export function LandingScreen() {
           <LogoMark size={38} />
           <span className="font-display font-extrabold text-[19px] text-text">{APP_NAME}</span>
         </div>
-        <a
-          href="/login"
-          className="font-display font-extrabold text-[14px] text-primary-darker px-4 py-2 rounded-[12px] hover:bg-primary-light"
-        >
-          {t('landing.navLogin')}
-        </a>
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher variant="compact" className="!bg-border-3 text-text" />
+          <a
+            href="/login"
+            className="font-display font-extrabold text-[14px] text-primary-darker px-4 py-2 rounded-[12px] hover:bg-primary-light"
+          >
+            {t('landing.navLogin')}
+          </a>
+        </div>
       </header>
 
       {/* HERO */}

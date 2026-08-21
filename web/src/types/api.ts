@@ -18,6 +18,7 @@ export interface ApiUser {
   battleWins: number;
   battleLosses: number;
   battleDraws: number;
+  uiLang: string; // TASK.md B1 — 'kaa' | 'uz'. See web/src/i18n/index.ts's SupportedLang.
   settings: {
     mic: boolean;
     sfx: boolean;

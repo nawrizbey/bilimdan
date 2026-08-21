@@ -1,18 +1,62 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { kaa } from './kaa';
+import { uz } from './uz';
 
-// Only Karakalpak is wired up for now. Adding Uzbek later is just: write a
-// uz.ts resource file matching kaa.ts's keys, add it to `resources` below, and
-// surface a language switcher somewhere (e.g. SettingsScreen) that calls
-// i18next.changeLanguage('uz').
+// TASK.md B1 — Karakalpak + Uzbek only (decision #4 dropped Russian from the
+// near-term scope). Structured as a map so a future `ru.ts` is a one-line
+// addition here, not a refactor.
+export const SUPPORTED_LANGS = ['kaa', 'uz'] as const;
+export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
+
+const resources: Record<SupportedLang, { translation: typeof kaa }> = {
+  kaa: { translation: kaa },
+  uz: { translation: uz },
+};
+
+export function isSupportedLang(value: unknown): value is SupportedLang {
+  return typeof value === 'string' && (SUPPORTED_LANGS as readonly string[]).includes(value);
+}
+
+const LANG_STORAGE_KEY = 'lang';
+
+function detectInitialLang(): SupportedLang {
+  const stored = localStorage.getItem(LANG_STORAGE_KEY);
+  if (isSupportedLang(stored)) return stored;
+
+  // navigator.language is a BCP-47 tag ('uz', 'uz-UZ', 'uz-Latn-UZ', …) — only
+  // its primary subtag matters here.
+  const nav = navigator.language?.split('-')[0]?.toLowerCase();
+  if (isSupportedLang(nav)) return nav;
+
+  return 'kaa';
+}
+
+/** Switches the active language and persists the choice to localStorage so
+ * it survives a reload without a network round trip. This is the
+ * client-only half — `useAppStore`'s `setUiLang` action wraps this AND
+ * persists server-side via `PATCH /api/settings` for a logged-in user, so
+ * prefer calling that from a component; this is exported for the rare
+ * non-React call site (e.g. inside userToFields' side effect). */
+export function setLang(lang: SupportedLang): void {
+  localStorage.setItem(LANG_STORAGE_KEY, lang);
+  void i18next.changeLanguage(lang);
+}
+
 void i18next.use(initReactI18next).init({
-  resources: {
-    kaa: { translation: kaa },
-  },
-  lng: 'kaa',
+  resources,
+  lng: detectInitialLang(),
   fallbackLng: 'kaa',
   interpolation: { escapeValue: false },
+  // TASK.md B1 accept criterion: "zero missingKeyHandler warnings on a full
+  // click-through of every route" — surfaced loudly in dev so a forgotten
+  // key is impossible to miss while testing, silent in production.
+  saveMissing: import.meta.env.DEV,
+  missingKeyHandler: import.meta.env.DEV
+    ? (langs, ns, key) => {
+        console.error(`[i18n] MISSING KEY for "${langs.join(',')}": ${ns}:${key}`);
+      }
+    : undefined,
 });
 
 export default i18next;

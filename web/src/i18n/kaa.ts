@@ -125,6 +125,7 @@ export const kaa = {
     notifyDesc: 'Hár kúni jattığıw jasawdı eske salıw',
     goalSection: 'KÚNLIK MAQSET',
     goalLabel: 'Hár kúngi shuǵıllanıw waqtı',
+    languageSection: 'TIL',
     classSection: 'KLASSQA QOSILIW',
     classCodePlaceholder: 'Klass kodı (mısalı: JYK8SP)',
     classJoinBtn: 'Qosılıw',
@@ -324,8 +325,13 @@ export const kaa = {
   },
 
   // Maps backend AppError `code`s (see lib/errorMessage.ts) to localized text.
-  // Codes not listed here fall back to the server's own (Uzbek) message rather
-  // than rendering blank — see getErrorMessage().
+  // Codes not listed here fall back to the server's own (always Karakalpak —
+  // server-side strings are out of scope for TASK.md B1) message rather than
+  // rendering blank — see getErrorMessage(). Known gap, noted rather than
+  // fixed there: `forbidden()` (lib/errors.ts) shares one `FORBIDDEN` code
+  // across multiple distinctly-worded messages (teacher.ts), so a single
+  // translation for that code would lose meaning — left untranslated on
+  // purpose, falls back to the (Karakalpak) server message either way.
   errors: {
     BAD_REQUEST: 'Maǵlıwmatlarda qátelik bar, qaytadan tekseriń',
     UNAUTHORIZED: 'Sistemaǵa qayta kiriń',
@@ -338,6 +344,8 @@ export const kaa = {
     INVALID_GRADE: 'Klastı saylań',
     INVALID_LOCATION: 'Aymaq yamasa mektep tańlawında qátelik bar',
     INVALID_CREDENTIALS: 'Paydalanıwshı atı yamasa parol qáte',
+    NO_HARD_WORDS: 'Qıyın sózler ele joq',
+    NO_REVIEWS_DUE: 'Búgin qaytalaw joq',
   },
 
   // Public landing page at "/" (logged-out visitors — jury members, school

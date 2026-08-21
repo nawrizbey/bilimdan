@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MascotIcon } from '../components/MascotIcon';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { useAppStore } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
@@ -87,7 +88,13 @@ export function LoginScreen() {
 
       <div className="flex-1 lg:w-[480px] lg:flex-none flex items-center justify-center p-6 sm:p-10">
         <form onSubmit={handleLogin} className="w-full max-w-[350px]" noValidate>
-          <h2 className="font-display font-extrabold text-[28px] text-text mb-1">{t('login.welcome')}</h2>
+          <div className="flex items-center justify-between mb-1">
+            <h2 className="font-display font-extrabold text-[28px] text-text">{t('login.welcome')}</h2>
+            <LanguageSwitcher
+              variant="compact"
+              className="!bg-[#F1F5F9]"
+            />
+          </div>
           <p className="text-[14.5px] font-bold text-text-softer mb-[26px]">{t('login.subtitle')}</p>
 
           <label className="text-[13px] font-extrabold text-[#475569] mb-[6px] block">{t('login.username')}</label>
