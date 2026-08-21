@@ -47,6 +47,17 @@ export const kaa = {
     banner: 'Internet joq — juwaplarıńız saqlanıp atır, qosılǵanda avtomatik jiberiledi',
   },
 
+  pwa: {
+    updateAvailable: 'Jańalanıw bar',
+    updateReload: 'Jańalaw',
+    installTitle: 'Qollanbanı ornatıń',
+    installBody: 'Tezirek ashıw hám offlayn isley alıwı ushın telefonıńızdıń bas ekranına qosıń.',
+    installBtn: 'Ornatıw',
+    installDismiss: 'Kerek emes',
+    iosInstallTitle: 'Bas ekranǵa qosıń',
+    iosInstallBody: 'Safari-de {{share}} belgisin basıń, soń "Bas ekranǵa qosıw"dı tańlań.',
+  },
+
   topbar: {
     openMenu: 'Menyudı ashıw',
     searchPlaceholder: 'Sóz yamasa tema izlew…',
@@ -249,6 +260,7 @@ export const kaa = {
     subtitle: 'Haqıyqıy oqıwshıǵa qarsı {{n}} soraw boyınsha tezkor jarıs',
     loginRequired: 'Sistemaǵa kiriw talap etiledi',
     connectError: 'Baylanısta qátelik boldı',
+    offlineError: '📡 Internet joq — Oyınlar rejimi tek onlayn islewi múmkin',
     findOpponent: '⚔️ Qarsılas izlew',
     searching: 'Qarsılas izlenbekte…',
     waitOther: 'Basqa oqıwshınıń qosılıwın kútiń',

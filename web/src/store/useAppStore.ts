@@ -12,7 +12,7 @@ import {
 } from '../lib/learnApi';
 import { getTodayQuests } from '../lib/questsApi';
 import { gradeOffline } from '../lib/offlineGrade';
-import { enqueueOfflineAnswer } from '../lib/offlineQueue';
+import { enqueueOfflineAnswer, enqueueOfflineListenAnswer, enqueueOfflineQuizAnswer } from '../lib/offlineQueue';
 import { joinClass as apiJoinClass } from '../lib/classesApi';
 import type {
   ApiBadge,
@@ -717,7 +717,28 @@ export const useAppStore = create<AppState>((set, get) => {
       set((s) => ({ qq: s.qq + 1, qSel: null }));
     }, 1300);
 
-    await syncUser(api.post<{ user: ApiUser }>('/api/quiz/answer', { questionId: question.id, picked: i }));
+    const attemptId = crypto.randomUUID();
+    // Deliberately not routed through the shared `syncUser` helper — it
+    // swallows every non-401 error (including a `fetch` throw from being
+    // offline) after just logging it, which would hide the network failure
+    // this offline queue needs to see.
+    try {
+      const { user } = await api.post<{ user: ApiUser }>('/api/quiz/answer', { questionId: question.id, picked: i, attemptId });
+      set(userToFields(user));
+    } catch (err) {
+      if (err instanceof ApiError) {
+        if (err.status === 401) get().logout();
+        else console.error('Quiz answer failed:', err);
+        return;
+      }
+      // Offline — the correct/incorrect result shown was already graded
+      // locally from `question.correctIndex`, so the round keeps going;
+      // only the XP award needs to reach the server, queued for later.
+      // Same attemptId as the attempt above, so if that request actually
+      // reached the server before the connection dropped, the replay is a
+      // no-op instead of a double award.
+      enqueueOfflineQuizAnswer({ attemptId, questionId: question.id, picked: i });
+    }
   },
   retryQuiz: () => {
     clearTimeout(quizAdvanceTimeout);
@@ -741,7 +762,18 @@ export const useAppStore = create<AppState>((set, get) => {
     if (!question) return;
     const isCorrect = i === question.correctIndex;
     set((s) => ({ listenSel: i, listenScore: s.listenScore + (isCorrect ? 1 : 0) }));
-    void api.post<{ correct: boolean; user: ApiUser }>('/api/listen/answer', { questionId: question.id, picked: i });
+    const attemptId = crypto.randomUUID();
+    api
+      .post<{ correct: boolean; user: ApiUser }>('/api/listen/answer', { questionId: question.id, picked: i, attemptId })
+      .catch((err) => {
+        if (err instanceof ApiError) {
+          console.error('Listen answer failed:', err);
+          return;
+        }
+        // Offline — same reasoning as pickQuiz above: already graded
+        // locally, only the XP award needs to reach the server later.
+        enqueueOfflineListenAnswer({ attemptId, questionId: question.id, picked: i });
+      });
     clearTimeout(listenAdvanceTimeout);
     listenAdvanceTimeout = setTimeout(() => {
       set((s) => ({ listenIdx: s.listenIdx + 1, listenSel: null }));

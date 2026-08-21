@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
-import { flushOfflineQueue } from './offlineQueue';
+import { flushListenQueue, flushOfflineQueue, flushQuizQueue } from './offlineQueue';
+
+function flushAllQueues() {
+  void flushOfflineQueue();
+  void flushQuizQueue();
+  void flushListenQueue();
+}
 
 /** Tracks `navigator.onLine` for the offline banner, and flushes the queued
- * offline answers on app start and whenever the browser regains connectivity. */
+ * offline answers (learn, quiz, listen) on app start and whenever the
+ * browser regains connectivity. */
 export function useOfflineSync(): boolean {
   const [online, setOnline] = useState(() => navigator.onLine);
 
   useEffect(() => {
-    void flushOfflineQueue();
+    flushAllQueues();
 
     function handleOnline() {
       setOnline(true);
-      void flushOfflineQueue();
+      flushAllQueues();
     }
     function handleOffline() {
       setOnline(false);

@@ -50,6 +50,17 @@ export const uz: DeepStringRecord<typeof kaa> = {
     banner: "Internet yo'q — javoblaringiz saqlanmoqda, ulanganda avtomatik yuboriladi",
   },
 
+  pwa: {
+    updateAvailable: 'Yangilanish bor',
+    updateReload: 'Yangilash',
+    installTitle: "Ilovani o'rnating",
+    installBody: "Tezroq ochilishi va oflayn ishlashi uchun telefoningiz bosh ekraniga qo'shing.",
+    installBtn: "O'rnatish",
+    installDismiss: 'Kerak emas',
+    iosInstallTitle: "Bosh ekranga qo'shing",
+    iosInstallBody: 'Safari-da {{share}} belgisini bosing, so\'ng "Bosh ekranga qo\'shish"ni tanlang.',
+  },
+
   topbar: {
     openMenu: 'Menyuni ochish',
     searchPlaceholder: "So'z yoki mavzu qidirish…",
@@ -252,6 +263,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
     subtitle: "Haqiqiy o'quvchiga qarshi {{n}} savol bo'yicha tezkor musobaqa",
     loginRequired: 'Tizimga kirish talab qilinadi',
     connectError: 'Ulanishda xatolik yuz berdi',
+    offlineError: "📡 Internet yo'q — Oʻyinlar rejimi faqat onlayn ishlaydi",
     findOpponent: '⚔️ Raqib qidirish',
     searching: 'Raqib qidirilmoqda…',
     waitOther: "Boshqa o'quvchining qo'shilishini kuting",

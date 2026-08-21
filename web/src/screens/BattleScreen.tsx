@@ -148,6 +148,14 @@ export function BattleScreen() {
     setConnectError(null);
     setConnectionState('connected');
     reconnectAttemptsRef.current = 0;
+    // Battle is inherently online-only (live WS matchmaking) — fail fast with
+    // a clear message instead of opening a socket that can only time out.
+    if (!navigator.onLine) {
+      setConnectError(t('battle.offlineError'));
+      battleReset();
+      setJoiningRoom(false);
+      return;
+    }
     const ws = connectBattleSocket((msg) => battleApplyMessage(msg));
     if (!ws) {
       setConnectError(t('battle.loginRequired'));
@@ -156,7 +164,14 @@ export function BattleScreen() {
     }
     wireSocket(ws);
     ws.onopen = () => onOpen(ws);
-    ws.onerror = () => setConnectError(t('battle.connectError'));
+    ws.onerror = () => {
+      // Surfaced on the idle screen (below) rather than left stuck behind
+      // the queueing/room-waiting spinner — battleReset() drops status back
+      // to 'idle', where connectError already renders.
+      setConnectError(t('battle.connectError'));
+      battleReset();
+      setJoiningRoom(false);
+    };
     wsRef.current = ws;
   };
 

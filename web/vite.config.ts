@@ -32,6 +32,10 @@ export default defineConfig({
     appNameHtml(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registration is done by hand via `virtual:pwa-register/react`
+      // (UpdateToast.tsx) instead of the plugin's auto-injected script, so
+      // the app can show a "jańalanıw bar" toast instead of a silent reload.
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'icons.svg'],
       manifest: {
         name: APP_NAME,
@@ -49,16 +53,43 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        // A stale cached deploy must never keep serving stale JS against a
+        // newer API — force Workbox to check for a new service worker (and
+        // therefore a new precache manifest) on every page load rather than
+        // only every 24h, so `UpdateToast` can surface an update promptly.
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: /\/api\/learn\/path$/,
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'learn-path-cache' },
+            options: { cacheName: 'learn-path-cache', expiration: { maxEntries: 5 } },
           },
           {
             urlPattern: /\/api\/auth\/me$/,
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'auth-me-cache' },
+            options: { cacheName: 'auth-me-cache', expiration: { maxEntries: 5 } },
+          },
+          // Quiz/listen question banks and a unit's game words are small,
+          // near-static content (D3) — caching the last-seen response lets
+          // the games hub, quiz and listen screens still open offline once
+          // visited online at least once, same as the learn path above.
+          {
+            urlPattern: /\/api\/quiz(\?.*)?$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'quiz-cache', expiration: { maxEntries: 10 } },
+          },
+          {
+            urlPattern: /\/api\/listen$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'listen-cache', expiration: { maxEntries: 5 } },
+          },
+          {
+            // 18 units × up to 3 UI languages (TASK.md B1/B2) is a small,
+            // known ceiling — sized with headroom rather than tuned tight.
+            urlPattern: /\/api\/units\/\d+\/words(\?.*)?$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'unit-words-cache', expiration: { maxEntries: 60 } },
           },
         ],
       },

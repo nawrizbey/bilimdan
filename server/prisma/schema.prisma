@@ -83,6 +83,7 @@ model User {
   teacherClasses    Class[]       @relation("TeacherClasses")
   classMemberships  ClassMember[]
   activityDays      ActivityDay[]
+  answerAttempts    AnswerAttempt[]
 
   @@index([districtId, xp])
   @@index([regionId, xp])
@@ -245,6 +246,24 @@ model ListenQuestion {
   options      String[]
   correctIndex Int
   order        Int
+}
+
+// TASK.md D3 — quiz/listen have no session concept server-side (unlike
+// LearnSession's `answered` log), so a client-generated attemptId is the
+// only way to detect a queued offline answer being replayed and avoid
+// double-awarding XP. `source` scopes attemptId uniqueness per endpoint so
+// the two answer routes can't collide.
+model AnswerAttempt {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  source    String // 'quiz' | 'listen'
+  attemptId String
+  correct   Boolean
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, source, attemptId])
 }
 
 model BattleQuestion {

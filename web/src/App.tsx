@@ -4,6 +4,7 @@ import { AppLayout } from './components/AppLayout';
 import { RequireAuth } from './components/RequireAuth';
 import { RequireTeacher } from './components/RequireTeacher';
 import { RouteLoader } from './components/RouteLoader';
+import { UpdateToast } from './components/UpdateToast';
 import { useAppStore } from './store/useAppStore';
 
 const LandingScreen = lazy(() => import('./screens/LandingScreen').then((m) => ({ default: m.LandingScreen })));
@@ -31,8 +32,10 @@ function App() {
   }, [loadSession]);
 
   return (
-    <Suspense fallback={<RouteLoader />}>
-      <Routes>
+    <>
+      <UpdateToast />
+      <Suspense fallback={<RouteLoader />}>
+        <Routes>
         <Route path="/" element={<LandingScreen />} />
         <Route path="/login" element={<LoginScreen />} />
         <Route path="/signup" element={<SignupScreen />} />
@@ -68,8 +71,9 @@ function App() {
         </Route>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </>
   );
 }
 
