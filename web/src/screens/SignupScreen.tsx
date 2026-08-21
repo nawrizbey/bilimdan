@@ -153,7 +153,7 @@ export function SignupScreen() {
         </div>
         {errors.regionId && <div className="text-[12px] font-bold text-danger-dark mb-2">{errors.regionId}</div>}
 
-        <div className="flex gap-3 mb-1 mt-[12px]">
+        <div className="flex flex-col sm:flex-row gap-3 mb-1 mt-[12px]">
           <div className="flex-1 relative">
             <select
               value={form.districtId ?? ''}

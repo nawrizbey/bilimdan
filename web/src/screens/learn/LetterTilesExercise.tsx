@@ -77,7 +77,7 @@ export function LetterTilesExercise({ item, onAnswer }: ExerciseProps) {
                 key={i}
                 onClick={tile ? undoLast : undefined}
                 disabled={!tile || result !== null || submitting}
-                className="w-[42px] h-[48px] rounded-[10px] border-2 flex items-center justify-center font-display font-extrabold text-[20px] uppercase"
+                className="w-[46px] h-[48px] rounded-[10px] border-2 flex items-center justify-center font-display font-extrabold text-[20px] uppercase"
                 style={{
                   borderColor: result === 'correct' ? '#22C55E' : result === 'wrong' ? '#EF4444' : tile ? '#CBD5E1' : '#E2E8F0',
                   background: result === 'correct' ? '#DCFCE7' : result === 'wrong' ? '#FEE2E2' : tile ? '#F8FAFC' : 'transparent',
@@ -97,7 +97,7 @@ export function LetterTilesExercise({ item, onAnswer }: ExerciseProps) {
               key={tile.id}
               onClick={() => place(tile)}
               disabled={result !== null || submitting}
-              className="w-[42px] h-[48px] rounded-[10px] border-2 border-border-2 bg-white flex items-center justify-center font-display font-extrabold text-[20px] uppercase cursor-pointer"
+              className="w-[46px] h-[48px] rounded-[10px] border-2 border-border-2 bg-white flex items-center justify-center font-display font-extrabold text-[20px] uppercase cursor-pointer"
             >
               {tile.char}
             </button>
