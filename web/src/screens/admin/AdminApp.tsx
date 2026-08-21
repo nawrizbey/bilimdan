@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, NavLink, useLocation } from 'react-router-dom'
 import { AdminLogin } from './AdminLogin';
 import { APP_NAME } from '../../lib/brand';
 import { AdminStats } from './AdminStats';
+import { AdminMetrics } from './AdminMetrics';
 import { AdminUnits } from './AdminUnits';
 import { AdminQuestions } from './AdminQuestions';
 import { AdminUsers } from './AdminUsers';
@@ -14,6 +15,7 @@ function useIsLoggedIn() {
 
 const NAV = [
   { to: '/admin/stats', label: 'Stats' },
+  { to: '/admin/metrics', label: 'Metrics' },
   { to: '/admin/units', label: 'Units & Words' },
   { to: '/admin/questions', label: 'Questions' },
   { to: '/admin/users', label: 'Users' },
@@ -56,10 +58,11 @@ function AdminLayout({ onLogout }: { onLogout: () => void }) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-8 overflow-y-auto">
         <Routes>
           <Route index element={<Navigate to="stats" replace />} />
           <Route path="stats" element={<AdminStats />} />
+          <Route path="metrics" element={<AdminMetrics />} />
           <Route path="units" element={<AdminUnits />} />
           <Route path="questions" element={<AdminQuestions />} />
           <Route path="users" element={<AdminUsers />} />
