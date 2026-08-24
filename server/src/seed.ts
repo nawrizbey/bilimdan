@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { prisma } from './db';
 import { hashPassword } from './lib/auth';
 
-// Bulk content (units/words, quiz/listen/battle question banks) lives in
+// Bulk content (units/words, battle question banks) lives in
 // server/content/*.json instead of inline here, so non-code contributors can
 // edit vocabulary without touching TypeScript, and the admin bulk-word
 // endpoint can write the same shape. `content/` sits next to both `src/` and
@@ -28,11 +28,6 @@ interface UnitContent {
 }
 interface McqQuestion {
   question: string;
-  options: string[];
-  correctIndex: number;
-}
-interface ListenQuestionContent {
-  sentence: string;
   options: string[];
   correctIndex: number;
 }
@@ -226,25 +221,10 @@ const REGIONS: Record<string, Record<string, string[]>> = {
 
 const UNITS = loadContent<UnitContent[]>('units.json');
 
-// Mirrors the Learn flow's Test phase format ("X" sóziniń awdarması qaysı?) for
-// pedagogical consistency, rather than the old mixed-English clue format.
-// quiz-uz.json/battle-uz.json (TASK.md B2) are a structural mirror of these —
-// same target word, same distractor set, same correctIndex, options/question
+// battle-uz.json (TASK.md B2) is a structural mirror of battle.json — same
+// target word, same distractor set, same correctIndex, options/question
 // substituted through each word's `uz` translation — so the two languages
-// stay pedagogically equivalent. The "X sóziniń awdarması qaysı?" /
-// "X inglizshede qalay aytıladı?" prompt phrasing itself stays Karakalpak in
-// both files for now — that's UI chrome, not word content, and is B1's job.
-const QUIZ_QUESTIONS_KAA = loadContent<McqQuestion[]>('quiz.json');
-const QUIZ_QUESTIONS_UZ = loadContent<McqQuestion[]>('quiz-uz.json');
-
-// Tests recognizing similar-sounding ENGLISH words from a spoken English
-// sentence — intentionally stays English end-to-end, that's the point of the
-// exercise. No lang split needed: the content is already language-neutral
-// (identical under kaa or uz UI). (Currently orphaned: the standalone Listen
-// screen was removed from the frontend nav, but the route/data are kept —
-// see web session notes.)
-const LISTEN_QUESTIONS = loadContent<ListenQuestionContent[]>('listen.json');
-
+// stay pedagogically equivalent.
 const BATTLE_QUESTIONS_KAA = loadContent<McqQuestion[]>('battle.json');
 const BATTLE_QUESTIONS_UZ = loadContent<McqQuestion[]>('battle-uz.json');
 
@@ -350,16 +330,7 @@ async function main() {
   // No stable unique key on question text, and nothing references these rows by
   // id elsewhere — refreshing on every seed run (instead of only-if-empty) is
   // the simplest way to keep translated content in sync.
-  console.log('Seeding quiz/listen/battle questions...');
-  await prisma.quizQuestion.deleteMany({});
-  await prisma.quizQuestion.createMany({
-    data: [
-      ...QUIZ_QUESTIONS_KAA.map((q, i) => ({ ...q, order: i, lang: 'kaa' })),
-      ...QUIZ_QUESTIONS_UZ.map((q, i) => ({ ...q, order: i, lang: 'uz' })),
-    ],
-  });
-  await prisma.listenQuestion.deleteMany({});
-  await prisma.listenQuestion.createMany({ data: LISTEN_QUESTIONS.map((q, i) => ({ ...q, order: i })) });
+  console.log('Seeding battle questions...');
   await prisma.battleQuestion.deleteMany({});
   await prisma.battleQuestion.createMany({
     data: [

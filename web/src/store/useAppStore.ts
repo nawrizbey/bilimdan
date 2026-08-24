@@ -12,11 +12,10 @@ import {
 } from '../lib/learnApi';
 import { getTodayQuests } from '../lib/questsApi';
 import { gradeOffline } from '../lib/offlineGrade';
-import { enqueueOfflineAnswer, enqueueOfflineListenAnswer, enqueueOfflineQuizAnswer } from '../lib/offlineQueue';
+import { enqueueOfflineAnswer } from '../lib/offlineQueue';
 import { joinClass as apiJoinClass } from '../lib/classesApi';
 import type {
   ApiBadge,
-  ApiQuizQuestion,
   ApiUnit,
   ApiUser,
   ApiWord,
@@ -33,8 +32,13 @@ import type {
   LearnQueueItem,
   LearnSessionUnit,
   LearnSummaryResponse,
-  ListenQuestion,
   LocationsResponse,
+  SkillBands,
+  SkillsProgress,
+  ApiTopicDetail,
+  ApiTopicSummary,
+  TopicAnswerResult,
+  TopicCompleteResponse,
   UnitWordsResponse,
 } from '../types/api';
 
@@ -55,11 +59,6 @@ interface SettingsToggles {
 }
 
 type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
-
-function shuffled<T>(arr: T[]): T[] {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
 
 /** The unit Learn/Dashboard should point a student at: the first not-yet-complete
  * unit that actually has words, falling back to the first playable unit if every
@@ -86,6 +85,31 @@ export interface LearnSessionState {
   summary: LearnSummaryResponse | null;
 }
 
+/** One graded attempt, kept so the session screen can show inline feedback and
+ * the summary can be rebuilt without re-asking the server. */
+export interface TopicExerciseResult {
+  exerciseId: string;
+  correct: boolean;
+  expected?: string;
+  almost?: boolean;
+}
+
+/** Local-first session state for "Taza tema úyreniw": the fetched topic, a
+ * cursor over its exercises, the per-exercise verdicts and a running score.
+ * Unlike LearnSessionState there are no hearts, no combo and no FSRS — this is
+ * a straight linear pass through a fixed exercise list. */
+export interface TopicSessionState {
+  unit: number;
+  detail: ApiTopicDetail;
+  /** 'intro' = the ungraded grammar/pronunciation card shown before exercise 1. */
+  stage: 'intro' | 'exercises' | 'summary';
+  cursor: number;
+  results: TopicExerciseResult[];
+  correctCount: number;
+  xpAwarded: number;
+  completing: boolean;
+}
+
 interface AppState {
   authStatus: AuthStatus;
   userId: number | null;
@@ -101,6 +125,8 @@ interface AppState {
   xp: number;
   wordsKnownCount: number;
   battleWins: number;
+  skills: SkillBands;
+  skillsProgress: SkillsProgress;
 
   signupForm: SignupForm;
   setSignupField: <K extends keyof SignupForm>(field: K, value: SignupForm[K]) => void;
@@ -146,6 +172,24 @@ interface AppState {
   completeLearnSession: () => Promise<LearnSummaryResponse>;
   abandonLearnSession: () => void;
 
+  // Taza tema úyreniw (grammar/pronunciation topics, filtered to the
+  // student's own grade server-side)
+  topics: ApiTopicSummary[] | null;
+  loadTopics: () => Promise<void>;
+  topicSession: TopicSessionState | null;
+  startTopic: (unit: number) => Promise<void>;
+  /** Submits one attempt for server-side grading, records the verdict and
+   * advances the cursor. Returns the verdict so the exercise component can
+   * show its own inline feedback. */
+  answerTopicExercise: (exerciseId: string, response: unknown) => Promise<TopicAnswerResult>;
+  /** Moves the session forward one step: intro card → first exercise, then
+   * exercise → next exercise. Called by the session screen after it has
+   * displayed the feedback for the attempt just graded. Returns true when the
+   * last exercise has been passed, so the caller knows to run `completeTopic`. */
+  advanceTopic: () => boolean;
+  completeTopic: () => Promise<void>;
+  resetTopicSession: () => void;
+
   // Daily quests
   dailyQuests: DailyQuest[] | null;
   loadDailyQuests: () => Promise<void>;
@@ -170,24 +214,6 @@ interface AppState {
   battleSetRoomWaiting: () => void;
   battleClearRoomError: () => void;
   battleReset: () => void;
-
-  // Quiz
-  quizQuestions: ApiQuizQuestion[];
-  loadQuiz: () => Promise<void>;
-  qq: number;
-  qSel: number | null;
-  qScore: number;
-  pickQuiz: (i: number) => Promise<void>;
-  retryQuiz: () => void;
-
-  // Listen
-  listenQuestions: ListenQuestion[];
-  listenIdx: number;
-  listenSel: number | null;
-  listenScore: number;
-  loadListen: () => Promise<void>;
-  pickListen: (i: number) => void;
-  retryListen: () => void;
 
   // Leaders
   leaderScope: LeaderboardScope;
@@ -220,8 +246,13 @@ const emptySignupForm: SignupForm = {
   schoolId: null,
 };
 
-let quizAdvanceTimeout: ReturnType<typeof setTimeout> | undefined;
-let listenAdvanceTimeout: ReturnType<typeof setTimeout> | undefined;
+const emptySkills: SkillBands = { listening: null, reading: null, writing: null, speaking: null };
+const emptySkillsProgress: SkillsProgress = {
+  listening: { correct: 0, total: 0 },
+  reading: { correct: 0, total: 0 },
+  writing: { correct: 0, total: 0 },
+  speaking: { correct: 0, total: 0 },
+};
 
 /** Applying a user record also snaps the client's UI language to the
  * account's saved preference — the point of persisting it server-side (B1)
@@ -246,6 +277,8 @@ function userToFields(user: ApiUser) {
     xp: user.xp,
     wordsKnownCount: user.wordsKnownCount,
     battleWins: user.battleWins,
+    skills: user.skills,
+    skillsProgress: user.skillsProgress,
     settings: user.settings,
   };
 }
@@ -334,6 +367,8 @@ export const useAppStore = create<AppState>((set, get) => {
   xp: 0,
   wordsKnownCount: 0,
   battleWins: 0,
+  skills: emptySkills,
+  skillsProgress: emptySkillsProgress,
 
   signupForm: emptySignupForm,
   setSignupField: (field, value) =>
@@ -393,8 +428,6 @@ export const useAppStore = create<AppState>((set, get) => {
   },
 
   logout: () => {
-    clearTimeout(quizAdvanceTimeout);
-    clearTimeout(listenAdvanceTimeout);
     setToken(null);
     set({
       authStatus: 'unauthenticated',
@@ -410,12 +443,11 @@ export const useAppStore = create<AppState>((set, get) => {
       currentUnitWords: [],
       learnPath: null,
       learnSession: null,
+      topics: null,
+      topicSession: null,
       dailyQuests: null,
-      quizQuestions: [],
-      listenQuestions: [],
-      listenIdx: 0,
-      listenSel: null,
-      listenScore: 0,
+      skills: emptySkills,
+      skillsProgress: emptySkillsProgress,
       leaderboard: null,
       badges: null,
       battleStatus: 'idle',
@@ -589,6 +621,101 @@ export const useAppStore = create<AppState>((set, get) => {
   },
   abandonLearnSession: () => set({ learnSession: null }),
 
+  // Taza tema úyreniw
+  topics: null,
+  loadTopics: async () => {
+    const { topics } = await api.get<{ topics: ApiTopicSummary[] }>('/api/topics');
+    set({ topics });
+  },
+  topicSession: null,
+  startTopic: async (unit) => {
+    const detail = await api.get<ApiTopicDetail>(`/api/topics/${unit}`);
+    set({
+      topicSession: {
+        unit,
+        detail,
+        stage: 'intro',
+        cursor: 0,
+        results: [],
+        correctCount: 0,
+        xpAwarded: 0,
+        completing: false,
+      },
+    });
+  },
+  answerTopicExercise: async (exerciseId, response) => {
+    const session = get().topicSession;
+    if (!session) throw new Error('No active topic session');
+
+    const result = await api.post<TopicAnswerResult>(`/api/topics/${session.unit}/answer`, {
+      exerciseId,
+      response,
+    });
+
+    // Re-read rather than closing over `session`: the request is async and the
+    // student may have exited the session while it was in flight.
+    set((s) => {
+      if (!s.topicSession || s.topicSession.unit !== session.unit) return {};
+      const entry: TopicExerciseResult = {
+        exerciseId,
+        correct: result.correct,
+        expected: result.expected,
+        almost: result.almost,
+      };
+      return {
+        topicSession: {
+          ...s.topicSession,
+          results: [...s.topicSession.results, entry],
+          correctCount: s.topicSession.correctCount + (result.correct ? 1 : 0),
+        },
+      };
+    });
+
+    return result;
+  },
+  advanceTopic: () => {
+    const session = get().topicSession;
+    if (!session) return false;
+
+    if (session.stage === 'intro') {
+      set({ topicSession: { ...session, stage: 'exercises', cursor: 0 } });
+      return false;
+    }
+    if (session.stage !== 'exercises') return false;
+
+    const next = session.cursor + 1;
+    if (next >= session.detail.exercises.length) return true;
+    set({ topicSession: { ...session, cursor: next } });
+    return false;
+  },
+  completeTopic: async () => {
+    const session = get().topicSession;
+    if (!session || session.completing) return;
+    set((s) => (s.topicSession ? { topicSession: { ...s.topicSession, completing: true } } : {}));
+
+    try {
+      const summary = await api.post<TopicCompleteResponse>(`/api/topics/${session.unit}/complete`, {});
+      set((s) => ({
+        ...userToFields(summary.user),
+        topicSession: s.topicSession
+          ? { ...s.topicSession, stage: 'summary', xpAwarded: summary.xpAwarded, completing: false }
+          : null,
+      }));
+      // The list card's progress bar is now stale — refresh it in the
+      // background so returning to the list shows the new numbers.
+      get()
+        .loadTopics()
+        .catch((err) => console.error('Topic list refresh failed:', err));
+    } catch (err) {
+      // Still show the summary — the score was computed client-side from
+      // already-graded answers, so the student isn't blocked by a failed
+      // bookkeeping call.
+      console.error('Topic complete failed:', err);
+      set((s) => (s.topicSession ? { topicSession: { ...s.topicSession, stage: 'summary', completing: false } } : {}));
+    }
+  },
+  resetTopicSession: () => set({ topicSession: null }),
+
   // Daily quests
   dailyQuests: null,
   loadDailyQuests: async () => {
@@ -696,94 +823,6 @@ export const useAppStore = create<AppState>((set, get) => {
       battleRoomCode: null,
       battleRoomError: null,
     }),
-
-  // Quiz
-  quizQuestions: [],
-  loadQuiz: async () => {
-    if (get().quizQuestions.length > 0) return;
-    const { questions } = await api.get<{ questions: ApiQuizQuestion[] }>(`/api/quiz?lang=${i18nInstance.language}`);
-    set({ quizQuestions: questions });
-  },
-  qq: 0,
-  qSel: null,
-  qScore: 0,
-  pickQuiz: async (i) => {
-    if (get().qSel != null) return;
-    const question = get().quizQuestions[get().qq];
-    const isCorrect = i === question.correctIndex;
-    set((s) => ({ qSel: i, qScore: s.qScore + (isCorrect ? 1 : 0) }));
-    clearTimeout(quizAdvanceTimeout);
-    quizAdvanceTimeout = setTimeout(() => {
-      set((s) => ({ qq: s.qq + 1, qSel: null }));
-    }, 1300);
-
-    const attemptId = crypto.randomUUID();
-    // Deliberately not routed through the shared `syncUser` helper — it
-    // swallows every non-401 error (including a `fetch` throw from being
-    // offline) after just logging it, which would hide the network failure
-    // this offline queue needs to see.
-    try {
-      const { user } = await api.post<{ user: ApiUser }>('/api/quiz/answer', { questionId: question.id, picked: i, attemptId });
-      set(userToFields(user));
-    } catch (err) {
-      if (err instanceof ApiError) {
-        if (err.status === 401) get().logout();
-        else console.error('Quiz answer failed:', err);
-        return;
-      }
-      // Offline — the correct/incorrect result shown was already graded
-      // locally from `question.correctIndex`, so the round keeps going;
-      // only the XP award needs to reach the server, queued for later.
-      // Same attemptId as the attempt above, so if that request actually
-      // reached the server before the connection dropped, the replay is a
-      // no-op instead of a double award.
-      enqueueOfflineQuizAnswer({ attemptId, questionId: question.id, picked: i });
-    }
-  },
-  retryQuiz: () => {
-    clearTimeout(quizAdvanceTimeout);
-    set({ qq: 0, qSel: null, qScore: 0, quizQuestions: [] });
-    void get().loadQuiz();
-  },
-
-  // Listen
-  listenQuestions: [],
-  listenIdx: 0,
-  listenSel: null,
-  listenScore: 0,
-  loadListen: async () => {
-    if (get().listenQuestions.length > 0) return;
-    const { questions } = await api.get<{ questions: ListenQuestion[] }>('/api/listen');
-    set({ listenQuestions: shuffled(questions) });
-  },
-  pickListen: (i) => {
-    if (get().listenSel != null) return;
-    const question = get().listenQuestions[get().listenIdx];
-    if (!question) return;
-    const isCorrect = i === question.correctIndex;
-    set((s) => ({ listenSel: i, listenScore: s.listenScore + (isCorrect ? 1 : 0) }));
-    const attemptId = crypto.randomUUID();
-    api
-      .post<{ correct: boolean; user: ApiUser }>('/api/listen/answer', { questionId: question.id, picked: i, attemptId })
-      .catch((err) => {
-        if (err instanceof ApiError) {
-          console.error('Listen answer failed:', err);
-          return;
-        }
-        // Offline — same reasoning as pickQuiz above: already graded
-        // locally, only the XP award needs to reach the server later.
-        enqueueOfflineListenAnswer({ attemptId, questionId: question.id, picked: i });
-      });
-    clearTimeout(listenAdvanceTimeout);
-    listenAdvanceTimeout = setTimeout(() => {
-      set((s) => ({ listenIdx: s.listenIdx + 1, listenSel: null }));
-    }, 1200);
-  },
-  retryListen: () => {
-    clearTimeout(listenAdvanceTimeout);
-    set({ listenIdx: 0, listenSel: null, listenScore: 0, listenQuestions: [] });
-    void get().loadListen();
-  },
 
   // Leaders
   leaderScope: 'school',

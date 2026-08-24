@@ -15,11 +15,11 @@ const DashboardScreen = lazy(() => import('./screens/DashboardScreen').then((m) 
 const LearnScreen = lazy(() => import('./screens/LearnScreen').then((m) => ({ default: m.LearnScreen })));
 const LearnSessionScreen = lazy(() => import('./screens/LearnSessionScreen').then((m) => ({ default: m.LearnSessionScreen })));
 const NewTopicScreen = lazy(() => import('./screens/NewTopicScreen').then((m) => ({ default: m.NewTopicScreen })));
+const TopicSessionScreen = lazy(() => import('./screens/TopicSessionScreen').then((m) => ({ default: m.TopicSessionScreen })));
 const BattleScreen = lazy(() => import('./screens/BattleScreen').then((m) => ({ default: m.BattleScreen })));
 const GamesHubScreen = lazy(() => import('./screens/GamesHubScreen').then((m) => ({ default: m.GamesHubScreen })));
 const GameSessionScreen = lazy(() => import('./screens/GameSessionScreen').then((m) => ({ default: m.GameSessionScreen })));
-const QuizScreen = lazy(() => import('./screens/QuizScreen').then((m) => ({ default: m.QuizScreen })));
-const ListenScreen = lazy(() => import('./screens/ListenScreen').then((m) => ({ default: m.ListenScreen })));
+const SkillScreen = lazy(() => import('./screens/SkillScreen').then((m) => ({ default: m.SkillScreen })));
 const LeadersScreen = lazy(() => import('./screens/LeadersScreen').then((m) => ({ default: m.LeadersScreen })));
 const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
@@ -56,11 +56,11 @@ function App() {
           <Route path="learn/session" element={<LearnSessionScreen />} />
           <Route path="lessons" element={<Navigate to="/app/learn" replace />} />
           <Route path="new-topic" element={<NewTopicScreen />} />
+          <Route path="new-topic/:unit" element={<TopicSessionScreen />} />
           <Route path="battle" element={<GamesHubScreen />} />
           <Route path="battle/live" element={<BattleScreen />} />
           <Route path="battle/:type" element={<GameSessionScreen />} />
-          <Route path="quiz" element={<QuizScreen />} />
-          <Route path="listen" element={<ListenScreen />} />
+          <Route path="skill/:skill" element={<SkillScreen />} />
           <Route path="leaders" element={<LeadersScreen />} />
           <Route
             path="teacher"

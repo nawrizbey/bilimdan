@@ -1,5 +1,6 @@
 import type { User, Region, District, School } from '@prisma/client';
 import { computeLevel } from './level';
+import { computeSkillBands, computeSkillProgress } from './skills';
 
 type UserWithLocation = User & { region: Region; district: District; school: School };
 
@@ -26,6 +27,8 @@ export function serializeUser(user: UserWithLocation) {
     battleWins: user.battleWins,
     battleLosses: user.battleLosses,
     battleDraws: user.battleDraws,
+    skills: computeSkillBands(user),
+    skillsProgress: computeSkillProgress(user),
     uiLang: user.uiLang,
     settings: {
       mic: user.micEnabled,

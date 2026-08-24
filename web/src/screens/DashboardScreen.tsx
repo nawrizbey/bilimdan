@@ -307,17 +307,6 @@ export function DashboardScreen() {
               </div>
               <div className="font-extrabold text-[13px] text-primary bg-[#DCFCE7] flex-none whitespace-nowrap py-[6px] px-3 rounded-[20px]">{t('dashboard.start')}</div>
             </div>
-            <div
-              onClick={() => navigate('/app/quiz')}
-              className="flex items-center gap-[14px] p-[14px] border border-[#FEF3C7] bg-[#FFFBEB] rounded-[16px] cursor-pointer"
-            >
-              <div className="w-12 h-12 flex-none rounded-[13px] bg-quiz flex items-center justify-center text-[22px]">✅</div>
-              <div className="flex-1 min-w-0">
-                <div className="font-extrabold text-[15px] text-text truncate">{t('dashboard.dailyQuiz')}</div>
-                <div className="text-[12.5px] font-bold text-[#B45309]">{t('dashboard.quizMeta')}</div>
-              </div>
-              <div className="font-extrabold text-[13px] text-quiz bg-[#FEF3C7] flex-none whitespace-nowrap py-[6px] px-3 rounded-[20px]">{t('dashboard.start')}</div>
-            </div>
           </div>
         </div>
 

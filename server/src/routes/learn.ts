@@ -10,6 +10,7 @@ import { initialSrsState, nextLevel, reviewWord, type SrsState } from '../lib/sr
 import { gradeTypedAnswer } from '../lib/typing';
 import { recordBlockCompleted, recordCorrectAnswer, recordNewWordLearned } from '../lib/quests';
 import { recordActivity } from '../lib/activity';
+import { recordSkillAnswer } from '../lib/skills';
 import { parseWordLang, resolveWordText, type WordLang } from '../lib/wordText';
 import {
   blockProgressMapKey,
@@ -446,6 +447,9 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
     if (newlyKnown) {
       await recordNewWordLearned(userId, now);
     }
+    // Skill band scores (nav sidebar) — see server/src/lib/skills.ts. A no-op
+    // for exercises that don't map to one of the 4 skills.
+    await recordSkillAnswer(userId, exercise, correct);
 
     const entry: AnsweredEntry = {
       wordId: wordIdNum,

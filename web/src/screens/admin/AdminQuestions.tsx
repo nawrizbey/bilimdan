@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react';
 import { adminFetch } from './adminApi';
 
-type QuestionType = 'quiz' | 'battle' | 'listen';
+type QuestionType = 'battle';
 
 interface Question {
   id: number;
-  question?: string;
-  sentence?: string;
+  question: string;
   options: string[];
   correctIndex: number;
   order: number;
 }
 
 const TABS: { key: QuestionType; label: string }[] = [
-  { key: 'quiz', label: 'Quiz' },
   { key: 'battle', label: 'Battle' },
-  { key: 'listen', label: 'Listen' },
 ];
 
 export function AdminQuestions() {
-  const [tab, setTab] = useState<QuestionType>('quiz');
+  const [tab, setTab] = useState<QuestionType>('battle');
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -64,15 +61,11 @@ export function AdminQuestions() {
     setAdding(true);
     try {
       const body: Record<string, unknown> = {
+        question: formText.trim(),
         options: formOptions.map((o) => o.trim()),
         correctIndex: formCorrect,
         order: parseInt(formOrder) || 99,
       };
-      if (tab === 'listen') {
-        body.sentence = formText.trim();
-      } else {
-        body.question = formText.trim();
-      }
       await adminFetch(`/questions/${tab}`, {
         method: 'POST',
         body: JSON.stringify(body),
@@ -92,7 +85,7 @@ export function AdminQuestions() {
     void fetchQuestions(tab);
   }
 
-  const textLabel = tab === 'listen' ? 'Sentence' : 'Question';
+  const textLabel = 'Question';
 
   return (
     <div>
@@ -191,7 +184,7 @@ export function AdminQuestions() {
                 <tr key={q.id} className="border-b border-slate-100 hover:bg-slate-50">
                   <td className="px-4 py-3 text-slate-500">{q.order}</td>
                   <td className="px-4 py-3 font-medium text-slate-800 max-w-xs">
-                    {q.sentence ?? q.question}
+                    {q.question}
                   </td>
                   <td className="px-4 py-3 text-slate-500 text-xs">
                     {q.options.map((o, i) => (

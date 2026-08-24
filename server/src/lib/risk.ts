@@ -44,7 +44,7 @@ export interface MemberActivity {
   streak: number;
   /** Most recent `LearnSession.completedAt` for this user (learn activity
    * only — matches the task's "no LearnBlockProgress/LearnSession" wording;
-   * quiz/battle/listen participation doesn't count toward this signal). */
+   * battle participation doesn't count toward this signal). */
   lastLearnActivity: Date | null;
   /** When they joined the class — the fallback clock for a student who has
    * never completed a session, so a brand-new student reads as "hasn't

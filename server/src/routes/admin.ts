@@ -31,19 +31,17 @@ adminRouter.use(requireAdmin);
 
 adminRouter.get('/stats', async (_req, res, next) => {
   try {
-    const [userCount, wordCount, unitCount, quizCount, battleCount, listenCount] = await Promise.all([
+    const [userCount, wordCount, unitCount, battleCount] = await Promise.all([
       prisma.user.count(),
       prisma.word.count(),
       prisma.unit.count(),
-      prisma.quizQuestion.count(),
       prisma.battleQuestion.count(),
-      prisma.listenQuestion.count(),
     ]);
     res.json({
       userCount,
       wordCount,
       unitCount,
-      questionCount: { quiz: quizCount, battle: battleCount, listen: listenCount },
+      questionCount: { battle: battleCount },
     });
   } catch (err) {
     next(err);
@@ -53,7 +51,7 @@ adminRouter.get('/stats', async (_req, res, next) => {
 /**
  * TASK.md C1 — real usage metrics for the PTA 2026 application (§8 DAU/avg
  * session/words-learned, §9's weekly-retention >= 40% KPI). Reads exclusively
- * from `ActivityDay` (upserted inline at the learn/quiz/listen/battle
+ * from `ActivityDay` (upserted inline at the learn/battle
  * chokepoints — see server/src/lib/activity.ts) plus exact `LearnSession`/
  * `BattleMatch` timestamps for session duration. Demo/seed accounts
  * (`demo_` username prefix) are excluded from every figure below — see
@@ -208,42 +206,6 @@ adminRouter.delete('/words/:id', async (req, res, next) => {
 });
 
 // ---------------------------------------------------------------------------
-// Quiz questions
-// ---------------------------------------------------------------------------
-
-adminRouter.get('/questions/quiz', async (_req, res, next) => {
-  try {
-    const questions = await prisma.quizQuestion.findMany({ orderBy: { order: 'asc' } });
-    res.json({ questions });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.post('/questions/quiz', async (req, res, next) => {
-  try {
-    const { question, options, correctIndex } = req.body ?? {};
-    const agg = await prisma.quizQuestion.aggregate({ _max: { order: true } });
-    const nextOrder = (agg._max.order ?? 0) + 1;
-    const created = await prisma.quizQuestion.create({
-      data: { question, options, correctIndex: Number(correctIndex), order: nextOrder },
-    });
-    res.json({ question: created });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.delete('/questions/quiz/:id', async (req, res, next) => {
-  try {
-    await prisma.quizQuestion.delete({ where: { id: Number(req.params.id) } });
-    res.json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
-});
-
-// ---------------------------------------------------------------------------
 // Battle questions
 // ---------------------------------------------------------------------------
 
@@ -273,42 +235,6 @@ adminRouter.post('/questions/battle', async (req, res, next) => {
 adminRouter.delete('/questions/battle/:id', async (req, res, next) => {
   try {
     await prisma.battleQuestion.delete({ where: { id: Number(req.params.id) } });
-    res.json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
-});
-
-// ---------------------------------------------------------------------------
-// Listen questions
-// ---------------------------------------------------------------------------
-
-adminRouter.get('/questions/listen', async (_req, res, next) => {
-  try {
-    const questions = await prisma.listenQuestion.findMany({ orderBy: { order: 'asc' } });
-    res.json({ questions });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.post('/questions/listen', async (req, res, next) => {
-  try {
-    const { sentence, options, correctIndex } = req.body ?? {};
-    const agg = await prisma.listenQuestion.aggregate({ _max: { order: true } });
-    const nextOrder = (agg._max.order ?? 0) + 1;
-    const created = await prisma.listenQuestion.create({
-      data: { sentence, options, correctIndex: Number(correctIndex), order: nextOrder },
-    });
-    res.json({ question: created });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.delete('/questions/listen/:id', async (req, res, next) => {
-  try {
-    await prisma.listenQuestion.delete({ where: { id: Number(req.params.id) } });
     res.json({ ok: true });
   } catch (err) {
     next(err);

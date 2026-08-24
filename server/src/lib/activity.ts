@@ -16,7 +16,7 @@ export interface ActivityDelta {
 
 /** Upserts today's (UZ time) ActivityDay row for a user with the given
  * deltas. Called inline from the existing DB-writing chokepoints
- * (learn /answer, /session-complete, quiz/listen /answer, battle
+ * (learn /answer, /session-complete, battle
  * handleAnswerSubmit + endMatch) — never from a new endpoint or a
  * client-sent heartbeat, per TASK.md C1. */
 export async function recordActivity(userId: number, delta: ActivityDelta, now = new Date()): Promise<void> {

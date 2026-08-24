@@ -67,6 +67,18 @@ model User {
   battleWins      Int       @default(0)
   battleLosses    Int       @default(0)
   battleDraws     Int       @default(0)
+  // IELTS-style 0-9 skill bands (see server/src/lib/skills.ts) are computed
+  // from these correct/total counters, incremented inline at the Learn
+  // module's /answer chokepoint (server/src/routes/learn.ts) per graded
+  // exercise — never a fabricated number (TASK.md's Honesty rule).
+  listeningCorrect Int      @default(0)
+  listeningTotal   Int      @default(0)
+  readingCorrect   Int      @default(0)
+  readingTotal     Int      @default(0)
+  writingCorrect   Int      @default(0)
+  writingTotal     Int      @default(0)
+  speakingCorrect  Int      @default(0)
+  speakingTotal    Int      @default(0)
   createdAt       DateTime  @default(now())
   lastLoginAt     DateTime?
 
@@ -84,7 +96,7 @@ model User {
   teacherClasses    Class[]       @relation("TeacherClasses")
   classMemberships  ClassMember[]
   activityDays      ActivityDay[]
-  answerAttempts    AnswerAttempt[]
+  topicProgress     TopicProgress[]
 
   @@index([districtId, xp])
   @@index([regionId, xp])
@@ -227,6 +239,32 @@ model LearnBlockProgress {
   @@index([userId, unitId, lessonIndex])
 }
 
+// One row per (user, topic) for the "Taza tema úyreniw" grammar/pronunciation
+// module (docs/new-topic-spec.md). Unlike the Learn module there is no FSRS
+// state here — a topic is a fixed exercise set that is worked through, so all
+// that's tracked is how much of it has been answered correctly.
+//
+// `answeredIds` holds the content-file exercise ids already answered, and is
+// what makes XP award-once: a re-answer of an id already in this list is still
+// graded and shown to the student, but awards no XP and doesn't re-count
+// toward the skill bands. Ids are stable strings from the content file
+// (`g5-u<unit>-e<NN>`), so they survive content edits that reorder exercises.
+model TopicProgress {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  unitOrder    Int // 1-18, matches Unit.order and the content file's `unit`
+  correctCount Int       @default(0)
+  totalCount   Int       @default(0)
+  answeredIds  String[]  @default([])
+  completedAt  DateTime?
+  updatedAt    DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, unitOrder])
+  @@index([userId])
+}
+
 // One row per (user, day) tracking progress toward the three fixed daily
 // quests. dateKey is 'YYYY-MM-DD' in Uzbekistan local time (UTC+5, see
 // uzDateKey in server/src/lib/quests.ts) so it rolls over at local midnight
@@ -247,43 +285,6 @@ model DailyQuestProgress {
   user User @relation(fields: [userId], references: [id])
 
   @@unique([userId, dateKey])
-}
-
-model QuizQuestion {
-  id           Int      @id @default(autoincrement())
-  question     String
-  options      String[]
-  correctIndex Int
-  order        Int
-  lang         String   @default("kaa") // TASK.md B2 — 'kaa' | 'uz'. Listen has no lang column: it's all-English by design (see wordText.ts).
-
-  @@index([lang])
-}
-
-model ListenQuestion {
-  id           Int      @id @default(autoincrement())
-  sentence     String
-  options      String[]
-  correctIndex Int
-  order        Int
-}
-
-// TASK.md D3 — quiz/listen have no session concept server-side (unlike
-// LearnSession's `answered` log), so a client-generated attemptId is the
-// only way to detect a queued offline answer being replayed and avoid
-// double-awarding XP. `source` scopes attemptId uniqueness per endpoint so
-// the two answer routes can't collide.
-model AnswerAttempt {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  source    String // 'quiz' | 'listen'
-  attemptId String
-  correct   Boolean
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id])
-
-  @@unique([userId, source, attemptId])
 }
 
 model BattleQuestion {
@@ -329,14 +330,14 @@ model UserBadge {
 
 // One row per (user, day) — the aggregate usage record the analytics API
 // (TASK.md C1) reads. Upserted at the DB chokepoints that already write on
-// every graded event (learn /answer, /session-complete, quiz/listen
-// /answer, battle match end) rather than from a dedicated client heartbeat,
-// so there is no extra request per event. `dateKey` is 'YYYY-MM-DD' in
-// Uzbekistan local time — the same `uzDateKey` shift `DailyQuestProgress`
-// uses (server/src/lib/quests.ts), so the two tables roll over at the same
+// every graded event (learn /answer, /session-complete, battle match end)
+// rather than from a dedicated client heartbeat, so there is no extra
+// request per event. `dateKey` is 'YYYY-MM-DD' in Uzbekistan local time —
+// the same `uzDateKey` shift `DailyQuestProgress` uses
+// (server/src/lib/quests.ts), so the two tables roll over at the same
 // local midnight. `activeMs` is derived from real timings already collected
 // (per-answer `responseMs` for the learn module; the existing per-question
-// minute heuristic for quiz/listen/battle) — never a client-reported
+// minute heuristic for battle) — never a client-reported
 // duration. See server/src/lib/activity.ts for the write path and
 // server/src/routes/admin.ts (`GET /api/admin/metrics`) for the read path.
 model ActivityDay {

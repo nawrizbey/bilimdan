@@ -1,3 +1,22 @@
+export interface SkillBands {
+  listening: number | null;
+  reading: number | null;
+  writing: number | null;
+  speaking: number | null;
+}
+
+export interface SkillProgressCounts {
+  correct: number;
+  total: number;
+}
+
+export interface SkillsProgress {
+  listening: SkillProgressCounts;
+  reading: SkillProgressCounts;
+  writing: SkillProgressCounts;
+  speaking: SkillProgressCounts;
+}
+
 export interface ApiUser {
   id: number;
   username: string;
@@ -19,6 +38,13 @@ export interface ApiUser {
   battleLosses: number;
   battleDraws: number;
   uiLang: string; // TASK.md B1 — 'kaa' | 'uz'. See web/src/i18n/index.ts's SupportedLang.
+  // IELTS-style 0-9 band per skill, derived server-side from real graded
+  // Learn-module exercises (see server/src/lib/skills.ts) — null until at
+  // least the minimum sample size is reached, never a fabricated number.
+  skills: SkillBands;
+  // Raw correct/total counts backing `skills` — lets the UI show "3/5 needed"
+  // instead of just "not enough data yet" while a band is still null.
+  skillsProgress: SkillsProgress;
   settings: {
     mic: boolean;
     sfx: boolean;
@@ -273,22 +299,6 @@ export interface SchoolClassSummary {
   activeThisWeekShare: number;
 }
 
-export interface ApiQuizQuestion {
-  id: number;
-  question: string;
-  options: string[];
-  correctIndex: number;
-  order: number;
-}
-
-export interface ListenQuestion {
-  id: number;
-  sentence: string;
-  options: string[];
-  correctIndex: number;
-  order: number;
-}
-
 export interface ApiBadge {
   id: number;
   key: string;
@@ -327,6 +337,123 @@ export interface BattleQuestionPayload {
   id: number;
   question: string;
   options: string[];
+}
+
+// ---------------------------------------------------------------------------
+// Taza tema úyreniw (Learn a New Topic) — docs/new-topic-spec.md
+// ---------------------------------------------------------------------------
+
+export type TopicExerciseType =
+  | 'mcq_word'
+  | 'fill_blank_box'
+  | 'sentence_order'
+  | 'match_pairs'
+  | 'true_false'
+  | 'transform'
+  | 'type_answer';
+
+/** Blanks inside `sentence`/`prompt` strings are marked with exactly three
+ * underscores — the exercise components split on this to render the gap. */
+export const TOPIC_BLANK = '___';
+
+export interface McqWordData {
+  sentence: string;
+  options: string[];
+}
+
+export interface FillBlankBoxData {
+  sentence: string;
+  bank: string[];
+}
+
+export interface SentenceOrderData {
+  tokens: string[];
+}
+
+export interface MatchPairsData {
+  left: string[];
+  right: string[];
+}
+
+export interface TrueFalseData {
+  statement: string;
+}
+
+export interface TransformData {
+  prompt: string;
+  hint: string;
+}
+
+export interface TypeAnswerData {
+  question: string;
+  hint?: string;
+}
+
+export type TopicExerciseData =
+  | McqWordData
+  | FillBlankBoxData
+  | SentenceOrderData
+  | MatchPairsData
+  | TrueFalseData
+  | TransformData
+  | TypeAnswerData;
+
+/** One exercise as the client receives it. The answer key lives server-side
+ * only and is deliberately absent from this type — grading always goes
+ * through POST /api/topics/:unit/answer. */
+export interface ApiTopicExercise {
+  id: string;
+  type: TopicExerciseType;
+  /** Already resolved to the student's UI language by the server. */
+  prompt: string;
+  data: TopicExerciseData;
+}
+
+export interface ApiTopicGrammar {
+  focus: string;
+  /** Already resolved to the student's UI language by the server. */
+  explain: string;
+  examples: string[];
+}
+
+export interface ApiTopicSayIt {
+  focus: string;
+  explain: string;
+  items: string[];
+}
+
+export interface ApiTopicSummary {
+  unit: number;
+  title: string;
+  emoji: string;
+  exerciseCount: number;
+  correctCount: number;
+  totalCount: number;
+  completedAt: string | null;
+}
+
+export interface ApiTopicDetail {
+  unit: number;
+  title: string;
+  emoji: string;
+  grammar: ApiTopicGrammar[];
+  sayIt: ApiTopicSayIt;
+  exercises: ApiTopicExercise[];
+}
+
+export interface TopicAnswerResult {
+  correct: boolean;
+  /** The right answer, sent back only once the attempt has been graded. */
+  expected?: string;
+  /** Accepted through typo tolerance rather than an exact match. */
+  almost?: boolean;
+}
+
+export interface TopicCompleteResponse {
+  correctCount: number;
+  totalCount: number;
+  xpAwarded: number;
+  user: ApiUser;
 }
 
 export type BattleServerMessage =

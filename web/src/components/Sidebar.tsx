@@ -15,6 +15,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const goalMin = useAppStore((s) => s.goalMin);
   const goalDone = useAppStore((s) => s.goalDone);
   const role = useAppStore((s) => s.role);
+  const skills = useAppStore((s) => s.skills);
   const goalPct = Math.min(100, Math.round((goalDone / goalMin) * 100));
   const location = useLocation();
   const navItems = NAV_ITEMS.filter(
@@ -83,6 +84,14 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                   {item.badgeKey && (
                     <span className="ml-auto bg-battle text-white text-[10px] font-extrabold py-[2px] px-[7px] rounded-[20px]">
                       {t(item.badgeKey)}
+                    </span>
+                  )}
+                  {item.skillKey && (
+                    <span
+                      className="ml-auto text-white text-[10px] font-extrabold py-[2px] px-[7px] rounded-[20px]"
+                      style={{ background: item.color }}
+                    >
+                      {skills[item.skillKey] != null ? skills[item.skillKey]!.toFixed(1) : '–'}
                     </span>
                   )}
                 </>

@@ -104,7 +104,7 @@ export interface AdminMetrics {
 /** Computes every figure `GET /api/admin/metrics` (TASK.md C1) reports.
  *
  * All numbers here are derived from real rows: `ActivityDay` (written
- * inline at the learn/quiz/listen/battle chokepoints, see
+ * inline at the learn/battle chokepoints, see
  * server/src/lib/activity.ts) for DAU/WAU/MAU/retention/words-learned, and
  * `LearnSession`/`BattleMatch` start/end timestamps (exact, not
  * approximated) for session duration. `ActivityDay` rows dated before the
@@ -199,8 +199,7 @@ export async function computeAdminMetrics(range: MetricsRange): Promise<AdminMet
   }
 
   // --- Session duration: exact start/end timestamps, not the approximated
-  // ActivityDay.activeMs sum. Quiz/listen have no session concept (a single
-  // request-response per question) so they are intentionally excluded. ---
+  // ActivityDay.activeMs sum. ---
   const fromTs = new Date(dateKeyToUtcMs(range.from) - UZ_OFFSET_MS);
   const toTsExclusive = new Date(dateKeyToUtcMs(addDays(range.to, 1)) - UZ_OFFSET_MS);
 
@@ -286,13 +285,13 @@ export async function computeAdminMetrics(range: MetricsRange): Promise<AdminMet
       generatedAt: new Date().toISOString(),
       excludedDemoUsers: demoUserIds.length,
       definitions: {
-        dau: 'Distinct users with at least one graded learn answer, completed learn session, quiz/listen answer, or battle answer that calendar day (Uzbekistan local time).',
+        dau: 'Distinct users with at least one graded learn answer, completed learn session, or battle answer that calendar day (Uzbekistan local time).',
         wau: 'Distinct active users at any point in the Mon-Sun calendar week.',
         mau: 'Distinct active users at any point in the calendar month.',
         weeklyRetention:
           'Of the users active in cohort week N, the percentage also active in week N+1 — this is the §9 weekly-retention KPI.',
         sessionDuration:
-          'Wall-clock duration (completedAt/endedAt - startedAt) of completed learn sessions and battle matches. Quiz/listen answers are single request-response events with no session boundary and are excluded from this figure.',
+          'Wall-clock duration (completedAt/endedAt - startedAt) of completed learn sessions and battle matches.',
         wordsLearnedPerDay: 'Words crossing the "known" mastery threshold that day, summed across users.',
         registered: 'All non-demo user accounts, regardless of activity, as of now.',
         everActive: 'Non-demo user accounts with at least one ActivityDay row ever (all-time, not limited to the selected range).',

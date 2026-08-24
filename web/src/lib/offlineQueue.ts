@@ -1,5 +1,4 @@
 import { postLearnAnswer } from './learnApi';
-import { api } from './api';
 import type { ExerciseType, LearnAnswerPayload } from '../types/api';
 
 export interface QueuedAnswer {
@@ -11,12 +10,6 @@ export interface QueuedAnswer {
   payload: LearnAnswerPayload;
 }
 
-export interface QueuedQuizAnswer {
-  attemptId: string;
-  questionId: number;
-  picked: number;
-}
-
 // A cheap ceiling on sustained offline use, not a realistic one to actually
 // hit — each entry is a few dozen bytes, well inside localStorage's quota —
 // but a full-disk cheap Android phone (TASK.md D3) shouldn't be able to grow
@@ -24,9 +17,8 @@ export interface QueuedQuizAnswer {
 // console warning); whatever already queued keeps flushing normally.
 const MAX_QUEUE_LENGTH = 300;
 
-/** One localStorage-backed FIFO queue plus its replay function — the same
- * shape for learn/quiz/listen offline answers, just parameterized by storage
- * key and how to resend one entry. */
+/** One localStorage-backed FIFO queue plus its replay function, parameterized
+ * by storage key and how to resend one entry. */
 function createOfflineQueue<T>(storageKey: string, replayOne: (entry: T) => Promise<void>) {
   function read(): T[] {
     try {
@@ -99,19 +91,3 @@ const learnQueue = createOfflineQueue<QueuedAnswer>('bilimdon_offline_answer_que
 export const enqueueOfflineAnswer = learnQueue.enqueue;
 export const hasQueuedAnswers = learnQueue.hasQueued;
 export const flushOfflineQueue = learnQueue.flush;
-
-const quizQueue = createOfflineQueue<QueuedQuizAnswer>('bilimdon_offline_quiz_queue', (entry) =>
-  api.post('/api/quiz/answer', entry).then(() => undefined),
-);
-
-export const enqueueOfflineQuizAnswer = quizQueue.enqueue;
-export const hasQueuedQuizAnswers = quizQueue.hasQueued;
-export const flushQuizQueue = quizQueue.flush;
-
-const listenQueue = createOfflineQueue<QueuedQuizAnswer>('bilimdon_offline_listen_queue', (entry) =>
-  api.post('/api/listen/answer', entry).then(() => undefined),
-);
-
-export const enqueueOfflineListenAnswer = listenQueue.enqueue;
-export const hasQueuedListenAnswers = listenQueue.hasQueued;
-export const flushListenQueue = listenQueue.flush;
