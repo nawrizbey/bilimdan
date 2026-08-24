@@ -28,6 +28,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
   nav: {
     dashboard: 'Bosh sahifa',
     learn: "So'z o'rganish",
+    newTopic: "Yangi mavzu o'rganish",
     battle: "O'yinlar",
     liveBadge: 'JONLI',
     quiz: 'Test / Viktorina',
@@ -273,6 +274,11 @@ export const uz: DeepStringRecord<typeof kaa> = {
     summaryXp: "To'plangan XP",
     summaryContinue: 'Davom etish →',
     summaryBackToPath: "Yo'lga qaytish",
+  },
+
+  newTopic: {
+    title: "Yangi mavzu o'rganish",
+    comingSoon: "Bu bo'lim tayyorlanmoqda — tez orada qo'shiladi 🚧",
   },
 
   battle: {

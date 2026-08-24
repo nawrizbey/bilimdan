@@ -25,6 +25,7 @@ export const kaa = {
   nav: {
     dashboard: 'Bas bet',
     learn: 'Sóz yadlaw',
+    newTopic: 'Taza tema úyreniw',
     battle: 'Oyınlar',
     liveBadge: 'JANLI',
     quiz: 'Test / Viktorina',
@@ -270,6 +271,13 @@ export const kaa = {
     summaryXp: 'Jıynalǵan XP',
     summaryContinue: 'Dawam etiw →',
     summaryBackToPath: 'Jolǵa qaytıw',
+  },
+
+  // Placeholder screen — nav entry shipped ahead of the feature itself; the
+  // owner will specify what this section actually does in a later pass.
+  newTopic: {
+    title: 'Taza tema úyreniw',
+    comingSoon: 'Bul bólim tayarlanbaqta — jaqında qosıladı 🚧',
   },
 
   battle: {

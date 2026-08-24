@@ -14,6 +14,7 @@ const SignupScreen = lazy(() => import('./screens/SignupScreen').then((m) => ({ 
 const DashboardScreen = lazy(() => import('./screens/DashboardScreen').then((m) => ({ default: m.DashboardScreen })));
 const LearnScreen = lazy(() => import('./screens/LearnScreen').then((m) => ({ default: m.LearnScreen })));
 const LearnSessionScreen = lazy(() => import('./screens/LearnSessionScreen').then((m) => ({ default: m.LearnSessionScreen })));
+const NewTopicScreen = lazy(() => import('./screens/NewTopicScreen').then((m) => ({ default: m.NewTopicScreen })));
 const BattleScreen = lazy(() => import('./screens/BattleScreen').then((m) => ({ default: m.BattleScreen })));
 const GamesHubScreen = lazy(() => import('./screens/GamesHubScreen').then((m) => ({ default: m.GamesHubScreen })));
 const GameSessionScreen = lazy(() => import('./screens/GameSessionScreen').then((m) => ({ default: m.GameSessionScreen })));
@@ -54,6 +55,7 @@ function App() {
           <Route path="learn" element={<LearnScreen />} />
           <Route path="learn/session" element={<LearnSessionScreen />} />
           <Route path="lessons" element={<Navigate to="/app/learn" replace />} />
+          <Route path="new-topic" element={<NewTopicScreen />} />
           <Route path="battle" element={<GamesHubScreen />} />
           <Route path="battle/live" element={<BattleScreen />} />
           <Route path="battle/:type" element={<GameSessionScreen />} />

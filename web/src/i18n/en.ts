@@ -27,6 +27,7 @@ export const en: DeepStringRecord<typeof kaa> = {
   nav: {
     dashboard: 'Home',
     learn: 'Learn Words',
+    newTopic: 'Learn a New Topic',
     battle: 'Games',
     liveBadge: 'LIVE',
     quiz: 'Quiz',
@@ -267,6 +268,11 @@ export const en: DeepStringRecord<typeof kaa> = {
     summaryXp: 'XP earned',
     summaryContinue: 'Continue →',
     summaryBackToPath: 'Back to path',
+  },
+
+  newTopic: {
+    title: 'Learn a New Topic',
+    comingSoon: "This section is being built — coming soon 🚧",
   },
 
   battle: {
