@@ -24,7 +24,7 @@ export const kaa = {
 
   nav: {
     dashboard: 'Bas bet',
-    learn: 'Sóz úyreniw',
+    learn: 'Sóz yadlaw',
     battle: 'Oyınlar',
     liveBadge: 'JANLI',
     quiz: 'Test / Viktorina',
@@ -210,7 +210,7 @@ export const kaa = {
   },
 
   learn: {
-    title: 'Sóz úyreniw',
+    title: 'Sóz yadlaw',
     reviewTitle: '🔁 Qaytalaw',
     reviewDue: '{{count}} sóz qaytalawdı kútip tur',
     reviewStart: 'Baslaw',
