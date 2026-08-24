@@ -9,7 +9,7 @@ export const profileRouter = Router();
 const userInclude = { region: true, district: true, school: true } as const;
 const ALLOWED_GOAL_MINUTES = [15, 20, 30, 45];
 
-const UI_LANGS = ['kaa', 'uz'] as const;
+const UI_LANGS = ['en', 'kaa', 'uz'] as const;
 
 profileRouter.patch('/settings', requireAuth, async (req, res, next) => {
   try {

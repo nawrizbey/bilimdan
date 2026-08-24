@@ -7,6 +7,7 @@ import type { SupportedLang } from '../i18n';
 // deliberately NOT i18n keys (see TASK.md B1: "flag-free — use language
 // names").
 const LANG_LABELS: Record<SupportedLang, string> = {
+  en: 'English',
   kaa: 'Qaraqalpaqsha',
   uz: "O'zbekcha",
 };

@@ -2,14 +2,16 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { kaa } from './kaa';
 import { uz } from './uz';
+import { en } from './en';
 
-// TASK.md B1 — Karakalpak + Uzbek only (decision #4 dropped Russian from the
-// near-term scope). Structured as a map so a future `ru.ts` is a one-line
-// addition here, not a refactor.
-export const SUPPORTED_LANGS = ['kaa', 'uz'] as const;
+// English is now the site's primary/default language, alongside Karakalpak +
+// Uzbek. Structured as a map so a future `ru.ts` is a one-line addition here,
+// not a refactor.
+export const SUPPORTED_LANGS = ['en', 'kaa', 'uz'] as const;
 export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
 
 const resources: Record<SupportedLang, { translation: typeof kaa }> = {
+  en: { translation: en },
   kaa: { translation: kaa },
   uz: { translation: uz },
 };
@@ -29,7 +31,7 @@ function detectInitialLang(): SupportedLang {
   const nav = navigator.language?.split('-')[0]?.toLowerCase();
   if (isSupportedLang(nav)) return nav;
 
-  return 'kaa';
+  return 'en';
 }
 
 /** Switches the active language and persists the choice to localStorage so
@@ -46,7 +48,7 @@ export function setLang(lang: SupportedLang): void {
 void i18next.use(initReactI18next).init({
   resources,
   lng: detectInitialLang(),
-  fallbackLng: 'kaa',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
   // TASK.md B1 accept criterion: "zero missingKeyHandler warnings on a full
   // click-through of every route" — surfaced loudly in dev so a forgotten
