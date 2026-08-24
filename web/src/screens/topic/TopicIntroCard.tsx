@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ApiTopicDetail } from '../../types/api';
-import { TOPIC_ACCENT } from './shared';
+import { TOPIC_ACCENT, localizedText } from './shared';
 
 /** The ungraded opener: the topic's grammar points and its pronunciation
  * focus, shown once before the exercises start. Reading only — nothing here is
@@ -29,7 +29,7 @@ export function TopicIntroCard({ detail, onStart }: { detail: ApiTopicDetail; on
             <div className="font-display font-extrabold text-[16px] mb-2" style={{ color: TOPIC_ACCENT }}>
               {g.focus}
             </div>
-            <p className="text-[14px] font-bold text-text-soft leading-relaxed m-0 mb-3">{g.explain}</p>
+            <p className="text-[14px] font-bold text-text-soft leading-relaxed m-0 mb-3">{localizedText(g.explain)}</p>
             <div className="flex flex-col gap-2">
               {g.examples.map((ex, j) => (
                 <div
@@ -52,7 +52,7 @@ export function TopicIntroCard({ detail, onStart }: { detail: ApiTopicDetail; on
           style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}
         >
           <div className="font-display font-extrabold text-[16px] text-[#7C3AED] mb-2">🔊 {detail.sayIt.focus}</div>
-          <p className="text-[14px] font-bold text-text-soft leading-relaxed m-0 mb-3">{detail.sayIt.explain}</p>
+          <p className="text-[14px] font-bold text-text-soft leading-relaxed m-0 mb-3">{localizedText(detail.sayIt.explain)}</p>
           <div className="flex gap-2 flex-wrap">
             {detail.sayIt.items.map((item, i) => (
               <span

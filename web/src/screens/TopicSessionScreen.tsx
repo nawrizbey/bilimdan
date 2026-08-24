@@ -22,7 +22,7 @@ import { TrueFalseExercise } from './topic/TrueFalseExercise';
 import { TransformExercise } from './topic/TransformExercise';
 import { TypeAnswerExercise } from './topic/TypeAnswerExercise';
 import { TopicIntroCard } from './topic/TopicIntroCard';
-import { TOPIC_ACCENT } from './topic/shared';
+import { TOPIC_ACCENT, localizedText } from './topic/shared';
 
 /** How long the verdict stays on screen before the next exercise mounts —
  * matches the learn module's reveal pacing. Wrong answers linger longer so
@@ -42,7 +42,7 @@ function ExerciseBody({
   disabled: boolean;
   onAnswer: (response: unknown) => void;
 }) {
-  const shared = { prompt: exercise.prompt, disabled, onAnswer };
+  const shared = { prompt: localizedText(exercise.prompt), disabled, onAnswer };
   switch (exercise.type) {
     case 'mcq_word':
       return <McqWordExercise data={exercise.data as McqWordData} {...shared} />;

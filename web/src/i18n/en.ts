@@ -268,9 +268,9 @@ export const en: DeepStringRecord<typeof kaa> = {
   newTopic: {
     title: 'Learn a New Topic',
     listTitle: 'Learn a New Topic',
-    listSubtitle: 'Grammar and pronunciation practice for your grade',
+    listSubtitle: 'Grammar and pronunciation practice — pick any topic',
     gradeLabel: 'Grade {{grade}} topics',
-    empty: 'No topics have been added for your grade yet',
+    empty: 'No topics have been added yet',
     exerciseCount: '{{count}} exercises',
     startBtn: 'Start',
     continueBtn: 'Continue',

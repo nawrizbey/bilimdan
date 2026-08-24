@@ -1,5 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { TOPIC_BLANK } from '../../types/api';
+import i18nInstance from '../../i18n';
+import { TOPIC_BLANK, type LocalizedText } from '../../types/api';
+
+/** Picks the current UI language out of a three-language content string.
+ * Falls back through uz → en → kaa so a topic still reads if one translation
+ * is ever missing, rather than rendering an empty exercise. */
+export function localizedText(text: LocalizedText | undefined, lang = i18nInstance.language): string {
+  if (!text) return '';
+  const key = lang === 'uz' || lang === 'en' || lang === 'kaa' ? lang : 'kaa';
+  return text[key] || text.uz || text.en || text.kaa || '';
+}
 
 /** Every topic exercise component shares this contract: render `data` with the
  * already-translated `prompt`, then hand the student's raw response to

@@ -1,0 +1,3184 @@
+[
+  {
+    "grade": "6",
+    "unit": 10,
+    "title": "Seasons and weather",
+    "grammar": [
+      {
+        "focus": "Was/Were there …? — asking about the past",
+        "explain": {
+          "kaa": "Ótken waqıtta bir nárseniń bar-joqlıǵın sorawǵa 'Was there …?' (birlik) hám 'Were there …?' (kóplik) qollanamız. Qısqa juwap: 'Yes, there was.' / 'No, there wasn't.'",
+          "uz": "O'tgan zamonda biror narsa bor-yo'qligini so'rash uchun 'Was there …?' (birlik) va 'Were there …?' (ko'plik) ishlatamiz. Qisqa javob: 'Yes, there was.' / 'No, there wasn't.'",
+          "en": "To ask whether something existed in the past we use 'Was there …?' for one thing and 'Were there …?' for more. Short answers: 'Yes, there was.' / 'No, there wasn't.'"
+        },
+        "examples": [
+          "Was there a storm in Nukus last night?",
+          "Were there floods in the village after the rain?"
+        ]
+      },
+      {
+        "focus": "when + past simple",
+        "explain": {
+          "kaa": "'When' menen eki ótken waqıya baylanıstırıladı: 'When I was seven, I went to the mountains.' 'When' baslanǵısh bolsa, sońınan útir qoyıladı.",
+          "uz": "'When' bilan ikkita o'tgan voqea bog'lanadi: 'When I was seven, I went to the mountains.' Agar 'when' boshda kelsa, keyin vergul qo'yiladi.",
+          "en": "'When' joins two past events: 'When I was seven, I went to the mountains.' If the 'when' part comes first, put a comma after it."
+        },
+        "examples": [
+          "When Aygul was six, she saw her first snow.",
+          "The sky was dark when we reached the house."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Rising intonation in questions",
+      "explain": {
+        "kaa": "Yes/No sorawlarında dawıs gap aqırında joqarı kóteriledi: 'Was there a storm?' ↗ Juwapta bolsa dawıs tómen túsedi.",
+        "uz": "Yes/No savollarida ovoz gap oxirida ko'tariladi: 'Was there a storm?' ↗ Javobda esa ovoz pasayadi.",
+        "en": "In yes/no questions the voice goes up at the end: 'Was there a storm?' ↗ In the answer the voice falls."
+      },
+      "items": [
+        "Was there a flood? ↗",
+        "Were there storms? ↗",
+        "Is it winter? ↗",
+        "No, there wasn't. ↘"
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u10-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Last night we heard a loud noise and saw a bright light in the sky. It was ___.",
+          "options": [
+            "thunder and lightning",
+            "drought",
+            "spring"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u10-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "No rain fell on the fields for four months and the plants died. It was a ___.",
+          "options": [
+            "flood",
+            "drought",
+            "monsoon"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u10-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The river rose and the water covered the streets of the town. It was a ___.",
+          "options": [
+            "drought",
+            "storm",
+            "flood"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u10-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The leaves turn yellow and drop from the trees in ___.",
+          "options": [
+            "fall",
+            "spring",
+            "summer"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u10-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Aygul plants flowers in the garden every ___, when the days get warm again.",
+          "bank": [
+            "spring",
+            "winter",
+            "fall",
+            "drought"
+          ]
+        },
+        "answer": {
+          "text": "spring"
+        }
+      },
+      {
+        "id": "g6-u10-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "We wear thick coats and warm boots in ___.",
+          "bank": [
+            "winter",
+            "summer",
+            "monsoon",
+            "flood"
+          ]
+        },
+        "answer": {
+          "text": "winter"
+        }
+      },
+      {
+        "id": "g6-u10-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "In the ___ season the rain falls almost every day for many weeks.",
+          "bank": [
+            "monsoon",
+            "drought",
+            "fall",
+            "spring"
+          ]
+        },
+        "answer": {
+          "text": "monsoon"
+        }
+      },
+      {
+        "id": "g6-u10-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "there",
+            "Was",
+            "a",
+            "flood",
+            "in",
+            "your",
+            "city"
+          ]
+        },
+        "answer": {
+          "text": "Was there a flood in your city"
+        }
+      },
+      {
+        "id": "g6-u10-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "I",
+            "When",
+            "was",
+            "seven",
+            "I",
+            "went",
+            "to",
+            "the",
+            "mountains"
+          ]
+        },
+        "answer": {
+          "text": "When I was seven I went to the mountains"
+        }
+      },
+      {
+        "id": "g6-u10-e10",
+        "type": "match_pairs",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "Was there a storm last night?",
+            "Was there a drought last summer?",
+            "Were there floods in the village?"
+          ],
+          "right": [
+            "Yes, there were. The water was very high.",
+            "No, there wasn't. The night was calm.",
+            "Yes, there was. No rain fell for months."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u10-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "A drought is a long period of heavy rain and floods."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u10-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "In winter the days are colder than in summer."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u10-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Nurlan wants to know about last night in Aygul's village. ___ a storm there? (there be)",
+          "hint": "there be"
+        },
+        "answer": {
+          "text": "Was there"
+        }
+      },
+      {
+        "id": "g6-u10-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Sardor was eight years old and that year he travelled to Samarkand. Write one sentence about it. Start with 'When Sardor was eight'.",
+          "hint": "travel to Samarkand"
+        },
+        "answer": {
+          "accept": [
+            "When Sardor was eight, he went to Samarkand.",
+            "When Sardor was eight he went to Samarkand",
+            "When Sardor was eight, he travelled to Samarkand.",
+            "When Sardor was eight he travelled to Samarkand"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 11,
+    "title": "Camping",
+    "grammar": [
+      {
+        "focus": "verb + to + verb (want to, try to, need to)",
+        "explain": {
+          "kaa": "'want', 'try', 'need', 'decide' sıyaqlı feyllerden keyin ekinshi feyl 'to' menen keledi: 'We wanted to sleep near the river.' Ótken waqıtta tek birinshi feyl ózgeredi.",
+          "uz": "'want', 'try', 'need', 'decide' kabi fe'llardan keyin ikkinchi fe'l 'to' bilan keladi: 'We wanted to sleep near the river.' O'tgan zamonda faqat birinchi fe'l o'zgaradi.",
+          "en": "After verbs like 'want', 'try', 'need' and 'decide' the second verb takes 'to': 'We wanted to sleep near the river.' In the past only the first verb changes."
+        },
+        "examples": [
+          "We wanted to sleep near the river.",
+          "Bekzod tried to open his backpack in the dark."
+        ]
+      },
+      {
+        "focus": "ask somebody to do something",
+        "explain": {
+          "kaa": "Birewden bir isti soraǵanımızda 'ask + adam + to + feyl' qurılısın qollanamız: 'She asked me to bring the flashlight.' Soraw: 'What did I ask you to do?'",
+          "uz": "Birovdan biror ishni so'raganda 'ask + odam + to + fe'l' qurilishini ishlatamiz: 'She asked me to bring the flashlight.' Savol: 'What did I ask you to do?'",
+          "en": "To report a request we use 'ask + person + to + verb': 'She asked me to bring the flashlight.' The question is 'What did I ask you to do?'"
+        },
+        "examples": [
+          "Aygul asked me to bring the flashlight.",
+          "The teacher asked us to draw a map of the camp."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Sentence stress",
+      "explain": {
+        "kaa": "Gapte mánisi bar sózler kúshli aytıladı, 'to', 'the', 'a' sıyaqlı járdemshi sózler ázzi aytıladı: 'We WANTED to SLEEP in the TENT.'",
+        "uz": "Gapda ma'noli so'zlar kuchli aytiladi, 'to', 'the', 'a' kabi yordamchi so'zlar sust aytiladi: 'We WANTED to SLEEP in the TENT.'",
+        "en": "The words that carry meaning are said strongly; small words like 'to', 'the' and 'a' stay weak: 'We WANTED to SLEEP in the TENT.'"
+      },
+      "items": [
+        "We WANTED to SLEEP near the RIVER.",
+        "She ASKED me to BRING the MAP.",
+        "I NEED a WATER bottle.",
+        "He TRIED to LIGHT the fire."
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u11-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "It was dark inside the forest, so Bekzod turned on his ___.",
+          "options": [
+            "flashlight",
+            "blanket",
+            "plate"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u11-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul felt cold at night, so she pulled the warm ___ over her shoulders.",
+          "options": [
+            "map",
+            "blanket",
+            "cup"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u11-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The children could not find the path, so Nurlan opened the ___.",
+          "options": [
+            "bowl",
+            "tent",
+            "map"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u11-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Dilnoza put her clothes and food in her ___ and walked to the camp.",
+          "options": [
+            "backpack",
+            "plate",
+            "cup"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u11-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Sardor poured hot tea into a small ___ and warmed his hands.",
+          "bank": [
+            "cup",
+            "tent",
+            "map",
+            "blanket"
+          ]
+        },
+        "answer": {
+          "text": "cup"
+        }
+      },
+      {
+        "id": "g6-u11-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "At night we sleep inside the ___, away from the wind and the rain.",
+          "bank": [
+            "tent",
+            "plate",
+            "bowl",
+            "flashlight"
+          ]
+        },
+        "answer": {
+          "text": "tent"
+        }
+      },
+      {
+        "id": "g6-u11-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Aygul filled her ___ at the spring before the long walk.",
+          "bank": [
+            "water bottle",
+            "sleeping bag",
+            "map",
+            "bowl"
+          ]
+        },
+        "answer": {
+          "text": "water bottle"
+        }
+      },
+      {
+        "id": "g6-u11-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "to",
+            "We",
+            "wanted",
+            "sleep",
+            "near",
+            "the",
+            "river"
+          ]
+        },
+        "answer": {
+          "text": "We wanted to sleep near the river"
+        }
+      },
+      {
+        "id": "g6-u11-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "me",
+            "Aygul",
+            "asked",
+            "to",
+            "bring",
+            "the",
+            "flashlight"
+          ]
+        },
+        "answer": {
+          "text": "Aygul asked me to bring the flashlight"
+        }
+      },
+      {
+        "id": "g6-u11-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "What did Nurlan ask you to do?",
+            "What did the teacher ask us to do?",
+            "What did I ask Sardor to do?"
+          ],
+          "right": [
+            "She asked us to draw a map.",
+            "He asked me to carry the tent.",
+            "You asked him to fill the water bottle."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u11-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "You use a sleeping bag to keep warm at night."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u11-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "A flashlight is a kind of food that you cook at a camp."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u11-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "The rain started suddenly. We ___ inside the tent until it stopped. (want / stay)",
+          "hint": "want / stay"
+        },
+        "answer": {
+          "text": "wanted to stay"
+        }
+      },
+      {
+        "id": "g6-u11-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Dilnoza said to Sardor: 'Please wash the bowls.' What did Dilnoza ask Sardor to do? Start with 'She asked him'.",
+          "hint": "wash the bowls"
+        },
+        "answer": {
+          "accept": [
+            "She asked him to wash the bowls.",
+            "She asked him to wash the bowls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 12,
+    "title": "Talent show",
+    "grammar": [
+      {
+        "focus": "good / better / the best · bad / worse / the worst",
+        "explain": {
+          "kaa": "'good' hám 'bad' sıpatları qaǵıydasız salıstırıladı: good → better → the best; bad → worse → the worst. Eki nárseni salıstırǵanda 'better/worse', eń joqarısın aytqanda 'the best/the worst' qollanamız.",
+          "uz": "'good' va 'bad' sifatlari qoidasiz taqqoslanadi: good → better → the best; bad → worse → the worst. Ikki narsani taqqoslaganda 'better/worse', eng yuqorisini aytganda 'the best/the worst' ishlatamiz.",
+          "en": "'good' and 'bad' are irregular: good → better → the best; bad → worse → the worst. Use 'better/worse' to compare two, and 'the best/the worst' for the top or bottom of a group."
+        },
+        "examples": [
+          "Nurlan is the best dancer in our class.",
+          "My first drawing was worse than my second one."
+        ]
+      },
+      {
+        "focus": "Who's better at …ing, X or Y?",
+        "explain": {
+          "kaa": "Bir isti kim jaqsıraq isleytuǵının sorawǵa 'Who's better at …ing, X or Y?' qollanamız. Feyl 'at' dan keyin -ing menen keledi. Qısqa juwap: 'Aygul is.'",
+          "uz": "Kim biror ishni yaxshiroq bajarishini so'rash uchun 'Who's better at …ing, X or Y?' ishlatamiz. Fe'l 'at' dan keyin -ing bilan keladi. Qisqa javob: 'Aygul is.'",
+          "en": "To ask who does something better we say 'Who's better at …ing, X or Y?' The verb after 'at' takes -ing. The short answer is 'Aygul is.'"
+        },
+        "examples": [
+          "Who's better at juggling, you or Aygul?",
+          "Who's better at juggling, Sardor or Bekzod?"
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Contrastive stress",
+      "explain": {
+        "kaa": "Eki nárseni qarsı qoyǵanda kerekli sózdi kúshlirek aytamız: 'AYGUL juggles better, not BEKZOD.' Kúshli aytılǵan sóz mánisti ózgertedi.",
+        "uz": "Ikki narsani qarama-qarshi qo'yganda kerakli so'zni kuchliroq aytamiz: 'AYGUL juggles better, not BEKZOD.' Kuchli aytilgan so'z ma'noni o'zgartiradi.",
+        "en": "When you contrast two things, say the important word more strongly: 'AYGUL juggles better, not BEKZOD.' The stressed word changes the meaning."
+      },
+      "items": [
+        "AYGUL is better, not Bekzod.",
+        "She reads POETRY, not stories.",
+        "He is the BEST, not the worst.",
+        "I juggle, but I DANCE better."
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u12-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul throws three balls into the air and catches them again and again. She can ___.",
+          "options": [
+            "juggle",
+            "read poetry",
+            "tell jokes"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u12-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Nurlan puts his hands on the ground and turns his body sideways in a circle. He can ___.",
+          "options": [
+            "paint portraits",
+            "do cartwheels",
+            "play instruments"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u12-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Bekzod makes the whole class laugh with his funny short stories. He likes to ___.",
+          "options": [
+            "make sculptures",
+            "juggle",
+            "tell jokes"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u12-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Dilnoza shapes wet clay into birds and horses. She can ___.",
+          "options": [
+            "make sculptures",
+            "do tricks",
+            "read poetry"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u12-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Sardor knows many beautiful poems by heart and says them on the stage. He can ___ very well.",
+          "bank": [
+            "read poetry",
+            "juggle",
+            "do cartwheels",
+            "paint portraits"
+          ]
+        },
+        "answer": {
+          "text": "read poetry"
+        }
+      },
+      {
+        "id": "g6-u12-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Aygul draws the faces of her family with a pencil. She can ___.",
+          "bank": [
+            "paint portraits",
+            "tell jokes",
+            "do acrobatics",
+            "juggle"
+          ]
+        },
+        "answer": {
+          "text": "paint portraits"
+        }
+      },
+      {
+        "id": "g6-u12-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "The children dance to loud music on the square after school. They ___.",
+          "bank": [
+            "do street dancing",
+            "make sculptures",
+            "read poetry",
+            "do tricks"
+          ]
+        },
+        "answer": {
+          "text": "do street dancing"
+        }
+      },
+      {
+        "id": "g6-u12-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "the",
+            "Nurlan",
+            "is",
+            "best",
+            "dancer",
+            "in",
+            "our",
+            "class"
+          ]
+        },
+        "answer": {
+          "text": "Nurlan is the best dancer in our class"
+        }
+      },
+      {
+        "id": "g6-u12-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "at",
+            "Who",
+            "is",
+            "better",
+            "juggling",
+            "you",
+            "or",
+            "Aygul"
+          ]
+        },
+        "answer": {
+          "text": "Who is better at juggling you or Aygul"
+        }
+      },
+      {
+        "id": "g6-u12-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "Who's better at telling jokes, you or Bekzod?",
+            "Who's better at painting portraits, Aygul or Dilnoza?",
+            "Who's the best at juggling in your class?"
+          ],
+          "right": [
+            "Dilnoza is.",
+            "Sardor is.",
+            "Bekzod is."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u12-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "If your drawing is worse than mine, then my drawing is better."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u12-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "'The worst' means the same as 'the best'."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u12-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Sardor sings well, but Nurlan sings even better than him. Nurlan is ___ singer in the class. (good)",
+          "hint": "good"
+        },
+        "answer": {
+          "text": "the best"
+        }
+      },
+      {
+        "id": "g6-u12-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Aygul juggles better than Bekzod. Answer this question: Who's better at juggling, Aygul or Bekzod? Start with 'Aygul'.",
+          "hint": "juggle"
+        },
+        "answer": {
+          "accept": [
+            "Aygul is.",
+            "Aygul is",
+            "Aygul is better."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 13,
+    "title": "International food",
+    "grammar": [
+      {
+        "focus": "want somebody to do something",
+        "explain": {
+          "kaa": "Basqa adamnıń bir isti islewin qálegenimizde 'want + adam + to + feyl' qurılısın qollanamız: 'My mother wants me to cook dinner.' Adam atı 'want' penen 'to' arasında turadı.",
+          "uz": "Boshqa odamning biror ishni bajarishini xohlaganimizda 'want + odam + to + fe'l' qurilishini ishlatamiz: 'My mother wants me to cook dinner.' Odam nomi 'want' bilan 'to' orasida turadi.",
+          "en": "When you want another person to do something, use 'want + person + to + verb': 'My mother wants me to cook dinner.' The person goes between 'want' and 'to'."
+        },
+        "examples": [
+          "My mother wants me to cook noodles today.",
+          "I want Nurlan to make dumplings for us."
+        ]
+      },
+      {
+        "focus": "to + verb for purpose (why?)",
+        "explain": {
+          "kaa": "Bir isti ne ushın islegenimizdi túsindirgende 'to + feyl' qollanamız: 'I went to the shop to buy rice.' Bul 'ne ushın?' degen sorawǵa juwap beredi.",
+          "uz": "Biror ishni nima uchun qilganimizni tushuntirganda 'to + fe'l' ishlatamiz: 'I went to the shop to buy rice.' Bu 'nima uchun?' degan savolga javob beradi.",
+          "en": "To explain why you did something, use 'to + verb': 'I went to the shop to buy rice.' It answers the question 'Why?'"
+        },
+        "examples": [
+          "Sardor went to the shop to buy kebabs.",
+          "Aygul opened the pot to taste the stew."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Sentence stress",
+      "explain": {
+        "kaa": "Uzın gapte tiykarǵı mánisti alıp júretuǵın sózler kúshli aytıladı: 'I WENT to the SHOP to BUY KEBABS.' Qalǵan kishi sózler tez hám ázzi aytıladı.",
+        "uz": "Uzun gapda asosiy ma'noni tashuvchi so'zlar kuchli aytiladi: 'I WENT to the SHOP to BUY KEBABS.' Qolgan kichik so'zlar tez va sust aytiladi.",
+        "en": "In a long sentence the meaning words are said strongly: 'I WENT to the SHOP to BUY KEBABS.' The small words stay quick and weak."
+      },
+      "items": [
+        "I WENT to BUY NOODLES.",
+        "She WANTS me to COOK.",
+        "We ATE SUSHI for DINNER.",
+        "He OPENED the POT."
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u13-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul's grandmother cooks small pieces of meat on a stick over the fire. They are ___.",
+          "options": [
+            "kebabs",
+            "sushi",
+            "noodles"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u13-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Bekzod eats long thin ___ from a deep bowl with a fork.",
+          "options": [
+            "tacos",
+            "noodles",
+            "curry"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u13-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "In Japan people often eat ___, which is made with rice and raw fish.",
+          "options": [
+            "paella",
+            "stew",
+            "sushi"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u13-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Dilnoza's mother cooks meat and vegetables slowly in one big pot. It is a ___.",
+          "options": [
+            "stew",
+            "dumplings",
+            "tacos"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u13-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "We make ___ from thin dough and put meat inside them.",
+          "bank": [
+            "dumplings",
+            "paella",
+            "curry",
+            "tacos"
+          ]
+        },
+        "answer": {
+          "text": "dumplings"
+        }
+      },
+      {
+        "id": "g6-u13-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "This yellow dish is very hot because it has many spices in it. It is a ___.",
+          "bank": [
+            "curry",
+            "sushi",
+            "noodles",
+            "stew"
+          ]
+        },
+        "answer": {
+          "text": "curry"
+        }
+      },
+      {
+        "id": "g6-u13-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Many people in England eat ___ in small shops near the sea.",
+          "bank": [
+            "fish and chips",
+            "rice and beans",
+            "kebabs",
+            "dumplings"
+          ]
+        },
+        "answer": {
+          "text": "fish and chips"
+        }
+      },
+      {
+        "id": "g6-u13-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "me",
+            "My",
+            "mother",
+            "wants",
+            "to",
+            "cook",
+            "noodles",
+            "today"
+          ]
+        },
+        "answer": {
+          "text": "My mother wants me to cook noodles today"
+        }
+      },
+      {
+        "id": "g6-u13-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "to",
+            "Sardor",
+            "went",
+            "the",
+            "shop",
+            "to",
+            "buy",
+            "kebabs"
+          ]
+        },
+        "answer": {
+          "text": "Sardor went to the shop to buy kebabs"
+        }
+      },
+      {
+        "id": "g6-u13-e10",
+        "type": "match_pairs",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "What does your family want you to do?",
+            "Why did Aygul go to the shop?",
+            "What do you want your brother to make?"
+          ],
+          "right": [
+            "To buy rice and beans.",
+            "I want him to make dumplings.",
+            "They want me to cook dinner."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u13-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "Sushi is a dish that comes from Japan."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u13-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "Tacos are a kind of hot sweet drink."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u13-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Dilnoza's mother is busy today, so she ___ the rice for dinner. (want / Dilnoza / cook)",
+          "hint": "want / Dilnoza / cook"
+        },
+        "answer": {
+          "text": "wants Dilnoza to cook"
+        }
+      },
+      {
+        "id": "g6-u13-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Sardor needed sushi for dinner, so he went to the shop. Why did he go to the shop? Start with 'He went to the shop'.",
+          "hint": "buy sushi"
+        },
+        "answer": {
+          "accept": [
+            "He went to the shop to buy sushi.",
+            "He went to the shop to buy sushi"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 14,
+    "title": "Music",
+    "grammar": [
+      {
+        "focus": "Adverbs of manner (slowly, beautifully, well)",
+        "explain": {
+          "kaa": "Feyl qalay orınlanǵanın kórsetiw ushın sıpatqa -ly qosamız: slow → slowly, beautiful → beautifully. 'good' bolsa qaǵıydasız: 'well'. Adverb feyilden keyin turadı.",
+          "uz": "Fe'l qanday bajarilganini ko'rsatish uchun sifatga -ly qo'shamiz: slow → slowly, beautiful → beautifully. 'good' esa qoidasiz: 'well'. Ravish fe'ldan keyin keladi.",
+          "en": "To show how an action is done we add -ly to the adjective: slow → slowly, beautiful → beautifully. 'good' is irregular — it becomes 'well'. The adverb comes after the verb."
+        },
+        "examples": [
+          "Nurlan plays the trumpet slowly.",
+          "Bekzod plays the saxophone well."
+        ]
+      },
+      {
+        "focus": "Comparative adverbs (more … than, Who … more …?)",
+        "explain": {
+          "kaa": "Eki adamnıń qalay orınlaǵanın salıstırǵanda uzın adverblerdiń aldına 'more' qoyamız: 'She sings more beautifully than her brother.' Soraw: 'Who plays more loudly, you or Bekzod?' Juwap: 'I do.'",
+          "uz": "Ikki odamning qanday bajarganini taqqoslaganda uzun ravishlar oldiga 'more' qo'yamiz: 'She sings more beautifully than her brother.' Savol: 'Who plays more loudly, you or Bekzod?' Javob: 'I do.'",
+          "en": "To compare how two people do something, put 'more' before a long adverb: 'She sings more beautifully than her brother.' Question: 'Who plays more loudly, you or Bekzod?' Answer: 'I do.'"
+        },
+        "examples": [
+          "Aygul sings more beautifully than her brother.",
+          "Who plays more loudly, you or Bekzod? I do."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Intonation in questions and answers",
+      "explain": {
+        "kaa": "'Who' menen baslanǵan sorawlarda dawıs aqırında tómen túsedi: 'Who plays more loudly?' ↘ Qısqa juwapta da dawıs tómen túsedi: 'I do.' ↘",
+        "uz": "'Who' bilan boshlangan savollarda ovoz oxirida pasayadi: 'Who plays more loudly?' ↘ Qisqa javobda ham ovoz pasayadi: 'I do.' ↘",
+        "en": "Questions that begin with 'Who' end with a falling voice: 'Who plays more loudly?' ↘ The short answer also falls: 'I do.' ↘"
+      },
+      "items": [
+        "Who plays the violin? ↘",
+        "I do. ↘",
+        "Does she sing well? ↗",
+        "Yes, she does. ↘"
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u14-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul holds the instrument under her chin and moves the bow across the strings. She plays the ___.",
+          "options": [
+            "violin",
+            "drums",
+            "keyboard"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u14-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Bekzod hits two round metal plates together at the end of the song. They are the ___.",
+          "options": [
+            "flute",
+            "cymbals",
+            "trumpet"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u14-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Nurlan blows across a long silver tube and moves his fingers over the holes. He plays the ___.",
+          "options": [
+            "cymbals",
+            "drums",
+            "flute"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u14-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Dilnoza presses the black and white keys with both hands. She plays the ___.",
+          "options": [
+            "keyboard",
+            "trombone",
+            "violin"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u14-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Sardor hits the ___ with two sticks and keeps the rhythm for the band.",
+          "bank": [
+            "drums",
+            "flute",
+            "violin",
+            "clarinet"
+          ]
+        },
+        "answer": {
+          "text": "drums"
+        }
+      },
+      {
+        "id": "g6-u14-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "The ___ is a brass instrument with a long part that slides in and out.",
+          "bank": [
+            "trombone",
+            "keyboard",
+            "cymbals",
+            "violin"
+          ]
+        },
+        "answer": {
+          "text": "trombone"
+        }
+      },
+      {
+        "id": "g6-u14-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Aygul plays the ___ in a rock band and the sound is very loud.",
+          "bank": [
+            "electric guitar",
+            "clarinet",
+            "flute",
+            "cymbals"
+          ]
+        },
+        "answer": {
+          "text": "electric guitar"
+        }
+      },
+      {
+        "id": "g6-u14-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "the",
+            "Nurlan",
+            "plays",
+            "trumpet",
+            "slowly"
+          ]
+        },
+        "answer": {
+          "text": "Nurlan plays the trumpet slowly"
+        }
+      },
+      {
+        "id": "g6-u14-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "more",
+            "Aygul",
+            "sings",
+            "beautifully",
+            "than",
+            "her",
+            "brother"
+          ]
+        },
+        "answer": {
+          "text": "Aygul sings more beautifully than her brother"
+        }
+      },
+      {
+        "id": "g6-u14-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "Who plays more loudly, you or Bekzod?",
+            "How does Dilnoza sing?",
+            "Does Sardor play the violin well?"
+          ],
+          "right": [
+            "She sings beautifully.",
+            "Yes, he plays it very well.",
+            "I do."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u14-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "A violin has strings and you play it with a bow."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u14-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "You play the drums by blowing air into them."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u14-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Bekzod is a very good musician. He plays the saxophone ___. (good)",
+          "hint": "good"
+        },
+        "answer": {
+          "text": "well"
+        }
+      },
+      {
+        "id": "g6-u14-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Aygul sings beautifully, but her sister sings even more beautifully. Compare them in one sentence. Start with 'Her sister sings'.",
+          "hint": "beautifully"
+        },
+        "answer": {
+          "accept": [
+            "Her sister sings more beautifully than Aygul.",
+            "Her sister sings more beautifully than Aygul",
+            "Her sister sings more beautifully."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 15,
+    "title": "Now and then",
+    "grammar": [
+      {
+        "focus": "could / couldn't — ability and possibility in the past",
+        "explain": {
+          "kaa": "Ótkende bir nárseni islew múmkin bolǵanın 'could', múmkin bolmaǵanın 'couldn't' menen aytamız. Sońınan feyl 'to' siz keledi: 'People could buy books.' / 'They couldn't buy e-books.'",
+          "uz": "O'tmishda biror ishni qilish mumkin bo'lganini 'could', mumkin bo'lmaganini 'couldn't' bilan aytamiz. Keyin fe'l 'to' siz keladi: 'People could buy books.' / 'They couldn't buy e-books.'",
+          "en": "Use 'could' for what was possible in the past and 'couldn't' for what was not. The verb after them has no 'to': 'People could buy books.' / 'They couldn't buy e-books.'"
+        },
+        "examples": [
+          "People couldn't buy e-books in 1990.",
+          "Aygul's grandfather could read three newspapers every morning."
+        ]
+      },
+      {
+        "focus": "Could you …? — questions and short answers",
+        "explain": {
+          "kaa": "Soraw jasaǵanda 'could' gaptiń basına shıǵadı: 'Could you play online games when you were young?' Qısqa juwap: 'Yes, I could.' / 'No, I couldn't.'",
+          "uz": "Savol tuzganda 'could' gap boshiga chiqadi: 'Could you play online games when you were young?' Qisqa javob: 'Yes, I could.' / 'No, I couldn't.'",
+          "en": "In questions 'could' moves to the front: 'Could you play online games when you were young?' Short answers: 'Yes, I could.' / 'No, I couldn't.'"
+        },
+        "examples": [
+          "Could you send an email when you were a child?",
+          "Could people read magazines a hundred years ago? Yes, they could."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Sentence stress",
+      "explain": {
+        "kaa": "'couldn't' degen bolımsız sóz kúshli aytıladı, sebebi ol mánisti ózgertedi: 'They COULDN'T buy E-BOOKS.' Bolımlı 'could' bolsa ázzi aytıladı.",
+        "uz": "'couldn't' degan bo'lishsiz so'z kuchli aytiladi, chunki u ma'noni o'zgartiradi: 'They COULDN'T buy E-BOOKS.' Bo'lishli 'could' esa sust aytiladi.",
+        "en": "The negative 'couldn't' is said strongly because it changes the meaning: 'They COULDN'T buy E-BOOKS.' The positive 'could' stays weak."
+      },
+      "items": [
+        "They COULDN'T buy e-books.",
+        "People could BUY newspapers.",
+        "I COULDN'T find the website.",
+        "She could READ the letter."
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u15-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Nurlan does not know this English word, so he opens a ___ and looks for it.",
+          "options": [
+            "dictionary",
+            "newspaper",
+            "online game"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u15-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul's grandfather reads the news on paper every morning. He reads a ___.",
+          "options": [
+            "website",
+            "newspaper",
+            "email"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u15-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Bekzod sent a short ___ to his friend from his phone.",
+          "options": [
+            "encyclopedia",
+            "magazine",
+            "text message"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u15-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Dilnoza looks for facts about far planets in a thick ___.",
+          "options": [
+            "encyclopedia",
+            "letter",
+            "online game"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u15-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Sardor wrote a long ___ to his cousin and sent it by post.",
+          "bank": [
+            "letter",
+            "website",
+            "e-book",
+            "online game"
+          ]
+        },
+        "answer": {
+          "text": "letter"
+        }
+      },
+      {
+        "id": "g6-u15-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Aygul reads a story on her tablet at night. It is an ___.",
+          "bank": [
+            "e-book",
+            "encyclopedia",
+            "newspaper",
+            "magazine"
+          ]
+        },
+        "answer": {
+          "text": "e-book"
+        }
+      },
+      {
+        "id": "g6-u15-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Our school has a ___ where you can see the timetable and the news.",
+          "bank": [
+            "website",
+            "dictionary",
+            "letter",
+            "text message"
+          ]
+        },
+        "answer": {
+          "text": "website"
+        }
+      },
+      {
+        "id": "g6-u15-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "buy",
+            "People",
+            "couldn't",
+            "e-books",
+            "in",
+            "1990"
+          ]
+        },
+        "answer": {
+          "text": "People couldn't buy e-books in 1990"
+        }
+      },
+      {
+        "id": "g6-u15-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "you",
+            "Could",
+            "send",
+            "an",
+            "email",
+            "when",
+            "you",
+            "were",
+            "young"
+          ]
+        },
+        "answer": {
+          "text": "Could you send an email when you were young"
+        }
+      },
+      {
+        "id": "g6-u15-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "Could your grandmother send an email in 1970?",
+            "Could people read newspapers in 1970?",
+            "Could you play online games last year?"
+          ],
+          "right": [
+            "Yes, they could.",
+            "Yes, I could.",
+            "No, she couldn't."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u15-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "An e-book is a book that you read on a screen."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u15-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "People could send text messages a hundred years ago."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u15-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "In 1985 there were no websites at all. People ___ information on the internet. (cannot / find)",
+          "hint": "cannot / find"
+        },
+        "answer": {
+          "text": "couldn't find"
+        }
+      },
+      {
+        "id": "g6-u15-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "You want to ask your grandmother about online games when she was a child. Write the question. Start with 'Could you'.",
+          "hint": "play online games"
+        },
+        "answer": {
+          "accept": [
+            "Could you play online games when you were a child?",
+            "Could you play online games when you were young?",
+            "Could you play online games?"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 16,
+    "title": "The environment",
+    "grammar": [
+      {
+        "focus": "should / shouldn't — advice",
+        "explain": {
+          "kaa": "Máslahát bergende 'should' (islew kerek) hám 'shouldn't' (islew kerek emes) qollanamız. Sońınan feyl 'to' siz keledi: 'We should use solar power.' / 'We shouldn't waste water.'",
+          "uz": "Maslahat berganda 'should' (qilish kerak) va 'shouldn't' (qilish kerak emas) ishlatamiz. Keyin fe'l 'to' siz keladi: 'We should use solar power.' / 'We shouldn't waste water.'",
+          "en": "Use 'should' for what is a good idea and 'shouldn't' for what is not. The verb after them has no 'to': 'We should use solar power.' / 'We shouldn't waste water.'"
+        },
+        "examples": [
+          "We should use wind power in our village.",
+          "We shouldn't leave the lights on in an empty room."
+        ]
+      },
+      {
+        "focus": "What should we do to …?",
+        "explain": {
+          "kaa": "Maqsetke jetiw ushın ne islew kerekligin sorawǵa 'What should we do to …?' qollanamız. Juwap 'We should …' penen baslanadı.",
+          "uz": "Maqsadga erishish uchun nima qilish kerakligini so'rash uchun 'What should we do to …?' ishlatamiz. Javob 'We should …' bilan boshlanadi.",
+          "en": "To ask what is needed to reach a goal we say 'What should we do to …?' The answer begins with 'We should …'."
+        },
+        "examples": [
+          "What should we do to save water?",
+          "How can we use less paper? We should keep our old notebooks."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Schwa + r",
+      "explain": {
+        "kaa": "'paper', 'water', 'solar' sıyaqlı sózlerdiń aqırındaǵı -er / -ar ázzi hám qısqa aytıladı — 'PA-per', 'WA-ter'. Ol jerde tolıq dawıslı esitilmeydi.",
+        "uz": "'paper', 'water', 'solar' kabi so'zlarning oxiridagi -er / -ar sust va qisqa aytiladi — 'PA-per', 'WA-ter'. U yerda to'liq unli eshitilmaydi.",
+        "en": "The -er / -ar at the end of words like 'paper', 'water' and 'solar' is weak and short — 'PA-per', 'WA-ter'. You do not hear a full vowel there."
+      },
+      "items": [
+        "PA·per",
+        "WA·ter",
+        "SO·lar",
+        "CARD·board"
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u16-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "We should not throw ___ bottles into the river, because they stay there for many years.",
+          "options": [
+            "plastic",
+            "solar power",
+            "wind power"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u16-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul's family fold the empty boxes from the shop and put them in the ___ bin.",
+          "options": [
+            "gas",
+            "cardboard",
+            "electricity"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u16-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The blue panels on the roof of our school turn sunlight into ___.",
+          "options": [
+            "cardboard",
+            "glass",
+            "solar power"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u16-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The tall white towers near the sea turn the moving air into ___.",
+          "options": [
+            "wind power",
+            "paper",
+            "aluminum"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u16-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Nurlan turns off the lights when he leaves the room to save ___.",
+          "bank": [
+            "electricity",
+            "cardboard",
+            "glass",
+            "paper"
+          ]
+        },
+        "answer": {
+          "text": "electricity"
+        }
+      },
+      {
+        "id": "g6-u16-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "We collect old ___ cans and take them to the recycling centre.",
+          "bank": [
+            "aluminum",
+            "water",
+            "gas",
+            "plastic"
+          ]
+        },
+        "answer": {
+          "text": "aluminum"
+        }
+      },
+      {
+        "id": "g6-u16-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Do not leave the tap open while you brush your teeth — we must save ___.",
+          "bank": [
+            "water",
+            "paper",
+            "glass",
+            "wind power"
+          ]
+        },
+        "answer": {
+          "text": "water"
+        }
+      },
+      {
+        "id": "g6-u16-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "should",
+            "Our",
+            "school",
+            "use",
+            "wind",
+            "power"
+          ]
+        },
+        "answer": {
+          "text": "Our school should use wind power"
+        }
+      },
+      {
+        "id": "g6-u16-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "should",
+            "What",
+            "we",
+            "do",
+            "to",
+            "save",
+            "water"
+          ]
+        },
+        "answer": {
+          "text": "What should we do to save water"
+        }
+      },
+      {
+        "id": "g6-u16-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "What should we do with old cardboard boxes?",
+            "What should we do to use less plastic?",
+            "What should we do with empty aluminum cans?"
+          ],
+          "right": [
+            "We should carry a glass bottle instead.",
+            "We should press them flat and recycle them.",
+            "We should collect them in a separate box."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u16-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "Wind power comes from the movement of the air."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u16-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "We should throw glass bottles into the river."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u16-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "The classroom lights are on, but there is nobody inside. We ___ them on. (should not / leave)",
+          "hint": "should not / leave"
+        },
+        "answer": {
+          "text": "shouldn't leave"
+        }
+      },
+      {
+        "id": "g6-u16-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Your class wants to help the environment. Write one idea about electricity. Start with 'We should'.",
+          "hint": "electricity"
+        },
+        "answer": {
+          "accept": [
+            "We should save electricity.",
+            "We should use less electricity.",
+            "We should not waste electricity."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 17,
+    "title": "Space",
+    "grammar": [
+      {
+        "focus": "be going to — plans for the future",
+        "explain": {
+          "kaa": "Aldınnan jobalastırılǵan is haqqında 'be going to + feyl' qollanamız: 'They're going to travel.' Bolımsızı: 'They aren't going to see their families.'",
+          "uz": "Oldindan rejalashtirilgan ish haqida 'be going to + fe'l' ishlatamiz: 'They're going to travel.' Bo'lishsizi: 'They aren't going to see their families.'",
+          "en": "For a plan you have already made, use 'be going to + verb': 'They're going to travel.' The negative is 'They aren't going to see their families.'"
+        },
+        "examples": [
+          "Nurlan is going to visit the space station museum.",
+          "The astronauts aren't going to land on Mars this year."
+        ]
+      },
+      {
+        "focus": "Questions with going to",
+        "explain": {
+          "kaa": "Sorawda 'be' feyili aldına shıǵadı: 'Are you going to travel in a spacecraft?' 'What are you going to do?' Qısqa juwap: 'Yes, we are.' / 'No, we aren't.'",
+          "uz": "Savolda 'be' fe'li oldinga chiqadi: 'Are you going to travel in a spacecraft?' 'What are you going to do?' Qisqa javob: 'Yes, we are.' / 'No, we aren't.'",
+          "en": "In questions the verb 'be' moves to the front: 'Are you going to travel in a spacecraft?' 'What are you going to do?' Short answers: 'Yes, we are.' / 'No, we aren't.'"
+        },
+        "examples": [
+          "What are you going to do on Mars?",
+          "Are they going to land on the Moon? No, they aren't."
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "going to",
+      "explain": {
+        "kaa": "Tez sóylegende 'going to' qısqarıp, 'gonna' sıyaqlı esitiledi: 'We're GOING to LAND.' Jazǵanda bolsa har waqıt tolıq 'going to' dep jazıladı.",
+        "uz": "Tez gapirganda 'going to' qisqarib, 'gonna' kabi eshitiladi: 'We're GOING to LAND.' Yozganda esa har doim to'liq 'going to' deb yoziladi.",
+        "en": "In fast speech 'going to' becomes short and sounds like 'gonna': 'We're GOING to LAND.' In writing we always write the full 'going to'."
+      },
+      "items": [
+        "I'm GOING to FLY.",
+        "She's GOING to STUDY.",
+        "We're GOING to LAND.",
+        "They're GOING to WAIT."
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u17-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "A person who travels into space and works there is an ___.",
+          "options": [
+            "astronaut",
+            "spacesuit",
+            "spacecraft"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u17-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Before she steps outside, Aygul puts on her thick white ___.",
+          "options": [
+            "stars",
+            "spacesuit",
+            "planets"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u17-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "On a clear night we look up and see thousands of small bright ___.",
+          "options": [
+            "spacecraft",
+            "space laboratory",
+            "stars"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u17-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The red planet that comes after Earth is called ___.",
+          "options": [
+            "Mars",
+            "the Moon",
+            "space station"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u17-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "The astronauts live and work for many months on the ___ high above us.",
+          "bank": [
+            "space station",
+            "spacesuit",
+            "stars",
+            "Earth"
+          ]
+        },
+        "answer": {
+          "text": "space station"
+        }
+      },
+      {
+        "id": "g6-u17-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "We all live together on one planet, and its name is ___.",
+          "bank": [
+            "Earth",
+            "Mars",
+            "the Moon",
+            "planets"
+          ]
+        },
+        "answer": {
+          "text": "Earth"
+        }
+      },
+      {
+        "id": "g6-u17-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "The machine that carries people from the ground into space is a ___.",
+          "bank": [
+            "spacecraft",
+            "spacesuit",
+            "astronaut",
+            "stars"
+          ]
+        },
+        "answer": {
+          "text": "spacecraft"
+        }
+      },
+      {
+        "id": "g6-u17-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "going",
+            "Nurlan",
+            "is",
+            "to",
+            "visit",
+            "the",
+            "space",
+            "station"
+          ]
+        },
+        "answer": {
+          "text": "Nurlan is going to visit the space station"
+        }
+      },
+      {
+        "id": "g6-u17-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "are",
+            "What",
+            "you",
+            "going",
+            "to",
+            "do",
+            "on",
+            "Mars"
+          ]
+        },
+        "answer": {
+          "text": "What are you going to do on Mars"
+        }
+      },
+      {
+        "id": "g6-u17-e10",
+        "type": "match_pairs",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "Are you going to travel in a spacecraft?",
+            "What is Aygul going to study?",
+            "Are they going to land on the Moon?"
+          ],
+          "right": [
+            "She is going to study the stars.",
+            "No, they aren't.",
+            "Yes, we are."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u17-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "An astronaut wears a spacesuit when she goes outside the spacecraft."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u17-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "The Moon is a star that gives us light and heat."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u17-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Sardor already has a ticket for the space museum on Friday. He ___ it with his class. (be going to / visit)",
+          "hint": "be going to / visit"
+        },
+        "answer": {
+          "text": "is going to visit"
+        }
+      },
+      {
+        "id": "g6-u17-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "Aygul plans to study the planets next year. Ask her about her plan. Start with 'Are you going to'.",
+          "hint": "study the planets"
+        },
+        "answer": {
+          "accept": [
+            "Are you going to study the planets?",
+            "Are you going to study the planets",
+            "Are you going to study the planets next year?"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "grade": "6",
+    "unit": 18,
+    "title": "Celebrations",
+    "grammar": [
+      {
+        "focus": "Relative clauses with who / that / where",
+        "explain": {
+          "kaa": "Zattı yamasa adamdı anıqlaw ushın 'who' (adam), 'that' (zat) hám 'where' (orın) qollanamız: 'the friend who lives here', 'the dragon that we made', 'the town where we danced'.",
+          "uz": "Narsani yoki odamni aniqlash uchun 'who' (odam), 'that' (narsa) va 'where' (joy) ishlatamiz: 'the friend who lives here', 'the dragon that we made', 'the town where we danced'.",
+          "en": "To say more about a person, thing or place we use 'who' for people, 'that' for things and 'where' for places: 'the friend who lives here', 'the dragon that we made', 'the town where we danced'."
+        },
+        "examples": [
+          "This is the dragon that we made.",
+          "Nurlan has a friend who lives on our street."
+        ]
+      },
+      {
+        "focus": "Questions with a relative clause",
+        "explain": {
+          "kaa": "Anıqlawshı bólek soraw ishinde de keledi: 'Is that the dancer who lives in Nukus?' Sorawdıń tiykarı aldında, anıqlawshı bólek sońında turadı.",
+          "uz": "Aniqlovchi bo'lak savol ichida ham keladi: 'Is that the dancer who lives in Nukus?' Savolning asosi oldinda, aniqlovchi bo'lak keyin turadi.",
+          "en": "A relative clause can also sit inside a question: 'Is that the dancer who lives in Nukus?' The question comes first and the extra information follows."
+        },
+        "examples": [
+          "Is that the dancer who lives near you?",
+          "Is this the mask that Aygul painted?"
+        ]
+      }
+    ],
+    "sayIt": {
+      "focus": "Sentence stress and intonation",
+      "explain": {
+        "kaa": "Uzın gapte anıqlawshı bólek aldınan kishi tınıs boladı, dawıs bolsa tegis dawam etedi: 'This is the DRAGON | that we MADE.' Soraw bolsa aqırında kóteriledi.",
+        "uz": "Uzun gapda aniqlovchi bo'lak oldidan kichik pauza bo'ladi, ovoz esa tekis davom etadi: 'This is the DRAGON | that we MADE.' Savol bo'lsa oxirida ko'tariladi.",
+        "en": "In a long sentence there is a small pause before the relative clause and the voice stays level: 'This is the DRAGON | that we MADE.' If it is a question, the voice rises at the end."
+      },
+      "items": [
+        "This is the DRAGON | that we MADE.",
+        "She is the DANCER | who WON.",
+        "That is the SQUARE | where we DANCED.",
+        "Is that your FRIEND? ↗"
+      ]
+    },
+    "exercises": [
+      {
+        "id": "g6-u18-e01",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "At the parade a long red ___ moved along the street with ten people inside it.",
+          "options": [
+            "dragon",
+            "mask",
+            "musician"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u18-e02",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "Aygul covered her face with a bright ___ and nobody knew who she was.",
+          "options": [
+            "fireworks",
+            "mask",
+            "float"
+          ]
+        },
+        "answer": {
+          "correctIndex": 1
+        }
+      },
+      {
+        "id": "g6-u18-e03",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "The ___ made all the children laugh with his big shoes and red nose.",
+          "options": [
+            "dancer",
+            "pirate",
+            "clown"
+          ]
+        },
+        "answer": {
+          "correctIndex": 2
+        }
+      },
+      {
+        "id": "g6-u18-e04",
+        "type": "mcq_word",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs sózdi saylań.",
+          "uz": "O'qing va to'g'ri so'zni tanlang.",
+          "en": "Read and choose the correct word."
+        },
+        "data": {
+          "sentence": "At midnight bright ___ filled the sky above the square with colour.",
+          "options": [
+            "fireworks",
+            "costume",
+            "amusement park"
+          ]
+        },
+        "answer": {
+          "correctIndex": 0
+        }
+      },
+      {
+        "id": "g6-u18-e05",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Bekzod wore a black hat and carried a wooden sword. He was a ___.",
+          "bank": [
+            "pirate",
+            "musician",
+            "dancer",
+            "clown"
+          ]
+        },
+        "answer": {
+          "text": "pirate"
+        }
+      },
+      {
+        "id": "g6-u18-e06",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "The big decorated car that moves slowly in the parade is called a ___.",
+          "bank": [
+            "float",
+            "mask",
+            "costume",
+            "dragon"
+          ]
+        },
+        "answer": {
+          "text": "float"
+        }
+      },
+      {
+        "id": "g6-u18-e07",
+        "type": "fill_blank_box",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Qutıdaǵı sózler menen gapti toltırıń.",
+          "uz": "Qutidagi so'zlar bilan gapni to'ldiring.",
+          "en": "Complete the sentence with a word from the box."
+        },
+        "data": {
+          "sentence": "Dilnoza's mother sewed her a beautiful ___ for the school show.",
+          "bank": [
+            "costume",
+            "dragon",
+            "fireworks",
+            "clown"
+          ]
+        },
+        "answer": {
+          "text": "costume"
+        }
+      },
+      {
+        "id": "g6-u18-e08",
+        "type": "sentence_order",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "that",
+            "This",
+            "is",
+            "the",
+            "dragon",
+            "we",
+            "made"
+          ]
+        },
+        "answer": {
+          "text": "This is the dragon that we made"
+        }
+      },
+      {
+        "id": "g6-u18-e09",
+        "type": "sentence_order",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sózlerdi durıs tártipke saliń.",
+          "uz": "So'zlarni to'g'ri tartibga soling.",
+          "en": "Put the words in the correct order."
+        },
+        "data": {
+          "tokens": [
+            "the",
+            "Is",
+            "that",
+            "dancer",
+            "who",
+            "lives",
+            "near",
+            "you"
+          ]
+        },
+        "answer": {
+          "text": "Is that the dancer who lives near you"
+        }
+      },
+      {
+        "id": "g6-u18-e10",
+        "type": "match_pairs",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Sorawlar menen juwaplardı sáykeslendiriń.",
+          "uz": "Savollar bilan javoblarni moslashtiring.",
+          "en": "Match the questions with the answers."
+        },
+        "data": {
+          "left": [
+            "This is the square",
+            "That is the mask",
+            "She is the musician"
+          ],
+          "right": [
+            "that Aygul painted.",
+            "who plays at our school.",
+            "where we watched the fireworks."
+          ]
+        },
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g6-u18-e11",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "A clown is a person who makes people laugh."
+        },
+        "answer": {
+          "value": true
+        }
+      },
+      {
+        "id": "g6-u18-e12",
+        "type": "true_false",
+        "grammarRef": null,
+        "prompt": {
+          "kaa": "Oqıń hám durıs pa yamasa qáte pe, belgileń.",
+          "uz": "O'qing va to'g'ri yoki noto'g'ri ekanini belgilang.",
+          "en": "Read and choose true or false."
+        },
+        "data": {
+          "statement": "Fireworks are a kind of costume that dancers wear."
+        },
+        "answer": {
+          "value": false
+        }
+      },
+      {
+        "id": "g6-u18-e13",
+        "type": "transform",
+        "grammarRef": 0,
+        "prompt": {
+          "kaa": "Qawsırma ishindegi sózden paydalanıp, gapti toltırıń.",
+          "uz": "Qavs ichidagi so'zdan foydalanib, gapni to'ldiring.",
+          "en": "Complete the sentence using the word in brackets."
+        },
+        "data": {
+          "prompt": "Nurlan has a friend. The friend lives on our street. Join them: Nurlan has a friend ___ on our street. (who)",
+          "hint": "who"
+        },
+        "answer": {
+          "text": "who lives"
+        }
+      },
+      {
+        "id": "g6-u18-e14",
+        "type": "type_answer",
+        "grammarRef": 1,
+        "prompt": {
+          "kaa": "Sorawǵa tolıq gap penen juwap beriń.",
+          "uz": "Savolga to'liq gap bilan javob bering.",
+          "en": "Answer the question with a full sentence."
+        },
+        "data": {
+          "question": "You see a dancer at the parade and you think she lives in Nukus. Ask about her. Start with 'Is that the dancer'.",
+          "hint": "live in Nukus"
+        },
+        "answer": {
+          "accept": [
+            "Is that the dancer who lives in Nukus?",
+            "Is that the dancer who lives in Nukus"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -398,32 +398,43 @@ export type TopicExerciseData =
   | TransformData
   | TypeAnswerData;
 
+/** Instructional copy carried in all three UI languages at once. The server
+ * sends the whole object rather than pre-resolving it so switching language
+ * mid-session re-renders instantly, with no refetch — see `localizedText()`
+ * in screens/topic/shared.tsx for the read side. */
+export interface LocalizedText {
+  kaa: string;
+  uz: string;
+  en: string;
+}
+
 /** One exercise as the client receives it. The answer key lives server-side
  * only and is deliberately absent from this type — grading always goes
  * through POST /api/topics/:unit/answer. */
 export interface ApiTopicExercise {
   id: string;
   type: TopicExerciseType;
-  /** Already resolved to the student's UI language by the server. */
-  prompt: string;
+  prompt: LocalizedText;
   data: TopicExerciseData;
 }
 
 export interface ApiTopicGrammar {
   focus: string;
-  /** Already resolved to the student's UI language by the server. */
-  explain: string;
+  explain: LocalizedText;
   examples: string[];
 }
 
 export interface ApiTopicSayIt {
   focus: string;
-  explain: string;
+  explain: LocalizedText;
   items: string[];
 }
 
 export interface ApiTopicSummary {
   unit: number;
+  /** '5' | '6' — a label the list groups by, not an access rule: every topic
+   * is open to every student regardless of their registered grade. */
+  grade: string;
   title: string;
   emoji: string;
   exerciseCount: number;

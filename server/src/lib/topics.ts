@@ -105,7 +105,7 @@ export interface TopicExercisePublic {
   data: unknown;
 }
 
-const TOPIC_FILES = ['topics-g5.json'];
+const TOPIC_FILES = ['topics-g5.json', 'topics-g6.json'];
 
 function loadContent<T>(file: string): T {
   return JSON.parse(readFileSync(join(CONTENT_DIR, file), 'utf8')) as T;
@@ -116,8 +116,11 @@ function loadContent<T>(file: string): T {
  * it, and failing loudly at startup is how seed.ts treats its content too. */
 const TOPICS: Topic[] = TOPIC_FILES.flatMap((file) => loadContent<Topic[]>(file));
 
-export function topicsForGrade(grade: string): Topic[] {
-  return TOPICS.filter((t) => t.grade === grade).sort((a, b) => a.unit - b.unit);
+/** Every topic, both grades, in unit order. Topics are open to all students
+ * regardless of their registered grade — `grade` is a label the UI groups by,
+ * not an access rule (see routes/topics.ts). */
+export function allTopics(): Topic[] {
+  return [...TOPICS].sort((a, b) => a.unit - b.unit);
 }
 
 export function findTopic(unitOrder: number): Topic | undefined {

@@ -6,12 +6,12 @@ import { awardProgress } from '../lib/progress';
 import { recordActivity, ACTIVE_MS_PER_EVENT_CAP } from '../lib/activity';
 import { recordSkillAnswer } from '../lib/skills';
 import { serializeUser } from '../lib/serialize';
-import { badRequest, forbidden, notFound } from '../lib/errors';
+import { badRequest, notFound } from '../lib/errors';
 import {
   findExercise,
   findTopic,
   gradeExerciseResponse,
-  topicsForGrade,
+  allTopics,
   toPublicExercise,
   type Topic,
 } from '../lib/topics';
@@ -21,20 +21,18 @@ export const topicsRouter = Router();
 const CORRECT_XP = 4;
 const EXERCISE_MINUTES = 1;
 
-/** Loads the caller's grade and resolves the requested topic, refusing any
- * topic outside their own grade. Grade separation is a real access rule here,
- * not just a UI filter — a 5th-grader hand-crafting a request for a 6th-grade
- * topic gets a 403, so progress rows can never be created against content the
- * student isn't enrolled in. */
-async function resolveOwnTopic(userId: number, unitParam: unknown): Promise<Topic> {
+/** Resolves the requested topic. Every topic is open to every student
+ * regardless of their registered grade — a 5th-grader who wants to work ahead,
+ * or a 6th-grader revising last year's grammar, should not be blocked. The
+ * `grade` field survives as a label the UI shows on each topic, not as an
+ * access rule. */
+async function resolveTopic(unitParam: unknown): Promise<Topic> {
   if (typeof unitParam !== 'string') throw badRequest('Tema nomeri qáte');
   const unitOrder = Number(unitParam);
   if (!Number.isInteger(unitOrder)) throw badRequest('Tema nomeri qáte');
 
-  const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { grade: true } });
   const topic = findTopic(unitOrder);
   if (!topic) throw notFound('Tema tabılmadı');
-  if (topic.grade !== user.grade) throw forbidden('Bul tema sizin klasińiz ushın emes');
 
   return topic;
 }
@@ -42,9 +40,10 @@ async function resolveOwnTopic(userId: number, unitParam: unknown): Promise<Topi
 topicsRouter.get('/', requireAuth, async (req, res, next) => {
   try {
     const userId = req.userId!;
-    const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { grade: true } });
 
-    const topics = topicsForGrade(user.grade);
+    // Every topic, both grades, for every student — see resolveTopic. The
+    // `grade` on each row is a label the UI groups by, not a filter.
+    const topics = allTopics();
     if (topics.length === 0) {
       res.json({ topics: [] });
       return;
@@ -70,6 +69,7 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
         const progress = progressByUnit.get(t.unit);
         return {
           unit: t.unit,
+          grade: t.grade,
           title: unit?.title ?? t.title,
           emoji: unit?.emoji ?? '📘',
           exerciseCount: t.exercises.length,
@@ -86,8 +86,7 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
 
 topicsRouter.get('/:unit', requireAuth, async (req, res, next) => {
   try {
-    const userId = req.userId!;
-    const topic = await resolveOwnTopic(userId, req.params.unit);
+    const topic = await resolveTopic(req.params.unit);
 
     const unit = await prisma.unit.findFirst({
       where: { order: topic.unit },
@@ -112,7 +111,7 @@ topicsRouter.get('/:unit', requireAuth, async (req, res, next) => {
 topicsRouter.post('/:unit/answer', requireAuth, rateLimit(120, 60_000), async (req, res, next) => {
   try {
     const userId = req.userId!;
-    const topic = await resolveOwnTopic(userId, req.params.unit);
+    const topic = await resolveTopic(req.params.unit);
 
     const { exerciseId, response, responseMs } = req.body ?? {};
     if (typeof exerciseId !== 'string') throw badRequest('Mashq identifikatorı qáte');
@@ -177,7 +176,7 @@ topicsRouter.post('/:unit/answer', requireAuth, rateLimit(120, 60_000), async (r
 topicsRouter.post('/:unit/complete', requireAuth, rateLimit(15, 60_000), async (req, res, next) => {
   try {
     const userId = req.userId!;
-    const topic = await resolveOwnTopic(userId, req.params.unit);
+    const topic = await resolveTopic(req.params.unit);
 
     const progress = await prisma.topicProgress.findUnique({
       where: { userId_unitOrder: { userId, unitOrder: topic.unit } },

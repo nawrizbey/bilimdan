@@ -70,20 +70,14 @@ export default defineConfig({
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'auth-me-cache', expiration: { maxEntries: 5 } },
           },
-          // Quiz/listen question banks and a unit's game words are small,
-          // near-static content (D3) — caching the last-seen response lets
-          // the games hub, quiz and listen screens still open offline once
+          // A unit's game words are small, near-static content (D3) — caching
+          // the last-seen response lets the games hub still open offline once
           // visited online at least once, same as the learn path above.
-          {
-            urlPattern: /\/api\/quiz(\?.*)?$/,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'quiz-cache', expiration: { maxEntries: 10 } },
-          },
-          {
-            urlPattern: /\/api\/listen$/,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'listen-cache', expiration: { maxEntries: 5 } },
-          },
+          //
+          // Deliberately NOT cached: /api/topics and /api/topics/:unit. A topic
+          // list carries the student's own progress and the detail response is
+          // answered against live server-side grading, so a stale copy would
+          // show wrong progress and desync the session.
           {
             // 18 units × up to 3 UI languages (TASK.md B1/B2) is a small,
             // known ceiling — sized with headroom rather than tuned tight.

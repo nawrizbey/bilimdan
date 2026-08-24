@@ -273,9 +273,9 @@ export const kaa = {
   newTopic: {
     title: 'Taza tema úyreniw',
     listTitle: 'Taza tema úyreniw',
-    listSubtitle: 'Óz klasıńızdıń grammatika hám aytılıw mashqları',
+    listSubtitle: 'Barlıq temalardıń grammatika hám aytılıw mashqları — qálegeniń saylań',
     gradeLabel: '{{grade}}-klas temaları',
-    empty: 'Sizdiń klasıńız ushın tema ele qosılmadı',
+    empty: 'Tema ele qosılmadı',
     exerciseCount: '{{count}} mashq',
     startBtn: 'Baslaw',
     continueBtn: 'Dawam etiw',

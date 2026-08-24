@@ -7,9 +7,10 @@ import { ContentLoader } from '../components/ContentLoader';
 // Cycled per card for visual variety — same palette the learn path uses.
 const TOPIC_COLORS = ['#14B8A6', '#3B82F6', '#F59E0B', '#EC4899', '#06B6D4', '#8B5CF6', '#22C55E'];
 
-/** Topic list for "Taza tema úyreniw". The server already filters to the
- * student's own grade (User.grade), so this screen never chooses a grade
- * itself — it just labels which one it is showing. */
+/** Topic list for "Taza tema úyreniw". Every topic of both grades is open to
+ * every student — a 5th-grader can work ahead and a 6th-grader can revise last
+ * year's grammar — so this screen groups by grade under a heading rather than
+ * hiding anything. */
 export function NewTopicScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -50,12 +51,20 @@ export function NewTopicScreen() {
         <div className="flex flex-col gap-3">
           {topics.map((topic, idx) => {
             const color = TOPIC_COLORS[idx % TOPIC_COLORS.length];
+            // A heading each time the grade changes — the list is already in
+            // unit order, so grades arrive as contiguous runs.
+            const startsGrade = idx === 0 || topics[idx - 1].grade !== topic.grade;
             const done = topic.completedAt != null;
             const pct = topic.totalCount > 0 ? Math.round((topic.correctCount / topic.totalCount) * 100) : 0;
 
             return (
+              <div key={topic.unit} className="contents">
+              {startsGrade && (
+                <h3 className="font-display font-extrabold text-[13px] tracking-[.08em] uppercase text-text-softer mt-4 first:mt-0">
+                  {t('newTopic.gradeLabel', { grade: topic.grade })}
+                </h3>
+              )}
               <button
-                key={topic.unit}
                 onClick={() => navigate(`/app/new-topic/${topic.unit}`)}
                 className="w-full text-left bg-white border-2 rounded-[20px] p-[18px] cursor-pointer transition-all hover:-translate-y-[1px]"
                 style={{ borderColor: done ? color : '#E8EDF3', boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}
@@ -100,6 +109,7 @@ export function NewTopicScreen() {
                   </div>
                 )}
               </button>
+              </div>
             );
           })}
         </div>

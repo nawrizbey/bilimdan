@@ -274,9 +274,9 @@ export const uz: DeepStringRecord<typeof kaa> = {
   newTopic: {
     title: "Yangi mavzu o'rganish",
     listTitle: "Yangi mavzu o'rganish",
-    listSubtitle: "O'z sinfingiz uchun grammatika va talaffuz mashqlari",
+    listSubtitle: "Grammatika va talaffuz mashqlari — istagan mavzuni tanlang",
     gradeLabel: '{{grade}}-sinf mavzulari',
-    empty: "Sinfingiz uchun hali mavzu qo'shilmagan",
+    empty: "Hali mavzu qo'shilmagan",
     exerciseCount: '{{count}} ta mashq',
     startBtn: 'Boshlash',
     continueBtn: 'Davom etish',

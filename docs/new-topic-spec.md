@@ -27,11 +27,18 @@ shakl bilan.
 
 ## 2. Sinf bo'yicha ajratish
 
-`User.grade` (`'5' | '6'`) bazada bor, lekin hozir hech qayerda filtr uchun
-ishlatilmagan. Endi ishlatiladi: o'quvchi **faqat o'z sinfining temalarini** ko'radi.
+> **O'zgartirildi (2026-08-24).** Dastlab bu bo'lim "o'quvchi faqat o'z sinfining
+> temalarini ko'radi, boshqasiga 403" deb yozilgan edi. Egasining ko'rsatmasi
+> bilan (*"mavzular hammaga ochiq bolsin, mashqlarni hamma qila olsin"*) bu
+> **bekor qilindi**. Sabab amaliy ham edi: demo hisob 6-sinf, 6-sinf kontenti esa
+> hali yo'q edi — natijada hech kim hech narsa ko'ra olmasdi.
 
-- `grade === '5'` → 1–9 temalar
-- `grade === '6'` → 10–18 temalar
+**Barcha temalar barcha o'quvchilarga ochiq.** 5-sinf o'quvchisi oldinga ketishi,
+6-sinf o'quvchisi o'tgan yilgi grammatikani takrorlashi mumkin.
+
+`grade` maydoni saqlanadi, lekin u endi **faqat yorliq** — ro'yxat shu bo'yicha
+guruhlanadi ("5-KLAS TEMALARI" / "6-KLAS TEMALARI"), kirish cheklovi emas.
+`User.grade` bu modulda ishlatilmaydi.
 
 Tema ↔ sinf bog'lanishi kontent faylining o'zida (`grade` maydoni). `Unit` modeliga
 yangi ustun **qo'shilmaydi**.
