@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../db';
 import { hashPassword, signToken, verifyPassword } from '../lib/auth';
 import { badRequest, conflict, notFound, unauthorized } from '../lib/errors';
@@ -10,9 +11,16 @@ export const authRouter = Router();
 
 const userInclude = { region: true, district: true, school: true } as const;
 
+// The two school years this platform's content covers (Cambridge "Guess
+// What!" Grade 5 and Grade 6). Asked for at signup rather than assumed:
+// every account used to be written as grade '5' regardless, which made the
+// admin metrics screen's per-grade registration breakdown report a number
+// that was never collected.
+const GRADES = ['5', '6'];
+
 authRouter.post('/signup', rateLimitByIp(5, 60_000), async (req, res, next) => {
   try {
-    const { fullName, username, password, regionId, districtId, schoolId } = req.body ?? {};
+    const { fullName, username, password, grade, regionId, districtId, schoolId } = req.body ?? {};
 
     if (typeof fullName !== 'string' || fullName.trim().split(/\s+/).length < 2) {
       throw badRequest("Ism va familiyangizni to'liq kiriting", 'INVALID_FULL_NAME');
@@ -22,6 +30,9 @@ authRouter.post('/signup', rateLimitByIp(5, 60_000), async (req, res, next) => {
     }
     if (typeof password !== 'string' || password.length < 6) {
       throw badRequest("Parol kamida 6 ta belgidan iborat bo'lsin", 'INVALID_PASSWORD');
+    }
+    if (typeof grade !== 'string' || !GRADES.includes(grade)) {
+      throw badRequest('Sinfni tanlang', 'INVALID_GRADE');
     }
     const regionIdNum = Number(regionId);
     const districtIdNum = Number(districtId);
@@ -45,25 +56,41 @@ authRouter.post('/signup', rateLimitByIp(5, 60_000), async (req, res, next) => {
       throw badRequest('Tanlangan maktab ushbu tumanga tegishli emas', 'INVALID_LOCATION');
     }
 
+    // Fast, friendly rejection for the common case — but this read-then-write
+    // is not what makes usernames unique; the `@unique` constraint below is.
+    // Two signups for the same username submitted close enough together both
+    // pass this check and race to `create()`.
     const existing = await prisma.user.findUnique({ where: { username: username.trim() } });
     if (existing) {
       throw conflict('Bu foydalanuvchi nomi band');
     }
 
     const passwordHash = await hashPassword(password);
-    const user = await prisma.user.create({
-      data: {
-        username: username.trim(),
-        passwordHash,
-        fullName: fullName.trim(),
-        grade: '5',
-        regionId: regionIdNum,
-        districtId: districtIdNum,
-        schoolId: schoolIdNum,
-        lastLoginAt: new Date(),
-      },
-      include: userInclude,
-    });
+    let user;
+    try {
+      user = await prisma.user.create({
+        data: {
+          username: username.trim(),
+          passwordHash,
+          fullName: fullName.trim(),
+          grade,
+          regionId: regionIdNum,
+          districtId: districtIdNum,
+          schoolId: schoolIdNum,
+          lastLoginAt: new Date(),
+        },
+        include: userInclude,
+      });
+    } catch (err) {
+      // The loser of that race hits the unique constraint here — P2002 is
+      // Prisma's code for it. Without this catch it was an uncaught
+      // PrismaClientKnownRequestError, which the generic error handler turns
+      // into a 500 instead of the 409 CONFLICT this is actually meant to be.
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        throw conflict('Bu foydalanuvchi nomi band');
+      }
+      throw err;
+    }
 
     const token = signToken({ userId: user.id });
     res.status(201).json({ token, user: serializeUser(user) });

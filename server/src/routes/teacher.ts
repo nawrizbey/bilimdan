@@ -14,15 +14,15 @@ teacherRouter.use(requireAuth);
 
 async function requireTeacher(userId: number) {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { role: true, schoolId: true } });
-  if (!user || user.role !== 'teacher') throw forbidden('Bul bólim tek muǵallimler ushın');
+  if (!user || user.role !== 'teacher') throw forbidden('Bul bólim tek muǵallimler ushın', 'TEACHER_ONLY');
   return user;
 }
 
 /** Loads a class and verifies it belongs to the requesting teacher. */
 async function loadOwnedClass(userId: number, classId: number) {
   const cls = await prisma.class.findUnique({ where: { id: classId } });
-  if (!cls) throw notFound('Klass tabılmadı');
-  if (cls.teacherId !== userId) throw forbidden('Bul klass sizge tiyisli emes');
+  if (!cls) throw notFound('Klass tabılmadı', 'CLASS_NOT_FOUND');
+  if (cls.teacherId !== userId) throw forbidden('Bul klass sizge tiyisli emes', 'CLASS_NOT_YOURS');
   return cls;
 }
 
@@ -54,7 +54,7 @@ teacherRouter.post('/classes', async (req, res, next) => {
     const userId = req.userId!;
     const teacher = await requireTeacher(userId);
     const { name } = req.body ?? {};
-    if (typeof name !== 'string' || !name.trim()) throw badRequest('Klass atı kiritilmegen');
+    if (typeof name !== 'string' || !name.trim()) throw badRequest('Klass atı kiritilmegen', 'CLASS_NAME_REQUIRED');
 
     const joinCode = await generateJoinCode();
     const cls = await prisma.class.create({

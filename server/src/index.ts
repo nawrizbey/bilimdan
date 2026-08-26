@@ -8,7 +8,6 @@ import { locationsRouter } from './routes/locations';
 import { unitsRouter } from './routes/units';
 import { learnRouter } from './routes/learn';
 import { topicsRouter } from './routes/topics';
-import { speakRouter } from './routes/speak';
 import { profileRouter } from './routes/profile';
 import { leaderboardRouter } from './routes/leaderboard';
 import { badgesRouter } from './routes/badges';
@@ -42,7 +41,6 @@ app.use('/api/locations', locationsRouter);
 app.use('/api/units', unitsRouter);
 app.use('/api/learn', learnRouter);
 app.use('/api/topics', topicsRouter);
-app.use('/api/speak', speakRouter);
 app.use('/api', profileRouter);
 app.use('/api/leaderboard', leaderboardRouter);
 app.use('/api/badges', badgesRouter);
@@ -53,9 +51,26 @@ app.use('/api/school', schoolRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/classes', classesRouter);
 
+/** Errors thrown by middleware rather than by a route — most importantly
+ * `express.json()`'s body-parser, which rejects malformed JSON with a
+ * `SyntaxError` carrying `status: 400`. Without this those came back as a 500
+ * with a full stack trace in the logs, when they are an ordinary client
+ * mistake. Only 4xx statuses are trusted from an unknown error; anything 5xx
+ * still falls through to the generic branch below and gets logged. */
+function clientErrorStatus(err: unknown): number | null {
+  if (typeof err !== 'object' || err === null) return null;
+  const status = (err as { status?: unknown; statusCode?: unknown }).status ?? (err as { statusCode?: unknown }).statusCode;
+  return typeof status === 'number' && status >= 400 && status < 500 ? status : null;
+}
+
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof AppError) {
     res.status(err.status).json({ error: { code: err.code, message: err.message } });
+    return;
+  }
+  const clientStatus = clientErrorStatus(err);
+  if (clientStatus !== null) {
+    res.status(clientStatus).json({ error: { code: 'BAD_REQUEST', message: "So'rov ma'lumotları qáte" } });
     return;
   }
   console.error(err);

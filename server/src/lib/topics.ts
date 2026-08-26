@@ -27,7 +27,8 @@ export type TopicExerciseType =
   | 'match_pairs'
   | 'true_false'
   | 'transform'
-  | 'type_answer';
+  | 'type_answer'
+  | 'event_order';
 
 /** UI copy carried in all three supported locales (TASK.md B1). */
 export interface LocalizedText {
@@ -48,6 +49,16 @@ export interface TopicSayIt {
   items: string[];
 }
 
+/** A short reading-comprehension passage the topic's `mcq_word`/`fill_blank_box`/
+ * `match_pairs`/`true_false` exercises are based on (docs/new-topic-spec.md §7).
+ * English-only, like example sentences elsewhere in the app — it's the reading
+ * material itself, not UI copy, so it isn't translated. Most topics have one;
+ * a topic covering two lesson themes (e.g. family + pets) can have two. */
+export interface ReadingPassage {
+  title: string;
+  passage: string;
+}
+
 export interface McqWordData {
   sentence: string;
   options: string[];
@@ -65,6 +76,11 @@ export interface MatchPairsData {
 }
 export interface TrueFalseData {
   statement: string;
+  /** Overrides the two button labels (default "True"/"False") — e.g. a
+   * "Then or Now?" tense-classification task uses the identical boolean
+   * grading mechanism but needs different button text. Omitted for every
+   * ordinary true/false exercise. */
+  labels?: [string, string];
 }
 export interface TransformData {
   prompt: string;
@@ -73,6 +89,17 @@ export interface TransformData {
 export interface TypeAnswerData {
   question: string;
   hint?: string;
+}
+/** "Put the events in the correct order" — unlike `sentence_order` (which
+ * reorders individual WORDS of one sentence and grades by rejoining +
+ * comparing text), this reorders whole sentences/phrases. Grading a rejoined
+ * string would be wrong here: `gradeTypedAnswer`'s Levenshtein tolerance and
+ * whitespace-token comparison assume short single-sentence answers, not N
+ * concatenated sentences. So this grades index-array equality instead,
+ * the same pattern `match_pairs` already uses. */
+export interface EventOrderData {
+  /** The events, in the shuffled order the student sees them. */
+  events: string[];
 }
 
 /** Discriminated union of every exercise shape, data + answer key together.
@@ -84,7 +111,17 @@ export type TopicExercise =
   | { id: string; type: 'match_pairs'; grammarRef: number | null; prompt: LocalizedText; data: MatchPairsData; answer: { pairs: [number, number][] } }
   | { id: string; type: 'true_false'; grammarRef: number | null; prompt: LocalizedText; data: TrueFalseData; answer: { value: boolean } }
   | { id: string; type: 'transform'; grammarRef: number | null; prompt: LocalizedText; data: TransformData; answer: { text: string } }
-  | { id: string; type: 'type_answer'; grammarRef: number | null; prompt: LocalizedText; data: TypeAnswerData; answer: { accept: string[] } };
+  | { id: string; type: 'type_answer'; grammarRef: number | null; prompt: LocalizedText; data: TypeAnswerData; answer: { accept: string[] } }
+  | {
+      id: string;
+      type: 'event_order';
+      grammarRef: number | null;
+      prompt: LocalizedText;
+      data: EventOrderData;
+      /** `order[k]` = the index into `data.events` of the event that belongs
+       * at chronological position k. A permutation of 0..events.length-1. */
+      answer: { order: number[] };
+    };
 
 export interface Topic {
   grade: string;
@@ -92,6 +129,8 @@ export interface Topic {
   title: string;
   grammar: TopicGrammar[];
   sayIt: TopicSayIt;
+  /** Optional — not every topic has reading-comprehension exercises (yet). */
+  reading?: ReadingPassage[];
   exercises: TopicExercise[];
 }
 
@@ -165,6 +204,10 @@ function isPairArray(value: unknown): value is [number, number][] {
   );
 }
 
+function isIndexArray(value: unknown, length: number): value is number[] {
+  return Array.isArray(value) && value.length === length && value.every((n) => Number.isInteger(n));
+}
+
 /**
  * Grades one response server-side. `response` is untrusted request body, so
  * every branch validates its shape before comparing — a malformed response
@@ -202,6 +245,15 @@ export function gradeExerciseResponse(exercise: TopicExercise, response: unknown
               .map(([l, r]) => `${exercise.data.left[l]} → ${exercise.data.right[r]}`)
               .join('; '),
           };
+    }
+
+    case 'event_order': {
+      // Exact array equality, not a text comparison — see the note on
+      // EventOrderData for why this can't reuse sentence_order's grading.
+      const correct = isIndexArray(response, exercise.answer.order.length) && JSON.stringify(response) === JSON.stringify(exercise.answer.order);
+      return correct
+        ? { correct: true }
+        : { correct: false, expected: exercise.answer.order.map((i) => exercise.data.events[i]).join(' → ') };
     }
 
     case 'type_answer': {
@@ -242,4 +294,8 @@ export const TOPIC_EXERCISE_SKILL: Record<TopicExerciseType, 'reading' | 'writin
   mcq_word: 'reading',
   true_false: 'reading',
   match_pairs: 'reading',
+  // Recognising the correct sequence of events from a passage is reading
+  // comprehension, not text production — same bucket as mcq_word/true_false/
+  // match_pairs.
+  event_order: 'reading',
 };

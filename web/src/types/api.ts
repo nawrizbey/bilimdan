@@ -350,7 +350,8 @@ export type TopicExerciseType =
   | 'match_pairs'
   | 'true_false'
   | 'transform'
-  | 'type_answer';
+  | 'type_answer'
+  | 'event_order';
 
 /** Blanks inside `sentence`/`prompt` strings are marked with exactly three
  * underscores — the exercise components split on this to render the gap. */
@@ -377,6 +378,9 @@ export interface MatchPairsData {
 
 export interface TrueFalseData {
   statement: string;
+  /** Overrides the two button labels (default "True"/"False") — e.g. a
+   * "Then or Now?" classification task. */
+  labels?: [string, string];
 }
 
 export interface TransformData {
@@ -389,6 +393,14 @@ export interface TypeAnswerData {
   hint?: string;
 }
 
+/** "Put the events in order" — whole sentences, not single words (contrast
+ * `SentenceOrderData`). `events` is already in the shuffled order the student
+ * sees; the answer (server-only) is the index permutation that sorts it back
+ * into the correct sequence. */
+export interface EventOrderData {
+  events: string[];
+}
+
 export type TopicExerciseData =
   | McqWordData
   | FillBlankBoxData
@@ -396,7 +408,8 @@ export type TopicExerciseData =
   | MatchPairsData
   | TrueFalseData
   | TransformData
-  | TypeAnswerData;
+  | TypeAnswerData
+  | EventOrderData;
 
 /** Instructional copy carried in all three UI languages at once. The server
  * sends the whole object rather than pre-resolving it so switching language
@@ -430,6 +443,13 @@ export interface ApiTopicSayIt {
   items: string[];
 }
 
+/** English-only, like a word's example sentence — it's the reading material
+ * itself, not translated UI copy. */
+export interface ApiReadingPassage {
+  title: string;
+  passage: string;
+}
+
 export interface ApiTopicSummary {
   unit: number;
   /** '5' | '6' — a label the list groups by, not an access rule: every topic
@@ -449,6 +469,7 @@ export interface ApiTopicDetail {
   emoji: string;
   grammar: ApiTopicGrammar[];
   sayIt: ApiTopicSayIt;
+  reading: ApiReadingPassage[];
   exercises: ApiTopicExercise[];
 }
 

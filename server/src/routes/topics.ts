@@ -32,7 +32,7 @@ async function resolveTopic(unitParam: unknown): Promise<Topic> {
   if (!Number.isInteger(unitOrder)) throw badRequest('Tema nomeri qáte');
 
   const topic = findTopic(unitOrder);
-  if (!topic) throw notFound('Tema tabılmadı');
+  if (!topic) throw notFound('Tema tabılmadı', 'TOPIC_NOT_FOUND');
 
   return topic;
 }
@@ -99,6 +99,7 @@ topicsRouter.get('/:unit', requireAuth, async (req, res, next) => {
       emoji: unit?.emoji ?? '📘',
       grammar: topic.grammar,
       sayIt: topic.sayIt,
+      reading: topic.reading ?? [],
       // toPublicExercise builds an explicit answer-free shape — see the note
       // on it in lib/topics.ts for why this is never a spread-and-delete.
       exercises: topic.exercises.map(toPublicExercise),
@@ -117,38 +118,43 @@ topicsRouter.post('/:unit/answer', requireAuth, rateLimit(120, 60_000), async (r
     if (typeof exerciseId !== 'string') throw badRequest('Mashq identifikatorı qáte');
 
     const exercise = findExercise(topic, exerciseId);
-    if (!exercise) throw notFound('Mashq tabılmadı');
+    if (!exercise) throw notFound('Mashq tabılmadı', 'EXERCISE_NOT_FOUND');
 
     // Graded here, from the content file's answer key. The client sends only
     // what the student did — never a correctness claim.
     const graded = gradeExerciseResponse(exercise, response);
 
-    const existing = await prisma.topicProgress.findUnique({
-      where: { userId_unitOrder: { userId, unitOrder: topic.unit } },
-    });
-    const alreadyAnswered = existing?.answeredIds.includes(exerciseId) ?? false;
+    // Atomic claim on `answeredIds`, via a single INSERT .. ON CONFLICT ..
+    // WHERE rather than a read-then-write (`findUnique` to check membership,
+    // then `upsert` with `{ push: exerciseId }`). Two requests racing for the
+    // same exerciseId both used to see a stale "not yet answered" read and
+    // both reach the upsert's `update` branch — Prisma's `push` doesn't check
+    // for existing membership, so both would append the same id and both
+    // increment `correctCount`/`totalCount`, and both then call
+    // `awardProgress` below: a student could double their XP for one
+    // exercise from two requests that happen to land close together (a
+    // flaky-network retry, a double-tap). The `WHERE NOT (id = ANY(...))`
+    // guard is evaluated atomically against the row Postgres just locked, so
+    // only one of two concurrent statements can ever affect a row — verified
+    // against a real Postgres: the losing statement reports 0 rows changed
+    // and leaves `answeredIds`/`correctCount`/`totalCount` untouched.
+    const correctInc = graded.correct ? 1 : 0;
+    const claimedRows = await prisma.$executeRaw`
+      INSERT INTO "TopicProgress" ("userId", "unitOrder", "correctCount", "totalCount", "answeredIds", "updatedAt")
+      VALUES (${userId}, ${topic.unit}, ${correctInc}, 1, ARRAY[${exerciseId}]::text[], now())
+      ON CONFLICT ("userId", "unitOrder") DO UPDATE
+      SET "correctCount" = "TopicProgress"."correctCount" + ${correctInc},
+          "totalCount" = "TopicProgress"."totalCount" + 1,
+          "answeredIds" = array_append("TopicProgress"."answeredIds", ${exerciseId}),
+          "updatedAt" = now()
+      WHERE NOT (${exerciseId} = ANY("TopicProgress"."answeredIds"))
+    `;
 
-    if (!alreadyAnswered) {
+    if (claimedRows > 0) {
       // First real attempt at this exercise: it counts. A replay (student
       // redoing the topic, a retried request) is still graded above so the UI
       // can show feedback, but awards nothing — otherwise replaying one topic
       // would farm unlimited XP and inflate the skill bands.
-      await prisma.topicProgress.upsert({
-        where: { userId_unitOrder: { userId, unitOrder: topic.unit } },
-        create: {
-          userId,
-          unitOrder: topic.unit,
-          correctCount: graded.correct ? 1 : 0,
-          totalCount: 1,
-          answeredIds: [exerciseId],
-        },
-        update: {
-          correctCount: { increment: graded.correct ? 1 : 0 },
-          totalCount: { increment: 1 },
-          answeredIds: { push: exerciseId },
-        },
-      });
-
       await awardProgress(userId, {
         minutes: EXERCISE_MINUTES,
         xpGain: graded.correct ? CORRECT_XP : 0,
@@ -181,7 +187,7 @@ topicsRouter.post('/:unit/complete', requireAuth, rateLimit(15, 60_000), async (
     const progress = await prisma.topicProgress.findUnique({
       where: { userId_unitOrder: { userId, unitOrder: topic.unit } },
     });
-    if (!progress) throw badRequest('Bul temada hesh mashq islenbegen');
+    if (!progress) throw badRequest('Bul temada hesh mashq islenbegen', 'TOPIC_NOT_STARTED');
 
     // completedAt is set once, the first time the student works through the
     // whole set. XP was already awarded per answer, so finishing awards

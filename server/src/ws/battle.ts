@@ -6,6 +6,7 @@ import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
 
+const QUESTIONS_PER_MATCH = 3;
 const QUESTION_SECONDS = 10;
 const MATCH_START_DELAY_MS = 3000;
 const REVEAL_DELAY_MS = 1500;
@@ -134,15 +135,50 @@ async function loadPlayerInfo(userId: number): Promise<PlayerInfo> {
   return { userId, name: first, initial: first.charAt(0).toUpperCase() };
 }
 
-async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
-  clearBotFallback(p1.userId);
-  clearBotFallback(p2.userId);
-
+/** Draws a fresh random set of questions for one match.
+ *
+ * Ordering by `order` and taking the first N — which this used to do — served
+ * every match ever played the same three questions out of a 60-question bank:
+ * memorising three answers beat learning anything, and 57 authored questions
+ * were dead content.
+ *
+ * The bank is small and fully static, so it's cheaper to read it whole and
+ * shuffle in-process than to make Postgres do a random ordering. */
+async function drawQuestions(): Promise<BattleQuestionRow[]> {
   // TASK.md B2 added a `lang` column (kaa/uz) to this table. The WebSocket
   // protocol has no per-connection language preference yet (that's B1's
   // job), so this stays hardcoded to 'kaa' — the only language that existed
   // before B2, and today's exact behavior.
-  const questions = await prisma.battleQuestion.findMany({ where: { lang: 'kaa' }, orderBy: { order: 'asc' }, take: 3 });
+  const pool = await prisma.battleQuestion.findMany({
+    where: { lang: 'kaa' },
+    select: { id: true, question: true, options: true, correctIndex: true },
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, QUESTIONS_PER_MATCH);
+}
+
+async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
+  clearBotFallback(p1.userId);
+  clearBotFallback(p2.userId);
+
+  const questions = await drawQuestions();
+  if (questions.length === 0) {
+    // No battle content seeded. Every later step assumes at least one
+    // question — startQuestion would dereference `undefined` inside a bare
+    // setTimeout callback, which is an uncaught exception and takes the whole
+    // API process down with it. Refuse the match instead, and release both
+    // players so they aren't left stuck in `pairingInProgress` forever.
+    console.error('Battle requested but no questions exist for lang=kaa — refusing to start a match.');
+    for (const p of [p1, p2]) {
+      pairingInProgress.delete(p.userId);
+      send(p, { type: 'error', code: 'NO_BATTLE_CONTENT', message: 'Atıspa sorawları tabılmadı' });
+    }
+    return;
+  }
+
   const dbMatch = await prisma.battleMatch.create({
     data: {
       player1Id: p1.userId,
@@ -192,11 +228,36 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
   setTimeout(() => startQuestion(match), MATCH_START_DELAY_MS);
 }
 
+/** Fire-and-forget wrapper for startMatch. Both players are added to
+ * `pairingInProgress` synchronously before startMatch's first await, so if it
+ * rejects (a transient DB error on the BattleMatch insert, say) nothing else
+ * ever removes them — and `pairingInProgress.has(userId)` is what every
+ * queue:join / room:create / room:join handler checks first, so those players
+ * would be locked out of battles for the rest of the process's life. */
+function beginMatch(p1: Connection, p2: Connection, isPrivate = false) {
+  void startMatch(p1, p2, isPrivate).catch((err) => {
+    console.error('Failed to start battle match:', err);
+    for (const p of [p1, p2]) {
+      pairingInProgress.delete(p.userId);
+      send(p, { type: 'error', code: 'MATCH_START_FAILED', message: 'Atıspanı baslaw sátsiz boldı' });
+    }
+  });
+}
+
 function startQuestion(match: ActiveMatch) {
   if (match.ended) return;
   match.answered = {};
   const qIndexAtStart = match.qIndex;
   const q = match.questions[match.qIndex];
+  // Every caller is a bare setTimeout callback, so a missing question here
+  // would throw uncaught and kill the process rather than fail this one
+  // match. End the match instead — startMatch already refuses to create one
+  // with an empty bank, so this is the belt to that braces.
+  if (!q) {
+    console.error(`Battle match ${match.id}: no question at index ${match.qIndex} — ending match.`);
+    void endMatch(match);
+    return;
+  }
   const deadline = Date.now() + QUESTION_SECONDS * 1000;
 
   for (const p of match.players) {
@@ -335,7 +396,7 @@ function tryMatchmake() {
     // queue:join handler racing for the same tick sees the pairing immediately.
     pairingInProgress.add(p1.userId);
     pairingInProgress.add(p2.userId);
-    void startMatch(p1, p2);
+    beginMatch(p1, p2);
   }
 }
 
@@ -346,13 +407,20 @@ function scheduleBotFallback(conn: Connection) {
     setTimeout(() => {
       botFallbackTimers.delete(conn.userId);
       removeFromQueue(conn);
-      void startMatch(conn, BOT_CONNECTION);
+      beginMatch(conn, BOT_CONNECTION);
     }, BOT_MATCH_DELAY_MS),
   );
 }
 
 function handleRoomCreate(conn: Connection) {
   if (userToMatchId.has(conn.userId) || pairingInProgress.has(conn.userId)) return; // already in/entering a match
+  // One open room per connection at a time. Without this a client can spam
+  // room:create frames — there was no rate limit on them — and grow
+  // `openRooms` (plus one ROOM_TTL_MS timer per call) without bound; nothing
+  // cleaned those up until the socket eventually closed. Dropping the
+  // connection's previous unclaimed room here means the map can hold at most
+  // one entry per connected user.
+  removeOpenRoomsCreatedBy(conn);
   const code = generateRoomCode();
   const room: OpenRoom = {
     code,
@@ -393,7 +461,7 @@ function handleRoomJoin(conn: Connection, data: { code?: unknown }) {
   openRooms.delete(code);
   pairingInProgress.add(room.creatorConn.userId);
   pairingInProgress.add(conn.userId);
-  void startMatch(room.creatorConn, conn, true);
+  beginMatch(room.creatorConn, conn, true);
 }
 
 function handleAnswerSubmit(conn: Connection, data: { qIndex?: number; choice?: number }) {

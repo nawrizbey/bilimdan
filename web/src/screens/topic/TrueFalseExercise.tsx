@@ -4,10 +4,15 @@ import type { TrueFalseData } from '../../types/api';
 import { TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
 
 /** "Read and decide: true or false" — two large tap targets, sized for the
- * 10–12 year old audience on a phone. */
+ * 10–12 year old audience on a phone. `data.labels` swaps the button text for
+ * a same-mechanism binary classification that isn't literally true/false
+ * (e.g. "Then or Now?") — the ✓/✕ icons are dropped in that case, since they
+ * imply one option is "wrong", which isn't true for a tense classification. */
 export function TrueFalseExercise({ data, prompt, disabled, onAnswer }: TopicExerciseProps<TrueFalseData>) {
   const { t } = useTranslation();
   const [picked, setPicked] = useState<boolean | null>(null);
+  const [trueLabel, falseLabel] = data.labels ?? [t('newTopic.trueLabel'), t('newTopic.falseLabel')];
+  const showIcons = !data.labels;
 
   const handlePick = (value: boolean) => {
     if (disabled || picked !== null) return;
@@ -35,7 +40,8 @@ export function TrueFalseExercise({ data, prompt, disabled, onAnswer }: TopicExe
             className="py-[18px] rounded-[16px] border-2 font-display font-extrabold text-[17px] transition-all"
             style={buttonStyle(true, '#22C55E')}
           >
-            ✓ {t('newTopic.trueLabel')}
+            {showIcons && '✓ '}
+            {trueLabel}
           </button>
           <button
             onClick={() => handlePick(false)}
@@ -43,7 +49,8 @@ export function TrueFalseExercise({ data, prompt, disabled, onAnswer }: TopicExe
             className="py-[18px] rounded-[16px] border-2 font-display font-extrabold text-[17px] transition-all"
             style={buttonStyle(false, '#EF4444')}
           >
-            ✕ {t('newTopic.falseLabel')}
+            {showIcons && '✕ '}
+            {falseLabel}
           </button>
         </div>
       </TopicCard>

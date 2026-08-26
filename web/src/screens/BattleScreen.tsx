@@ -156,7 +156,18 @@ export function BattleScreen() {
       setJoiningRoom(false);
       return;
     }
-    const ws = connectBattleSocket((msg) => battleApplyMessage(msg));
+    const ws = connectBattleSocket((msg) => {
+      battleApplyMessage(msg);
+      // A server-side refusal (no battle content, match creation failed) has
+      // to land on the idle screen next to the other connect errors —
+      // otherwise the player sits behind the "looking for an opponent"
+      // spinner forever waiting for a match that will never be offered.
+      if (msg.type === 'error') {
+        setConnectError(t('battle.connectError'));
+        battleReset();
+        setJoiningRoom(false);
+      }
+    });
     if (!ws) {
       setConnectError(t('battle.loginRequired'));
       battleReset();

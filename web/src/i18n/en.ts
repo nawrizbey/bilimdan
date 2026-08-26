@@ -277,8 +277,10 @@ export const en: DeepStringRecord<typeof kaa> = {
     doneLabel: 'Done',
     grammarTitle: 'Grammar',
     sayItTitle: 'Say it!',
+    readingTitle: 'Reading',
     understood: "Got it, let's start →",
     orderHint: 'Tap the words...',
+    eventOrderHint: 'Tap the sentences in order...',
     trueLabel: 'True',
     falseLabel: 'False',
     checkBtn: 'Check',
@@ -400,6 +402,28 @@ export const en: DeepStringRecord<typeof kaa> = {
     INVALID_CREDENTIALS: 'Incorrect username or password',
     NO_HARD_WORDS: 'No hard words yet',
     NO_REVIEWS_DUE: 'No reviews due today',
+
+    // Reachable, actionable errors. Sites that can only be hit by a malformed
+    // request (a wrong exercise type, a missing session id) deliberately keep
+    // the generic BAD_REQUEST above — there is nothing a student could do
+    // about them, so a specific message would only be noise.
+    BLOCK_LOCKED: 'Finish the previous block first to unlock this one',
+    UNIT_NOT_FOUND: 'This topic no longer exists',
+    SESSION_NOT_FOUND: 'This session was not found — it may have been continued on another device',
+    SESSION_ALREADY_COMPLETED: 'This session is already finished',
+    TOPIC_NOT_FOUND: 'This topic was not found',
+    EXERCISE_NOT_FOUND: 'This exercise was not found — the topic may have been updated',
+    TOPIC_NOT_STARTED: "You haven't done any exercises in this topic yet",
+    CLASS_CODE_REQUIRED: 'Enter the class code',
+    CLASS_CODE_NOT_FOUND: 'No class found with that code — check it with your teacher',
+    CLASS_NOT_FOUND: 'Class not found',
+    CLASS_NAME_REQUIRED: 'Enter a class name',
+    CLASS_NOT_YOURS: 'This class does not belong to you',
+    CLASS_NOT_IN_SCHOOL: 'This class does not belong to your school',
+    TEACHER_ONLY: 'This section is for teachers only',
+    DIRECTOR_ONLY: 'This section is for directors only',
+    INVALID_LANG: 'That language is not supported',
+    INVALID_GOAL: 'Please choose a valid daily goal',
   },
 
   landing: {

@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
 import { ContentLoader } from '../components/ContentLoader';
+import { ApiError } from '../lib/api';
+import { getErrorMessage } from '../lib/errorMessage';
 import type { BlockKey, LearnLessonStatus, LearnUnitStatus } from '../types/api';
 
 // Cycled per unit for visual variety — same palette used across the rest of the app.
@@ -72,6 +74,16 @@ export function LearnScreen() {
     setTimeout(() => setToast(null), 1800);
   };
 
+  /** Server refusals reach the same toast the client-side lock check uses.
+   * These were console-only, so a student whose path data was stale just saw
+   * the button do nothing — now the server's reason (BLOCK_LOCKED,
+   * NO_REVIEWS_DUE, NO_HARD_WORDS …) is shown in their own language. */
+  const showStartError = (err: unknown) => {
+    setStarting(false);
+    setToast(err instanceof ApiError ? getErrorMessage(t, err) : t('common.networkError'));
+    setTimeout(() => setToast(null), 2600);
+  };
+
   const handleBlockClick = (unit: LearnUnitStatus, lesson: LearnLessonStatus, block: BlockKey, unlocked: boolean) => {
     if (starting) return;
     const key = `${unit.id}-${lesson.index}-${block}`;
@@ -84,7 +96,7 @@ export function LearnScreen() {
       .then(() => navigate('/app/learn/session'))
       .catch((err) => {
         console.error('Failed to start block:', err);
-        setStarting(false);
+        showStartError(err);
       });
   };
 
@@ -95,7 +107,7 @@ export function LearnScreen() {
       .then(() => navigate('/app/learn/session'))
       .catch((err) => {
         console.error('Failed to start review:', err);
-        setStarting(false);
+        showStartError(err);
       });
   };
 
@@ -106,7 +118,7 @@ export function LearnScreen() {
       .then(() => navigate('/app/learn/session'))
       .catch((err) => {
         console.error('Failed to start hard-words session:', err);
-        setStarting(false);
+        showStartError(err);
       });
   };
 

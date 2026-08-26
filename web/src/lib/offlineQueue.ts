@@ -1,3 +1,4 @@
+import { ApiError } from './api';
 import { postLearnAnswer } from './learnApi';
 import type { ExerciseType, LearnAnswerPayload } from '../types/api';
 
@@ -16,6 +17,23 @@ export interface QueuedAnswer {
 // this array without bound. New attempts past the cap are dropped (with a
 // console warning); whatever already queued keeps flushing normally.
 const MAX_QUEUE_LENGTH = 300;
+
+/** Should this failure make us give up on an entry, or try it again later?
+ *
+ * A 4xx means the server understood the request and refused it — replaying it
+ * will produce the same refusal forever. The common case is real: starting any
+ * new session closes whatever was still open, so answers queued against that
+ * session come back 400 ("Bul sessiya juwmaqlanǵan") for good. Left at the
+ * head of a FIFO those permanently poison the queue, and every genuinely
+ * replayable answer behind them never reaches the server.
+ *
+ * 401 and 429 are the two 4xx exceptions: an expired token replays fine after
+ * the next login, and a rate limit is by definition temporary. */
+function isPermanentFailure(err: unknown): boolean {
+  if (!(err instanceof ApiError)) return false; // network/DNS/5xx — retry later
+  if (err.status === 401 || err.status === 429) return false;
+  return err.status >= 400 && err.status < 500;
+}
 
 /** One localStorage-backed FIFO queue plus its replay function, parameterized
  * by storage key and how to resend one entry. */
@@ -54,21 +72,28 @@ function createOfflineQueue<T>(storageKey: string, replayOne: (entry: T) => Prom
       return read().length > 0;
     },
     /** Replays queued entries against the server in order. Safe to call
-     * anytime (app start, `online` event, another tab) — stops at the first
-     * failure and keeps the rest queued for the next attempt. */
+     * anytime (app start, `online` event, another tab). Stops at the first
+     * *retryable* failure and keeps the rest queued for the next attempt;
+     * entries the server rejects permanently are dropped so they can't block
+     * the queue behind them (see isPermanentFailure). */
     async flush(): Promise<void> {
       if (flushing) return;
       flushing = true;
       try {
-        const remaining = read();
-        while (remaining.length > 0) {
+        // Re-read on every iteration instead of working from one snapshot:
+        // `enqueue` is synchronous, so it interleaves at the `await` below,
+        // and writing a stale snapshot back would silently discard whatever
+        // the student answered while the flush was in flight.
+        for (;;) {
+          const queue = read();
+          if (queue.length === 0) break;
           try {
-            await replayOne(remaining[0]);
-          } catch {
-            break;
+            await replayOne(queue[0]);
+          } catch (err) {
+            if (!isPermanentFailure(err)) break;
+            console.warn(`[offlineQueue] ${storageKey}: server permanently rejected an entry — dropping it`, err);
           }
-          remaining.shift();
-          write(remaining);
+          write(read().slice(1));
         }
       } finally {
         flushing = false;

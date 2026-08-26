@@ -282,8 +282,10 @@ export const kaa = {
     doneLabel: 'Tamamlandı',
     grammarTitle: 'Grammatika',
     sayItTitle: 'Aytılıwı',
+    readingTitle: 'Oqıw',
     understood: 'Túsindim, baslaymız →',
     orderHint: 'Sózlerdi tanlań...',
+    eventOrderHint: 'Gaplerdi durıs tártipte tanlań...',
     trueLabel: 'Durıs',
     falseLabel: 'Qáte',
     checkBtn: 'Tekseriw',
@@ -413,6 +415,28 @@ export const kaa = {
     INVALID_CREDENTIALS: 'Paydalanıwshı atı yamasa parol qáte',
     NO_HARD_WORDS: 'Qıyın sózler ele joq',
     NO_REVIEWS_DUE: 'Búgin qaytalaw joq',
+
+    // Reachable, actionable errors. Sites that can only be hit by a malformed
+    // request (a wrong exercise type, a missing session id) deliberately keep
+    // the generic BAD_REQUEST above — there is nothing a student could do
+    // about them, so a specific message would only be noise.
+    BLOCK_LOCKED: 'Bul bloktı ashıw ushın aldıńǵı bloktı juwmaqlań',
+    UNIT_NOT_FOUND: 'Bul tema endi joq',
+    SESSION_NOT_FOUND: 'Sessiya tabılmadı — ol basqa qurılmada dawam etilgen bolıwı múmkin',
+    SESSION_ALREADY_COMPLETED: 'Bul sessiya aldın juwmaqlanǵan',
+    TOPIC_NOT_FOUND: 'Bul tema tabılmadı',
+    EXERCISE_NOT_FOUND: 'Bul mashq tabılmadı — tema jańalanǵan bolıwı múmkin',
+    TOPIC_NOT_STARTED: 'Bul temada ele hesh mashq islenbegen',
+    CLASS_CODE_REQUIRED: 'Klass kodın kiritiń',
+    CLASS_CODE_NOT_FOUND: 'Bunday kod menen klass tabılmadı — muǵallimińizden sorań',
+    CLASS_NOT_FOUND: 'Klass tabılmadı',
+    CLASS_NAME_REQUIRED: 'Klass atın kiritiń',
+    CLASS_NOT_YOURS: 'Bul klass sizge tiyisli emes',
+    CLASS_NOT_IN_SCHOOL: 'Bul klass sizdiń mektebińizge tiyisli emes',
+    TEACHER_ONLY: 'Bul bólim tek muǵallimler ushın',
+    DIRECTOR_ONLY: 'Bul bólim tek direktorlar ushın',
+    INVALID_LANG: 'Bul til qollap-quwatlanbaydı',
+    INVALID_GOAL: 'Durıs kúndelik maqsettı saylań',
   },
 
   // Public landing page at "/" (logged-out visitors — jury members, school

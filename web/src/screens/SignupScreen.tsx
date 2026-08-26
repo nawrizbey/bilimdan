@@ -2,7 +2,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LogoMark } from '../components/LogoMark';
-import { useAppStore } from '../store/useAppStore';
+import { SIGNUP_GRADES, useAppStore } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
 
@@ -188,6 +188,29 @@ export function SignupScreen() {
             <span className="absolute right-[13px] top-1/2 -translate-y-1/2 pointer-events-none text-[#CBD5E1] text-[11px]">▼</span>
             {errors.schoolId && <div className="text-[12px] font-bold text-danger-dark mt-1">{errors.schoolId}</div>}
           </div>
+        </div>
+
+        {/* Grade. Always has a value (defaults to 5), so there is nothing to
+            validate — but it must be asked rather than assumed: it's the
+            column the admin metrics screen breaks registrations down by. */}
+        <label className="text-[13px] font-extrabold text-[#475569] mt-[18px] mb-[6px] block">{t('signup.gradeLabel')}</label>
+        <div className="flex gap-[10px] mb-[18px]">
+          {SIGNUP_GRADES.map((g) => {
+            const selected = form.grade === g;
+            return (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setSignupField('grade', g)}
+                className={`flex-1 py-[13px] rounded-[14px] border-2 font-display font-extrabold text-[15px] cursor-pointer ${
+                  selected ? 'border-primary bg-primary-light text-primary-dark' : 'border-border bg-[#F8FAFC] text-text-softer'
+                }`}
+              >
+                {t('signup.grade', { grade: g })}
+              </button>
+            );
+          })}
         </div>
 
         {formError && (

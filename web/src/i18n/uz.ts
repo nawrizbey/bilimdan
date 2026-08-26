@@ -283,8 +283,10 @@ export const uz: DeepStringRecord<typeof kaa> = {
     doneLabel: 'Tugadi',
     grammarTitle: 'Grammatika',
     sayItTitle: 'Talaffuzi',
+    readingTitle: "O'qish",
     understood: 'Tushundim, boshladik →',
     orderHint: "So'zlarni tanlang...",
+    eventOrderHint: "Gaplarni to'g'ri tartibda tanlang...",
     trueLabel: "To'g'ri",
     falseLabel: "Noto'g'ri",
     checkBtn: 'Tekshirish',
@@ -414,6 +416,28 @@ export const uz: DeepStringRecord<typeof kaa> = {
     INVALID_CREDENTIALS: "Foydalanuvchi nomi yoki parol noto'g'ri",
     NO_HARD_WORDS: "Hozircha qiyin so'zlar yo'q",
     NO_REVIEWS_DUE: "Bugun takrorlash yo'q",
+
+    // Reachable, actionable errors. Sites that can only be hit by a malformed
+    // request (a wrong exercise type, a missing session id) deliberately keep
+    // the generic BAD_REQUEST above — there is nothing a student could do
+    // about them, so a specific message would only be noise.
+    BLOCK_LOCKED: 'Bu blokni ochish uchun avvalgi blokni tugating',
+    UNIT_NOT_FOUND: "Bu mavzu endi mavjud emas",
+    SESSION_NOT_FOUND: "Sessiya topilmadi — u boshqa qurilmada davom ettirilgan bo'lishi mumkin",
+    SESSION_ALREADY_COMPLETED: 'Bu sessiya allaqachon yakunlangan',
+    TOPIC_NOT_FOUND: 'Bu mavzu topilmadi',
+    EXERCISE_NOT_FOUND: "Bu mashq topilmadi — mavzu yangilangan bo'lishi mumkin",
+    TOPIC_NOT_STARTED: 'Bu mavzuda hali birorta mashq bajarilmagan',
+    CLASS_CODE_REQUIRED: 'Sinf kodini kiriting',
+    CLASS_CODE_NOT_FOUND: "Bunday kod bilan sinf topilmadi — o'qituvchingizdan so'rang",
+    CLASS_NOT_FOUND: 'Sinf topilmadi',
+    CLASS_NAME_REQUIRED: 'Sinf nomini kiriting',
+    CLASS_NOT_YOURS: 'Bu sinf sizga tegishli emas',
+    CLASS_NOT_IN_SCHOOL: 'Bu sinf sizning maktabingizga tegishli emas',
+    TEACHER_ONLY: "Bu bo'lim faqat o'qituvchilar uchun",
+    DIRECTOR_ONLY: "Bu bo'lim faqat direktorlar uchun",
+    INVALID_LANG: "Bu til qo'llab-quvvatlanmaydi",
+    INVALID_GOAL: "To'g'ri kunlik maqsadni tanlang",
   },
 
   // Public landing page at "/" (logged-out visitors — jury members, school

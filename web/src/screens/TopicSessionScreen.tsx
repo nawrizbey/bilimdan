@@ -6,6 +6,7 @@ import { ContentLoader } from '../components/ContentLoader';
 import { playCorrect, playIncorrect } from '../lib/sound';
 import type {
   ApiTopicExercise,
+  EventOrderData,
   FillBlankBoxData,
   MatchPairsData,
   McqWordData,
@@ -21,6 +22,7 @@ import { MatchPairsExercise } from './topic/MatchPairsExercise';
 import { TrueFalseExercise } from './topic/TrueFalseExercise';
 import { TransformExercise } from './topic/TransformExercise';
 import { TypeAnswerExercise } from './topic/TypeAnswerExercise';
+import { EventOrderExercise } from './topic/EventOrderExercise';
 import { TopicIntroCard } from './topic/TopicIntroCard';
 import { TOPIC_ACCENT, localizedText } from './topic/shared';
 
@@ -58,6 +60,8 @@ function ExerciseBody({
       return <TransformExercise data={exercise.data as TransformData} {...shared} />;
     case 'type_answer':
       return <TypeAnswerExercise data={exercise.data as TypeAnswerData} {...shared} />;
+    case 'event_order':
+      return <EventOrderExercise data={exercise.data as EventOrderData} {...shared} />;
   }
 }
 

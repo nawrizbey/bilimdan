@@ -238,6 +238,30 @@ const BADGES: { key: string; title: string; desc: string; emoji: string; criteri
 
 const DEMO_FULL_NAME = 'Ájiniyaz Dáwletov';
 
+/** Writes units.json into empty Unit/Word tables. Assumes the caller has
+ * already established there is nothing to overwrite — either by wiping
+ * (SEED_REPLACE_CONTENT) or by checking the tables are empty. */
+async function writeUnitsAndWords() {
+  for (const unit of UNITS) {
+    const createdUnit = await prisma.unit.create({ data: { title: unit.title, order: unit.order, emoji: unit.emoji } });
+    if (unit.words) {
+      await prisma.word.createMany({
+        data: unit.words.map((w, i) => ({
+          unitId: createdUnit.id,
+          en: w.en,
+          ipa: w.ipa,
+          kaa: w.kaa,
+          uz: w.uz ?? null,
+          ru: w.ru ?? null,
+          example: w.example,
+          emoji: w.emoji,
+          order: i,
+        })),
+      });
+    }
+  }
+}
+
 async function main() {
   console.log('Seeding regions/districts/schools...');
   for (const [regionName, districtMap] of Object.entries(REGIONS)) {
@@ -262,11 +286,20 @@ async function main() {
     }
   }
 
-  // Units/words are only ever touched when SEED_REPLACE_CONTENT=1 is set.
-  // A full replace deletes every learner's word progress (see the warning
-  // below), so it must never be the default behavior of a plain `npm run
-  // seed` — that command also refreshes regions/badges/demo/questions and
-  // gets run far more casually than a deliberate content swap should be.
+  // Units/words follow three modes, in this order:
+  //
+  //   1. SEED_REPLACE_CONTENT=1  — destructive rebuild (wipes learner
+  //      progress). Never the default: a plain `npm run seed` also refreshes
+  //      regions/badges/demo/questions and gets run far more casually than a
+  //      deliberate content swap should be.
+  //   2. Empty database         — populate. There is no progress to protect
+  //      when Unit is empty, and a fresh deploy whose only documented seed
+  //      command leaves the app with zero words is worse than useless. This
+  //      case used to fall into (3), which is how a brand-new database could
+  //      come up with an empty learn path.
+  //   3. Otherwise              — leave existing content untouched.
+  const existingUnitCount = await prisma.unit.count();
+
   if (process.env.SEED_REPLACE_CONTENT === '1') {
     if (process.env.NODE_ENV === 'production' && process.env.SEED_REPLACE_CONTENT_CONFIRM_PROD !== '1') {
       console.error(
@@ -305,26 +338,14 @@ async function main() {
     await prisma.user.updateMany({ data: { wordsKnownCount: 0 } });
 
     console.log('Seeding units/words...');
-    for (const unit of UNITS) {
-      const createdUnit = await prisma.unit.create({ data: { title: unit.title, order: unit.order, emoji: unit.emoji } });
-      if (unit.words) {
-        await prisma.word.createMany({
-          data: unit.words.map((w, i) => ({
-            unitId: createdUnit.id,
-            en: w.en,
-            ipa: w.ipa,
-            kaa: w.kaa,
-            uz: w.uz ?? null,
-            ru: w.ru ?? null,
-            example: w.example,
-            emoji: w.emoji,
-            order: i,
-          })),
-        });
-      }
-    }
+    await writeUnitsAndWords();
+  } else if (existingUnitCount === 0) {
+    console.log('No units in the database — seeding units/words for the first time...');
+    await writeUnitsAndWords();
   } else {
-    console.log('Skipping units/words (set SEED_REPLACE_CONTENT=1 to replace) — existing content left untouched.');
+    console.log(
+      `Skipping units/words (${existingUnitCount} units already present; set SEED_REPLACE_CONTENT=1 to replace) — existing content left untouched.`,
+    );
   }
 
   // No stable unique key on question text, and nothing references these rows by

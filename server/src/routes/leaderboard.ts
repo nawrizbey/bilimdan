@@ -3,6 +3,7 @@ import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { badRequest } from '../lib/errors';
 import type { Prisma } from '@prisma/client';
+import { isDemoUsername, NON_DEMO_USERNAME_FILTER } from '../lib/demoAccounts';
 
 export const leaderboardRouter = Router();
 
@@ -39,18 +40,31 @@ leaderboardRouter.get('/', requireAuth, async (req, res, next) => {
       include: { region: true, district: true, school: true },
     });
 
+    // Demo accounts are hidden from real students' boards, and only from
+    // theirs. A3 seeds its 26 demo users into a real school in a real
+    // district (5-son maktab, Nukus), so without this a genuine student at
+    // that school opens the leaderboard to 25 seeded classmates ranked above
+    // them — and the district/region/republic boards carry them too, which is
+    // the same "fabricated number" problem working agreement #6 already bars
+    // from the admin metrics.
+    //
+    // The exception matters as much as the rule: when a demo account is the
+    // one browsing, the demo cohort stays visible. That populated board IS
+    // the jury demo A3 built and verified; filtering it would leave the
+    // "Demo retinde kóriw" button showing an empty leaderboard.
+    const demoFilter: Prisma.UserWhereInput = isDemoUsername(me.username) ? {} : NON_DEMO_USERNAME_FILTER;
+
     const rankEntries = await Promise.all(
       SCOPES.map(async (s) => {
-        const where = scopeWhere(s, me);
+        const where = { ...scopeWhere(s, me), ...demoFilter };
         const higherCount = await prisma.user.count({ where: { ...where, xp: { gt: me.xp } } });
         return [s, higherCount + 1] as const;
       }),
     );
     const ranks = Object.fromEntries(rankEntries) as Record<Scope, number>;
 
-    const where = scopeWhere(typedScope, me);
     const boardUsers = await prisma.user.findMany({
-      where,
+      where: { ...scopeWhere(typedScope, me), ...demoFilter },
       orderBy: { xp: 'desc' },
       take: 50,
       select: { id: true, fullName: true, xp: true, wordsKnownCount: true },

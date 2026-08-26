@@ -11,10 +11,10 @@ classesRouter.post('/join', async (req, res, next) => {
   try {
     const userId = req.userId!;
     const { code } = req.body ?? {};
-    if (typeof code !== 'string' || !code.trim()) throw badRequest('Kod kiritilmegen');
+    if (typeof code !== 'string' || !code.trim()) throw badRequest('Kod kiritilmegen', 'CLASS_CODE_REQUIRED');
 
     const cls = await prisma.class.findUnique({ where: { joinCode: code.trim().toUpperCase() } });
-    if (!cls) throw notFound('Bunday kod menen klass tabılmadı');
+    if (!cls) throw notFound('Bunday kod menen klass tabılmadı', 'CLASS_CODE_NOT_FOUND');
 
     await prisma.classMember.upsert({
       where: { classId_userId: { classId: cls.id, userId } },

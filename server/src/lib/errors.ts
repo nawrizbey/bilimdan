@@ -17,8 +17,8 @@ export function unauthorized(message = 'Tizimga kirish talab qilinadi', code = '
   return new AppError(401, code, message);
 }
 
-export function notFound(message = 'Topilmadi') {
-  return new AppError(404, 'NOT_FOUND', message);
+export function notFound(message = 'Topilmadi', code = 'NOT_FOUND') {
+  return new AppError(404, code, message);
 }
 
 export function forbidden(message = 'Ruxsat berilmegen', code = 'FORBIDDEN') {

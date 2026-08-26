@@ -19,14 +19,14 @@ schoolRouter.use(requireAuth);
  * crafting a class/school id directly. */
 async function requireDirector(userId: number) {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { role: true, schoolId: true } });
-  if (!user || user.role !== 'director') throw forbidden('Bul bólim tek direktorlar ushın');
+  if (!user || user.role !== 'director') throw forbidden('Bul bólim tek direktorlar ushın', 'DIRECTOR_ONLY');
   return user;
 }
 
 async function loadSchoolClass(schoolId: number, classId: number) {
   const cls = await prisma.class.findUnique({ where: { id: classId } });
-  if (!cls) throw notFound('Klass tabılmadı');
-  if (cls.schoolId !== schoolId) throw forbidden('Bul klass sizdiń mektebińizge tiyisli emes');
+  if (!cls) throw notFound('Klass tabılmadı', 'CLASS_NOT_FOUND');
+  if (cls.schoolId !== schoolId) throw forbidden('Bul klass sizdiń mektebińizge tiyisli emes', 'CLASS_NOT_IN_SCHOOL');
   return cls;
 }
 

@@ -42,10 +42,18 @@ import type {
   UnitWordsResponse,
 } from '../types/api';
 
+/** `grade` is the student's school year. It is stored on the User row and is
+ * what the admin metrics screen's per-grade breakdown counts, so it has to be
+ * asked for rather than assumed — signup used to hardcode every account to
+ * grade 5, which made that breakdown meaningless for real users. */
+export const SIGNUP_GRADES = ['5', '6'] as const;
+export type SignupGrade = (typeof SIGNUP_GRADES)[number];
+
 interface SignupForm {
   fullName: string;
   username: string;
   password: string;
+  grade: SignupGrade;
   regionId: number | null;
   districtId: number | null;
   schoolId: number | null;
@@ -241,6 +249,7 @@ const emptySignupForm: SignupForm = {
   fullName: '',
   username: '',
   password: '',
+  grade: '5',
   regionId: null,
   districtId: null,
   schoolId: null,
@@ -419,6 +428,7 @@ export const useAppStore = create<AppState>((set, get) => {
       fullName: f.fullName,
       username: f.username,
       password: f.password,
+      grade: f.grade,
       regionId: f.regionId,
       districtId: f.districtId,
       schoolId: f.schoolId,
@@ -579,28 +589,41 @@ export const useAppStore = create<AppState>((set, get) => {
       almost = res.almost;
     } catch (err) {
       if (err instanceof ApiError) {
-        // A real server response (validation, auth, etc.) — not a
-        // connectivity problem, so there's nothing to queue for later.
+        // A real server response (rate limit, a session the server has since
+        // closed, an expired token) — not a connectivity problem, so there is
+        // nothing worth queueing: a 4xx would just fail again on replay and
+        // block everything queued behind it.
         console.error('Learn answer failed:', err);
-        return { correct: false };
-      }
-      // fetch itself threw (offline / DNS / connection reset) — grade
-      // locally from the already-downloaded item and keep the session going,
-      // then queue the real attempt for the server to reconcile once back
-      // online (skip practice/repeat attempts — they never touch FSRS/the
-      // session log server-side either, so replaying them is pointless).
-      const graded = gradeOffline(item, payload);
-      correct = graded.correct;
-      almost = graded.almost;
-      if (!practice) {
-        enqueueOfflineAnswer({
-          sessionId: session.sessionId,
-          wordId: item.wordId,
-          exercise: item.exercise,
-          responseMs,
-          practice,
-          payload,
-        });
+        if (err.status === 401) {
+          get().logout();
+          return { correct: false };
+        }
+        // Grade locally and carry on. This used to `return` here, which left
+        // the exercise frozen showing a red "wrong" with no message and no
+        // way forward except abandoning the session — the queue only advances
+        // below, past this catch.
+        const graded = gradeOffline(item, payload);
+        correct = graded.correct;
+        almost = graded.almost;
+      } else {
+        // fetch itself threw (offline / DNS / connection reset) — grade
+        // locally from the already-downloaded item and keep the session going,
+        // then queue the real attempt for the server to reconcile once back
+        // online (skip practice/repeat attempts — they never touch FSRS/the
+        // session log server-side either, so replaying them is pointless).
+        const graded = gradeOffline(item, payload);
+        correct = graded.correct;
+        almost = graded.almost;
+        if (!practice) {
+          enqueueOfflineAnswer({
+            sessionId: session.sessionId,
+            wordId: item.wordId,
+            exercise: item.exercise,
+            responseMs,
+            practice,
+            payload,
+          });
+        }
       }
     }
 

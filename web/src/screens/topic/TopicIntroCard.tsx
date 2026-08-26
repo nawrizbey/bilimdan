@@ -64,6 +64,26 @@ export function TopicIntroCard({ detail, onStart }: { detail: ApiTopicDetail; on
             ))}
           </div>
         </div>
+
+        {detail.reading.length > 0 && (
+          <>
+            <div className="text-[11.5px] font-extrabold tracking-wide uppercase text-text-softer px-1 mt-2">
+              {t('newTopic.readingTitle')}
+            </div>
+            {detail.reading.map((r, i) => (
+              <div
+                key={i}
+                className="bg-white border border-border-2 rounded-[20px] p-5"
+                style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}
+              >
+                <div className="font-display font-extrabold text-[16px] mb-2" style={{ color: TOPIC_ACCENT }}>
+                  📖 {r.title}
+                </div>
+                <p className="text-[14.5px] font-bold text-text-soft leading-relaxed m-0 whitespace-pre-line">{r.passage}</p>
+              </div>
+            ))}
+          </>
+        )}
       </div>
 
       <button
