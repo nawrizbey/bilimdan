@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { speak } from '../../lib/speech';
 
 interface Word {
@@ -26,6 +27,7 @@ export function DictationPhase({
   wordIndex,
   totalWords,
 }: Props) {
+  const { t } = useTranslation();
   const [input, setInput] = useState('');
   const [result, setResult] = useState<null | 'correct' | 'wrong'>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -89,12 +91,12 @@ export function DictationPhase({
     <div className="max-w-[520px] mx-auto text-center select-none">
       {/* Badge */}
       <div className="inline-flex items-center gap-2 bg-[#EFF6FF] text-[#1D4ED8] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px] mb-[10px]">
-        🎧 Dıktant
+        🎧 {t('games.dictation.badge')}
       </div>
 
       {/* Progress */}
       <div className="text-[13.5px] font-bold text-text-softer mb-5">
-        {wordIndex + 1} / {totalWords}
+        {t('games.dictation.progress', { current: wordIndex + 1, total: totalWords })}
       </div>
 
       {/* Card */}
@@ -107,7 +109,7 @@ export function DictationPhase({
           <button
             type="button"
             onClick={() => triggerPlay(word.en)}
-            aria-label="So'zni tinglash"
+            aria-label={t('games.dictation.listenAria')}
             className="relative flex items-center justify-center"
             style={{
               width: 96,
@@ -152,7 +154,7 @@ export function DictationPhase({
 
         {/* Instruction */}
         <div className="text-[11px] font-extrabold text-text-softer tracking-[.08em] uppercase mb-5">
-          Sózdı inglizsha jazıń
+          {t('games.dictation.instruction')}
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -162,7 +164,7 @@ export function DictationPhase({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={result !== null}
-            placeholder="..."
+            placeholder={t('games.dictation.inputPlaceholder')}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -179,12 +181,12 @@ export function DictationPhase({
           {/* Feedback messages */}
           {isCorrect && (
             <div className="text-[15px] font-extrabold text-[#15803D] mb-4 animate-pop">
-              Duris! 🎉
+              {t('games.dictation.correctFeedback')} 🎉
             </div>
           )}
           {isWrong && (
             <div className="text-[14px] font-extrabold text-text-soft mb-4 animate-pop">
-              To'g'ri javob:{' '}
+              {t('games.dictation.correctAnswerLabel')}{' '}
               <span
                 className="font-display text-[17px]"
                 style={{ color: '#15803D', fontWeight: 800 }}
@@ -215,7 +217,7 @@ export function DictationPhase({
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 </svg>
-                Qayta tinglash
+                {t('games.dictation.listenAgain')}
               </button>
             </div>
           )}
@@ -227,7 +229,7 @@ export function DictationPhase({
             className="w-full bg-[#3B82F6] text-white border-none rounded-[15px] py-[14px] font-display font-extrabold text-[15px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ boxShadow: '0 5px 0 #2563EB' }}
           >
-            Tekserıw
+            {t('games.dictation.checkButton')}
           </button>
         </form>
       </div>
@@ -239,7 +241,7 @@ export function DictationPhase({
             onClick={onSkip}
             className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
           >
-            O'tkazib yuborish
+            {t('games.common.skip')}
           </button>
         </div>
       )}

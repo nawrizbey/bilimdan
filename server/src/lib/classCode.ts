@@ -12,3 +12,14 @@ export async function generateJoinCode(): Promise<string> {
     if (!existing) return code;
   }
 }
+
+/** Next "N-guruh" number for a new class at this school — one past the
+ * current max, shared by every place a Class row gets created (a teacher's
+ * own `POST /teacher/classes`, an administrator's `POST /school/groups`,
+ * seedDemo.ts). The `@@unique([schoolId, groupNumber])` constraint on Class
+ * turns a same-instant race between two creators into a 409 rather than a
+ * silent duplicate. */
+export async function nextGroupNumber(schoolId: number): Promise<number> {
+  const last = await prisma.class.findFirst({ where: { schoolId }, orderBy: { groupNumber: 'desc' }, select: { groupNumber: true } });
+  return (last?.groupNumber ?? 0) + 1;
+}

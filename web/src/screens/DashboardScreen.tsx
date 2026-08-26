@@ -60,6 +60,7 @@ const rankBadgeStyle = (i: number) => {
 export function DashboardScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const role = useAppStore((s) => s.role);
   const studentName = useAppStore((s) => s.studentName);
   const streak = useAppStore((s) => s.streak);
   const goalMin = useAppStore((s) => s.goalMin);
@@ -91,12 +92,20 @@ export function DashboardScreen() {
     loadLeaderboardWidget();
   };
 
+  // An administrator manages people, not their own learning — this screen is
+  // entirely student-facing (streak, goal ring, learn path, leaderboard), so
+  // it redirects to their own panel instead of loading any of that data.
   useEffect(() => {
+    if (role === 'administrator') navigate('/app/school', { replace: true });
+  }, [role, navigate]);
+
+  useEffect(() => {
+    if (role === 'administrator') return;
     loadLeaderboardWidget();
     loadLearnPath().catch((err) => console.error('Dashboard learn path load failed:', err));
     loadDailyQuests().catch((err) => console.error('Dashboard quests load failed:', err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [role]);
 
   // Fires a brief confetti burst the moment any quest flips from
   // not-done to done (comparing against the previously loaded snapshot,
@@ -118,6 +127,8 @@ export function DashboardScreen() {
 
   const ringCircumference = 251;
   const ringOffset = ringCircumference - (ringCircumference * goalPct) / 100;
+
+  if (role === 'administrator') return null;
 
   return (
     <div className="animate-pop max-w-[1180px]">

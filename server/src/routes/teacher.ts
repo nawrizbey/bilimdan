@@ -2,9 +2,10 @@ import { Router } from 'express';
 import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { badRequest, forbidden, notFound } from '../lib/errors';
-import { generateJoinCode } from '../lib/classCode';
+import { generateJoinCode, nextGroupNumber } from '../lib/classCode';
 import { parseWordLang, resolveWordText } from '../lib/wordText';
 import { getClassRoster } from '../lib/rosterQuery';
+import { requireRole } from '../lib/requireRole';
 
 export const teacherRouter = Router();
 
@@ -12,10 +13,8 @@ const HARD_WORDS_LIMIT = 10;
 
 teacherRouter.use(requireAuth);
 
-async function requireTeacher(userId: number) {
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { role: true, schoolId: true } });
-  if (!user || user.role !== 'teacher') throw forbidden('Bul bólim tek muǵallimler ushın', 'TEACHER_ONLY');
-  return user;
+function requireTeacher(userId: number) {
+  return requireRole(userId, 'teacher', 'Bul bólim tek muǵallimler ushın', 'TEACHER_ONLY');
 }
 
 /** Loads a class and verifies it belongs to the requesting teacher. */
@@ -39,6 +38,7 @@ teacherRouter.get('/classes', async (req, res, next) => {
       classes: classes.map((c) => ({
         id: c.id,
         name: c.name,
+        groupNumber: c.groupNumber,
         joinCode: c.joinCode,
         memberCount: c._count.members,
         createdAt: c.createdAt,
@@ -56,11 +56,11 @@ teacherRouter.post('/classes', async (req, res, next) => {
     const { name } = req.body ?? {};
     if (typeof name !== 'string' || !name.trim()) throw badRequest('Klass atı kiritilmegen', 'CLASS_NAME_REQUIRED');
 
-    const joinCode = await generateJoinCode();
+    const [joinCode, groupNumber] = await Promise.all([generateJoinCode(), nextGroupNumber(teacher.schoolId)]);
     const cls = await prisma.class.create({
-      data: { name: name.trim(), teacherId: userId, schoolId: teacher.schoolId, joinCode },
+      data: { name: name.trim(), teacherId: userId, schoolId: teacher.schoolId, joinCode, groupNumber },
     });
-    res.json({ class: { id: cls.id, name: cls.name, joinCode: cls.joinCode, memberCount: 0, createdAt: cls.createdAt } });
+    res.json({ class: { id: cls.id, name: cls.name, groupNumber: cls.groupNumber, joinCode: cls.joinCode, memberCount: 0, createdAt: cls.createdAt } });
   } catch (err) {
     next(err);
   }

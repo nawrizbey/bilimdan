@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Word {
   id: number;
@@ -29,6 +30,7 @@ export function FlashcardSprintPhase({
   wordIndex,
   totalWords,
 }: Props) {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<'flash' | 'type'>('flash');
   const [progress, setProgress] = useState(1); // 1 → 0 over FLASH_DURATION
   const [input, setInput] = useState('');
@@ -99,7 +101,7 @@ export function FlashcardSprintPhase({
     <div className="max-w-[520px] mx-auto text-center select-none">
       {/* Badge */}
       <div className="inline-flex items-center gap-2 bg-[#F3E8FF] text-[#7C3AED] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px] mb-[10px]">
-        ⚡ Tez yod al
+        ⚡ {t('games.flashcardSprint.badge')}
       </div>
 
       {/* Progress */}
@@ -154,7 +156,7 @@ export function FlashcardSprintPhase({
 
             {/* Prompt */}
             <div className="text-[11px] font-extrabold text-text-softer tracking-[.08em] uppercase mb-4">
-              Yaxshılap qaraŋ!
+              {t('games.flashcardSprint.flashPrompt')}
             </div>
 
             {/* Emoji */}
@@ -186,7 +188,7 @@ export function FlashcardSprintPhase({
 
             {/* Type prompt */}
             <div className="text-[11px] font-extrabold text-text-softer tracking-[.08em] uppercase mb-5">
-              Inglizsha jazıń
+              {t('games.flashcardSprint.typePrompt')}
             </div>
 
             <form onSubmit={handleSubmit}>
@@ -213,12 +215,12 @@ export function FlashcardSprintPhase({
               {/* Feedback */}
               {isCorrect && (
                 <div className="text-[15px] font-extrabold text-[#15803D] mb-4 animate-pop">
-                  Ǵábirep kettińiz! 🎉
+                  {t('games.flashcardSprint.correctFeedback')} 🎉
                 </div>
               )}
               {isWrong && (
                 <div className="text-[14px] font-extrabold text-text-soft mb-4 animate-pop">
-                  To'g'ri javob:{' '}
+                  {t('games.flashcardSprint.wrongFeedbackLabel')}{' '}
                   <span
                     className="font-display text-[17px]"
                     style={{ color: '#15803D', fontWeight: 800 }}
@@ -235,7 +237,7 @@ export function FlashcardSprintPhase({
                 className="w-full bg-[#8B5CF6] text-white border-none rounded-[15px] py-[14px] font-display font-extrabold text-[15px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{ boxShadow: '0 5px 0 #7C3AED' }}
               >
-                Tekserıw
+                {t('games.flashcardSprint.submitButton')}
               </button>
             </form>
           </>
@@ -249,7 +251,7 @@ export function FlashcardSprintPhase({
             onClick={onSkip}
             className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
           >
-            O'tkazib yuborish
+            {t('games.common.skip')}
           </button>
         </div>
       )}

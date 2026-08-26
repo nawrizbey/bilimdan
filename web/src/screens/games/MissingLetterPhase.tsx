@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { speak } from '../../lib/speech';
 
 interface Word {
@@ -103,6 +104,7 @@ export function MissingLetterPhase({
   wordIndex,
   totalWords,
 }: Props) {
+  const { t } = useTranslation();
   const [state, setState] = useState<PhaseState>(() => buildInitialState(word.en));
   const { positions, pool, filledSlots, result } = state;
 
@@ -223,7 +225,7 @@ export function MissingLetterPhase({
       {/* Badge + Progress */}
       <div className="flex items-center justify-between mb-[10px]">
         <div className="inline-flex items-center gap-2 bg-[#FCE7F3] text-[#9D174D] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px]">
-          🔤 Hárip tap
+          🔤 {t('games.missingLetter.badge')}
         </div>
         <span className="text-[13.5px] font-bold text-text-softer">
           {wordIndex + 1}/{totalWords}
@@ -256,8 +258,10 @@ export function MissingLetterPhase({
                   disabled={!filled || result !== null}
                   aria-label={
                     filled
-                      ? `${filledLetter.toUpperCase()} harfini olib tashlash`
-                      : "Bo'sh joy"
+                      ? t('games.missingLetter.removeLetterAria', {
+                          letter: filledLetter.toUpperCase(),
+                        })
+                      : t('games.missingLetter.emptySlotAria')
                   }
                   className={filled ? 'animate-pop' : ''}
                   style={blankSlotStyle(filled, blankIdx)}
@@ -294,12 +298,12 @@ export function MissingLetterPhase({
         {/* Feedback messages */}
         {isCorrect && (
           <div className="text-[15px] font-extrabold text-[#15803D] mt-3 mb-1 animate-pop">
-            To'g'ri! 🎉
+            {t('games.missingLetter.correctMessage')} 🎉
           </div>
         )}
         {isWrong && (
           <div className="text-[14px] font-extrabold text-text-soft mt-3 mb-1 animate-pop">
-            To'g'ri javob:{' '}
+            {t('games.missingLetter.correctAnswerLabel')}{' '}
             <span
               className="font-display text-[17px] tracking-widest"
               style={{ color: '#15803D' }}
@@ -319,7 +323,13 @@ export function MissingLetterPhase({
               key={tile.id}
               onClick={() => handleTileTap(tile.id)}
               disabled={tile.used || result !== null}
-              aria-label={tile.used ? undefined : `${tile.letter.toUpperCase()} harfini tanlash`}
+              aria-label={
+                tile.used
+                  ? undefined
+                  : t('games.missingLetter.selectLetterAria', {
+                      letter: tile.letter.toUpperCase(),
+                    })
+              }
               aria-hidden={tile.used}
               style={{
                 width: 52,
@@ -350,7 +360,7 @@ export function MissingLetterPhase({
             onClick={onSkip}
             className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
           >
-            O'tkazib yuborish
+            {t('games.common.skip')}
           </button>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Word {
   id: number;
@@ -50,6 +51,7 @@ export function SentenceScramblePhase({
   wordIndex,
   totalWords,
 }: Props) {
+  const { t } = useTranslation();
   const [tokens, setTokens] = useState<Token[]>(() =>
     buildTokens(word.example, word.en),
   );
@@ -143,7 +145,7 @@ export function SentenceScramblePhase({
     <div className="max-w-[520px] mx-auto text-center select-none">
       {/* Badge */}
       <div className="inline-flex items-center gap-2 bg-[#ECFEFF] text-[#164E63] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px] mb-[10px]">
-        📋 Gápti túziń
+        📋 {t('games.sentenceScramble.title')}
       </div>
 
       {/* Progress */}
@@ -170,7 +172,7 @@ export function SentenceScramblePhase({
               className="min-h-[52px] rounded-[12px] flex items-center justify-center text-[13px] font-bold text-text-softer"
               style={{ border: '2px dashed #A5F3FC' }}
             >
-              Sózlerdi tanlań...
+              {t('games.sentenceScramble.placeholder')}
             </div>
           ) : (
             /* Placed tokens — horizontal scrollable row that also wraps */
@@ -198,12 +200,12 @@ export function SentenceScramblePhase({
         {/* Feedback messages ------------------------------------------ */}
         {isCorrect && (
           <div className="text-[15px] font-extrabold text-[#15803D] mb-3 animate-pop">
-            Durıs! 🎉
+            {t('games.sentenceScramble.correct')} 🎉
           </div>
         )}
         {isWrong && (
           <div className="text-[14px] font-extrabold text-text-soft mb-3 animate-pop">
-            Durıs jawap:{' '}
+            {t('games.sentenceScramble.correctAnswerLabel')}{' '}
             <span className="font-display text-[15px]" style={{ color: '#15803D' }}>
               {originalSentence}
             </span>
@@ -217,7 +219,7 @@ export function SentenceScramblePhase({
             className="w-full py-[14px] rounded-[14px] font-display font-bold text-[16px] text-white mb-4 cursor-pointer"
             style={{ background: '#06B6D4', boxShadow: '0 3px 0 #0891B2' }}
           >
-            Tekseriw
+            {t('games.sentenceScramble.checkButton')}
           </button>
         )}
 
@@ -262,7 +264,7 @@ export function SentenceScramblePhase({
             onClick={onSkip}
             className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
           >
-            O&apos;tkazib yuborish
+            {t('games.common.skip')}
           </button>
         </div>
       )}

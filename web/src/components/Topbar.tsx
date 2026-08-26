@@ -33,7 +33,13 @@ export function Topbar({ onMenuClick }: TopbarProps) {
 
   const q = query.trim().toLowerCase();
   const navMatches = q
-    ? NAV_ITEMS.filter((item) => (!item.teacherOnly || role === 'teacher') && t(item.labelKey).toLowerCase().includes(q))
+    ? NAV_ITEMS.filter(
+        (item) =>
+          (!item.teacherOnly || role === 'teacher') &&
+          (!item.administratorOnly || role === 'administrator') &&
+          (!item.hiddenForAdministrator || role !== 'administrator') &&
+          t(item.labelKey).toLowerCase().includes(q),
+      )
     : [];
   const unitMatches = q ? (units ?? []).filter((u) => u.title.toLowerCase().includes(q)) : [];
   const hasResults = navMatches.length > 0 || unitMatches.length > 0;
@@ -122,18 +128,22 @@ export function Topbar({ onMenuClick }: TopbarProps) {
       </div>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        <div className="flex items-center gap-[7px] bg-[#FFF7ED] border border-[#FED7AA] rounded-[13px] py-2 px-[10px] sm:px-[13px]">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="#F59E0B">
-            <path d="M12 2c1 4-2 5-2 8a4 4 0 008 0c0-1-1-3-1-3 2 1 3 3 3 6a8 8 0 11-16 0c0-5 5-7 8-11z" />
-          </svg>
-          <span className="font-extrabold text-[#B45309] text-[14px]">{streak}</span>
-        </div>
-        <div className="hidden sm:flex items-center gap-[7px] bg-[#FEFCE8] border border-[#FEF08A] rounded-[13px] py-2 px-[10px] sm:px-[13px]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#EAB308">
-            <path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7z" />
-          </svg>
-          <span className="font-extrabold text-[#A16207] text-[14px]">{xp.toLocaleString('en-US')} XP</span>
-        </div>
+        {role !== 'administrator' && (
+          <>
+            <div className="flex items-center gap-[7px] bg-[#FFF7ED] border border-[#FED7AA] rounded-[13px] py-2 px-[10px] sm:px-[13px]">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#F59E0B">
+                <path d="M12 2c1 4-2 5-2 8a4 4 0 008 0c0-1-1-3-1-3 2 1 3 3 3 6a8 8 0 11-16 0c0-5 5-7 8-11z" />
+              </svg>
+              <span className="font-extrabold text-[#B45309] text-[14px]">{streak}</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-[7px] bg-[#FEFCE8] border border-[#FEF08A] rounded-[13px] py-2 px-[10px] sm:px-[13px]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#EAB308">
+                <path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7z" />
+              </svg>
+              <span className="font-extrabold text-[#A16207] text-[14px]">{xp.toLocaleString('en-US')} XP</span>
+            </div>
+          </>
+        )}
         <div
           className="w-[38px] h-[38px] sm:w-[42px] sm:h-[42px] rounded-[13px] flex-none flex items-center justify-center text-white font-display font-extrabold text-[16px] sm:text-[17px]"
           style={{

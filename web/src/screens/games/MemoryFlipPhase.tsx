@@ -1,4 +1,5 @@
 import { useState, useRef, useMemo, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface Word {
   id: number
@@ -30,6 +31,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export function MemoryFlipPhase({ words, onComplete, onSkip }: Props) {
+  const { t } = useTranslation()
   const totalPairs = words.length
 
   const [cards] = useState<Card[]>(() => {
@@ -119,10 +121,10 @@ export function MemoryFlipPhase({ words, onComplete, onSkip }: Props) {
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="inline-flex items-center gap-2 bg-[#FEF3C7] text-[#92400E] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px]">
-          🃏 Xotira o&apos;yini
+          🃏 {t('games.memoryFlip.title')}
         </div>
         <span className="text-[13px] font-bold text-text-softer tabular-nums">
-          {matchedCount}/{totalPairs} juwap tapıldı
+          {t('games.memoryFlip.progress', { matched: matchedCount, total: totalPairs })}
         </span>
       </div>
 
@@ -151,7 +153,7 @@ export function MemoryFlipPhase({ words, onComplete, onSkip }: Props) {
         {done && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/95 rounded-[24px] z-10 animate-pop">
             <div className="text-[64px] leading-none mb-3">🎉</div>
-            <div className="font-display font-extrabold text-[28px] text-[#F59E0B]">Ájayıp!</div>
+            <div className="font-display font-extrabold text-[28px] text-[#F59E0B]">{t('games.memoryFlip.celebrationTitle')}</div>
           </div>
         )}
 
@@ -182,7 +184,7 @@ export function MemoryFlipPhase({ words, onComplete, onSkip }: Props) {
                 key={card.id}
                 onClick={() => handleCardTap(card)}
                 disabled={isMatched || flipped.includes(card.id) || locked}
-                aria-label={isFaceUp ? (card.type === 'en' ? word.en : word.uz) : 'Karta'}
+                aria-label={isFaceUp ? (card.type === 'en' ? word.en : word.uz) : t('games.memoryFlip.cardAriaLabel')}
                 style={{
                   background: 'transparent',
                   border: 'none',
@@ -311,7 +313,7 @@ export function MemoryFlipPhase({ words, onComplete, onSkip }: Props) {
           onClick={onSkip}
           className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
         >
-          O&apos;tkazib yuborish
+          {t('games.common.skip')}
         </button>
       </div>
     </div>

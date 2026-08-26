@@ -112,6 +112,11 @@ adminRouter.delete('/units/:id', async (req, res, next) => {
     const wordIds = words.map((w) => w.id);
     if (wordIds.length > 0) {
       await prisma.userWordProgress.deleteMany({ where: { wordId: { in: wordIds } } });
+      // D1's AI-example cache (server/src/lib/aiExamples.ts) has no
+      // onDelete: Cascade on its wordId FK — without this, deleting a unit
+      // that has any cached example left a dangling foreign key and the
+      // delete below failed with an uncaught P2003.
+      await prisma.wordExample.deleteMany({ where: { wordId: { in: wordIds } } });
       await prisma.word.deleteMany({ where: { unitId } });
     }
     await prisma.unit.delete({ where: { id: unitId } });
@@ -198,6 +203,9 @@ adminRouter.delete('/words/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     await prisma.userWordProgress.deleteMany({ where: { wordId: id } });
+    // Same dangling-FK issue as the unit-delete route above — a cached AI
+    // example for this word would otherwise turn this into an uncaught P2003.
+    await prisma.wordExample.deleteMany({ where: { wordId: id } });
     await prisma.word.delete({ where: { id } });
     res.json({ ok: true });
   } catch (err) {
@@ -296,8 +304,8 @@ adminRouter.patch('/users/:id/role', async (req, res, next) => {
     const id = Number(req.params.id);
     const { role } = req.body ?? {};
     if (!id) throw badRequest('User id qáte');
-    if (role !== 'student' && role !== 'teacher' && role !== 'director') {
-      throw badRequest("role 'student', 'teacher' yamasa 'director' bolıwı kerek");
+    if (role !== 'student' && role !== 'teacher' && role !== 'administrator') {
+      throw badRequest("role 'student', 'teacher' yamasa 'administrator' bolıwı kerek");
     }
 
     const user = await prisma.user.findUnique({ where: { id } });

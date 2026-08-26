@@ -5,20 +5,9 @@ import { LogoMark } from '../components/LogoMark';
 import { SIGNUP_GRADES, useAppStore } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
+import { inputClass, selectClass } from '../lib/formStyles';
 
 type FieldErrors = Partial<Record<'fullName' | 'username' | 'password' | 'regionId' | 'districtId' | 'schoolId', string>>;
-
-function inputClass(hasError: boolean) {
-  return `w-full py-[13px] px-[15px] border-2 rounded-[14px] font-sans font-bold text-[14.5px] text-text bg-[#F8FAFC] outline-none focus:bg-white ${
-    hasError ? 'border-danger focus:border-danger' : 'border-border focus:border-primary'
-  }`;
-}
-
-function selectClass(hasError: boolean) {
-  return `w-full py-[13px] px-[15px] border-2 rounded-[14px] font-sans font-bold text-[14.5px] text-text bg-[#F8FAFC] outline-none appearance-none focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed ${
-    hasError ? 'border-danger focus:border-danger' : 'border-border focus:border-primary'
-  }`;
-}
 
 export function SignupScreen() {
   const { t } = useTranslation();

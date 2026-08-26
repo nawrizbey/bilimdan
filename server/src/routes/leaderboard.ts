@@ -53,10 +53,14 @@ leaderboardRouter.get('/', requireAuth, async (req, res, next) => {
     // the jury demo A3 built and verified; filtering it would leave the
     // "Demo retinde kóriw" button showing an empty leaderboard.
     const demoFilter: Prisma.UserWhereInput = isDemoUsername(me.username) ? {} : NON_DEMO_USERNAME_FILTER;
+    // Teacher and administrator accounts have real names and real (usually
+    // zero) XP — without this, a small school's leaderboard mixed staff
+    // accounts in among the students they're supposed to be ranked against.
+    const roleFilter: Prisma.UserWhereInput = { role: 'student' };
 
     const rankEntries = await Promise.all(
       SCOPES.map(async (s) => {
-        const where = { ...scopeWhere(s, me), ...demoFilter };
+        const where = { ...scopeWhere(s, me), ...demoFilter, ...roleFilter };
         const higherCount = await prisma.user.count({ where: { ...where, xp: { gt: me.xp } } });
         return [s, higherCount + 1] as const;
       }),
@@ -64,7 +68,7 @@ leaderboardRouter.get('/', requireAuth, async (req, res, next) => {
     const ranks = Object.fromEntries(rankEntries) as Record<Scope, number>;
 
     const boardUsers = await prisma.user.findMany({
-      where: { ...scopeWhere(typedScope, me), ...demoFilter },
+      where: { ...scopeWhere(typedScope, me), ...demoFilter, ...roleFilter },
       orderBy: { xp: 'desc' },
       take: 50,
       select: { id: true, fullName: true, xp: true, wordsKnownCount: true },

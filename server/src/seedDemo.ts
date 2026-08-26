@@ -39,7 +39,7 @@
 import 'dotenv/config';
 import { prisma } from './db';
 import { hashPassword } from './lib/auth';
-import { generateJoinCode } from './lib/classCode';
+import { generateJoinCode, nextGroupNumber } from './lib/classCode';
 import { initialSrsState, nextLevel, reviewWord, type SrsState } from './lib/srs';
 import { BLOCK_ORDER, BLOCK_EXERCISE, chunkLessons, type BlockKey } from './lib/learnQueue';
 import { uzDateKey } from './lib/quests';
@@ -554,8 +554,8 @@ async function main() {
 
   let cls = await prisma.class.findFirst({ where: { teacherId, name: '5-A klass' } });
   if (!cls) {
-    const joinCode = await generateJoinCode();
-    cls = await prisma.class.create({ data: { name: '5-A klass', teacherId, schoolId: school.id, joinCode } });
+    const [joinCode, groupNumber] = await Promise.all([generateJoinCode(), nextGroupNumber(school.id)]);
+    cls = await prisma.class.create({ data: { name: '5-A klass', teacherId, schoolId: school.id, joinCode, groupNumber } });
     console.log(`Created class "5-A klass" (join code ${joinCode})`);
   } else {
     console.log(`Class "5-A klass" already exists (join code ${cls.joinCode})`);

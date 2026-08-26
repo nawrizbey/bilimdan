@@ -21,7 +21,7 @@ export interface ApiUser {
   id: number;
   username: string;
   fullName: string;
-  role: 'student' | 'teacher' | 'director';
+  role: 'student' | 'teacher' | 'administrator';
   region: string;
   district: string;
   school: string;
@@ -235,6 +235,7 @@ export interface UnitWordsResponse {
 export interface TeacherClass {
   id: number;
   name: string;
+  groupNumber: number;
   joinCode: string;
   memberCount: number;
   createdAt: string;
@@ -278,7 +279,8 @@ export interface HardWordAggregate {
   totalLapses: number;
 }
 
-// --- School dashboard (director role, TASK.md B3) ---
+// --- School dashboard (administrator role, TASK.md B3 — renamed from
+// "director" 2026-08-26, same scope, now also registers teachers/students) ---
 
 export interface SchoolOverview {
   totals: {
@@ -293,10 +295,21 @@ export interface SchoolOverview {
 export interface SchoolClassSummary {
   id: number;
   name: string;
+  groupNumber: number;
   teacherName: string;
+  teacherId: number;
   memberCount: number;
   averageWordsKnown: number;
   activeThisWeekShare: number;
+}
+
+export interface SchoolTeacherSummary {
+  id: number;
+  fullName: string;
+  username: string;
+  classCount: number;
+  studentCount: number;
+  averageWordsKnown: number;
 }
 
 export interface ApiBadge {

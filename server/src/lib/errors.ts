@@ -25,6 +25,6 @@ export function forbidden(message = 'Ruxsat berilmegen', code = 'FORBIDDEN') {
   return new AppError(403, code, message);
 }
 
-export function conflict(message: string) {
-  return new AppError(409, 'CONFLICT', message);
+export function conflict(message: string, code = 'CONFLICT') {
+  return new AppError(409, code, message);
 }

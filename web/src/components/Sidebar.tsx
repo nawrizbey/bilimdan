@@ -19,7 +19,10 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const goalPct = Math.min(100, Math.round((goalDone / goalMin) * 100));
   const location = useLocation();
   const navItems = NAV_ITEMS.filter(
-    (item) => (!item.teacherOnly || role === 'teacher') && (!item.directorOnly || role === 'director'),
+    (item) =>
+      (!item.teacherOnly || role === 'teacher') &&
+      (!item.administratorOnly || role === 'administrator') &&
+      (!item.hiddenForAdministrator || role !== 'administrator'),
   );
 
   useEffect(() => {
@@ -100,24 +103,26 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           ))}
         </nav>
 
-        <div
-          className="mt-[14px] rounded-[18px] p-4"
-          style={{
-            background: 'linear-gradient(160deg,#EFF6FF,#DBEAFE)',
-            border: '1px solid #BFDBFE',
-          }}
-        >
-          <div className="font-display font-bold text-[15px] text-[#1E40AF]">{t('nav.todayGoal')}</div>
-          <div className="text-[12.5px] text-secondary font-bold my-[3px] mb-[10px]">
-            {goalDone} / {goalMin} {t('common.minutes')}
+        {role !== 'administrator' && (
+          <div
+            className="mt-[14px] rounded-[18px] p-4"
+            style={{
+              background: 'linear-gradient(160deg,#EFF6FF,#DBEAFE)',
+              border: '1px solid #BFDBFE',
+            }}
+          >
+            <div className="font-display font-bold text-[15px] text-[#1E40AF]">{t('nav.todayGoal')}</div>
+            <div className="text-[12.5px] text-secondary font-bold my-[3px] mb-[10px]">
+              {goalDone} / {goalMin} {t('common.minutes')}
+            </div>
+            <div className="h-[9px] bg-white rounded-[20px] overflow-hidden">
+              <div
+                className="h-full rounded-[20px] transition-all"
+                style={{ width: `${goalPct}%`, background: 'linear-gradient(90deg,#3B82F6,#2563EB)' }}
+              />
+            </div>
           </div>
-          <div className="h-[9px] bg-white rounded-[20px] overflow-hidden">
-            <div
-              className="h-full rounded-[20px] transition-all"
-              style={{ width: `${goalPct}%`, background: 'linear-gradient(90deg,#3B82F6,#2563EB)' }}
-            />
-          </div>
-        </div>
+        )}
       </aside>
     </>
   );

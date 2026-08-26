@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Word {
   id: number;
@@ -86,6 +87,7 @@ export function FillBlankPhase({
   wordIndex,
   totalWords,
 }: Props) {
+  const { t } = useTranslation();
   const [options, setOptions] = useState<string[]>(() =>
     shuffle([word.en, ...distractors.slice(0, 3)]),
   );
@@ -109,7 +111,7 @@ export function FillBlankPhase({
     ? blanked
     : word.example?.trim()
     ? word.example.trimEnd() + ' ___'
-    : 'Bu sózden gáp dúziń: ___';
+    : t('games.fillBlank.noExample');
 
   const correctIndex = options.indexOf(word.en);
 
@@ -130,7 +132,7 @@ export function FillBlankPhase({
       {/* Badge + Progress */}
       <div className="flex items-center justify-between mb-[10px]">
         <div className="inline-flex items-center gap-2 bg-[#DCFCE7] text-[#15803D] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px]">
-          📝 Bo'sh joyni to'ldiriñ
+          📝 {t('games.fillBlank.badge')}
         </div>
         <span className="text-[13.5px] font-bold text-text-softer">
           {wordIndex + 1}/{totalWords}
@@ -205,12 +207,12 @@ export function FillBlankPhase({
         {/* Feedback */}
         {result === 'correct' && (
           <div className="text-[15px] font-extrabold text-[#15803D] mt-4 animate-pop">
-            To'g'ri! 🎉
+            {t('games.fillBlank.correct')} 🎉
           </div>
         )}
         {result === 'wrong' && (
           <div className="text-[14px] font-extrabold text-text-soft mt-4 animate-pop">
-            To'g'ri javob:{' '}
+            {t('games.fillBlank.correctAnswerLabel')}{' '}
             <span className="font-display text-[17px]" style={{ color: '#15803D' }}>
               {word.en}
             </span>
@@ -225,7 +227,7 @@ export function FillBlankPhase({
             onClick={onSkip}
             className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
           >
-            O'tkazib yuborish
+            {t('games.common.skip')}
           </button>
         </div>
       )}

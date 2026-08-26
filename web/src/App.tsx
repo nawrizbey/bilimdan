@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { RequireAuth } from './components/RequireAuth';
-import { RequireDirector } from './components/RequireDirector';
+import { RequireAdministrator } from './components/RequireAdministrator';
 import { RequireTeacher } from './components/RequireTeacher';
 import { RouteLoader } from './components/RouteLoader';
 import { UpdateToast } from './components/UpdateToast';
@@ -73,9 +73,9 @@ function App() {
           <Route
             path="school"
             element={
-              <RequireDirector>
+              <RequireAdministrator>
                 <SchoolScreen />
-              </RequireDirector>
+              </RequireAdministrator>
             }
           />
           <Route path="profile" element={<ProfileScreen />} />

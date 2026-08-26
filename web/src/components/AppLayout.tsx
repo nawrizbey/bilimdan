@@ -10,13 +10,16 @@ import { maybeNotifyDailyGoal } from '../lib/dailyReminder';
 
 export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const role = useAppStore((s) => s.role);
   const notifyEnabled = useAppStore((s) => s.settings.notify);
   const goalDone = useAppStore((s) => s.goalDone);
   const goalMin = useAppStore((s) => s.goalMin);
 
+  // A daily learning-goal reminder is meaningless for an administrator —
+  // they don't have a goal to hit (see NavItem.hiddenForAdministrator).
   useEffect(() => {
-    if (notifyEnabled) maybeNotifyDailyGoal(goalDone, goalMin);
-  }, [notifyEnabled, goalDone, goalMin]);
+    if (notifyEnabled && role !== 'administrator') maybeNotifyDailyGoal(goalDone, goalMin);
+  }, [notifyEnabled, goalDone, goalMin, role]);
 
   return (
     <div className="flex min-h-screen w-full bg-app-bg">

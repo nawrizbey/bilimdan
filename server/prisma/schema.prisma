@@ -39,7 +39,10 @@ model School {
 enum UserRole {
   student
   teacher
-  director // TASK.md B3 — scoped to the user's existing schoolId, no new join table
+  // Renamed from `director` (2026-08-26) — same role, expanded scope: also
+  // registers teachers/students on the school's behalf (server/src/routes/school.ts).
+  // Scoped to the user's existing schoolId, no new join table.
+  administrator
 }
 
 model User {
@@ -104,12 +107,20 @@ model User {
   @@index([xp])
 }
 
-// A teacher's roster group. Students join by entering `joinCode` in Settings
-// (POST /api/classes/join) — see server/src/routes/classes.ts. Read-only
-// monitoring for the teacher (server/src/routes/teacher.ts); no messaging.
+// A teacher's roster group ("guruh"). Students join either by entering
+// `joinCode` in Settings (POST /api/classes/join,
+// server/src/routes/classes.ts) or by being registered directly into the
+// group by their school's administrator (POST /api/school/register-student).
+// Read-only monitoring for the teacher (server/src/routes/teacher.ts) and
+// administrator (server/src/routes/school.ts); no messaging.
 model Class {
   id        Int      @id @default(autoincrement())
   name      String
+  // Sequential per school (1, 2, 3…), assigned at creation — a
+  // human-friendly "N-guruh" label alongside the free-text `name` an admin
+  // already chooses (e.g. name "5-A", groupNumber 1). Not a grade column:
+  // the grade stays implicit in `name`, same as before this field existed.
+  groupNumber Int
   teacherId Int
   schoolId  Int
   joinCode  String   @unique
@@ -119,6 +130,7 @@ model Class {
   school  School        @relation(fields: [schoolId], references: [id])
   members ClassMember[]
 
+  @@unique([schoolId, groupNumber])
   @@index([teacherId])
 }
 

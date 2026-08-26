@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Word {
   id: number;
@@ -28,6 +29,7 @@ function isVowelStart(word: Word): boolean {
 }
 
 export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
+  const { t } = useTranslation();
   const total = words.length;
 
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -107,7 +109,11 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
     const pct = finalScore.total > 0 ? finalScore.correct / finalScore.total : 0;
     const stars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
     const message =
-      pct >= 0.9 ? 'Ájayıp!' : pct >= 0.6 ? 'Jaqsı!' : 'Dawam etiń!';
+      pct >= 0.9
+        ? t('games.categorySort.resultGreat')
+        : pct >= 0.6
+          ? t('games.categorySort.resultGood')
+          : t('games.categorySort.resultKeepGoing');
 
     return (
       <div className="max-w-[520px] mx-auto text-center select-none animate-pop">
@@ -136,12 +142,12 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
     <div className="max-w-[520px] mx-auto text-center select-none">
       {/* Badge */}
       <div className="inline-flex items-center gap-2 bg-[#FFF7ED] text-[#9A3412] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px] mb-[10px]">
-        🗂️ Saralama
+        🗂️ {t('games.categorySort.badge')}
       </div>
 
       {/* Progress text */}
       <div className="text-[13.5px] font-bold text-text-softer mb-3">
-        {currentIdx + 1}/{total} saralandı
+        {t('games.categorySort.progress', { current: currentIdx + 1, total })}
       </div>
 
       {/* Progress dots */}
@@ -171,11 +177,11 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
         {/* Rule legend -------------------------------------------------- */}
         <div className="bg-[#FFF7ED] rounded-[12px] p-3 mb-5">
           <div className="text-[11px] font-extrabold text-[#9A3412] tracking-[.06em] uppercase mb-[5px]">
-            Hárip túrine qarap saraław
+            {t('games.categorySort.ruleTitle')}
           </div>
           <div className="flex justify-center gap-4 text-[11.5px] font-bold text-text-soft">
-            <span>🔵 A E I O U — Dawıslı</span>
-            <span>🔴 Barlıq basqalar — Dawıssız</span>
+            <span>🔵 {t('games.categorySort.ruleVowel')}</span>
+            <span>🔴 {t('games.categorySort.ruleConsonant')}</span>
           </div>
         </div>
 
@@ -203,8 +209,12 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
             style={vs}
           >
             <span className="text-[18px]">🔵</span>
-            <span className="font-display font-bold text-[14px]">Dawıslı</span>
-            <span className="text-[11px] font-bold opacity-70">(A, E, I, O, U)</span>
+            <span className="font-display font-bold text-[14px]">
+              {t('games.categorySort.vowelButtonLabel')}
+            </span>
+            <span className="text-[11px] font-bold opacity-70">
+              {t('games.categorySort.vowelButtonHint')}
+            </span>
           </button>
 
           {/* Consonant button */}
@@ -217,7 +227,9 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
             style={cs}
           >
             <span className="text-[18px]">🔴</span>
-            <span className="font-display font-bold text-[14px]">Dawıssız</span>
+            <span className="font-display font-bold text-[14px]">
+              {t('games.categorySort.consonantButtonLabel')}
+            </span>
           </button>
         </div>
       </div>
@@ -228,7 +240,7 @@ export function CategorySortPhase({ words, onComplete, onSkip }: Props) {
           onClick={onSkip}
           className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
         >
-          O&apos;tkazib yuborish
+          {t('games.common.skip')}
         </button>
       </div>
     </div>

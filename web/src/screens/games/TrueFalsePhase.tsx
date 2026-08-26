@@ -1,4 +1,5 @@
 import { useState, useRef, useMemo, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface Word {
   id: number
@@ -47,6 +48,7 @@ function generateQuestions(words: Word[]): Question[] {
 }
 
 export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
+  const { t } = useTranslation()
   const questions = useMemo(() => generateQuestions(words), [words])
   const total = questions.length
 
@@ -146,7 +148,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
       {/* Header row */}
       <div className="flex items-center justify-between mb-3">
         <div className="inline-flex items-center gap-2 bg-[#FEF3C7] text-[#92400E] font-extrabold text-[12.5px] py-[6px] px-[14px] rounded-[20px]">
-          ⚡ Tez juwap
+          ⚡ {t('games.trueFalse.quickAnswerBadge')}
         </div>
         {/* Progress dots */}
         <div className="flex items-center gap-[5px]">
@@ -173,7 +175,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
       {showCombo && (
         <div className="flex justify-center mb-2">
           <div className="animate-pop bg-[#FEF3C7] text-[#92400E] font-extrabold text-[14px] py-[5px] px-[14px] rounded-[20px]">
-            🔥 {comboDisplay}x ketma-ket!
+            🔥 {t('games.trueFalse.comboToast', { count: comboDisplay })}
           </div>
         </div>
       )}
@@ -202,7 +204,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
         <div className="p-8 text-center">
           {/* Label */}
           <div className="text-[11px] font-extrabold text-text-softer tracking-[.08em] uppercase mb-3">
-            Inglizsha
+            {t('games.trueFalse.englishLabel')}
           </div>
 
           {/* EN word */}
@@ -240,7 +242,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
         <button
           onClick={() => advanceRef.current(!q.isTrue)}
           disabled={feedback !== 'none'}
-          aria-label="Noto'g'ri"
+          aria-label={t('games.trueFalse.falseAria')}
           className="flex items-center justify-center rounded-full text-white font-extrabold text-[34px]"
           style={{
             width: 100,
@@ -260,7 +262,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
         <button
           onClick={() => advanceRef.current(q.isTrue)}
           disabled={feedback !== 'none'}
-          aria-label="To'g'ri"
+          aria-label={t('games.trueFalse.trueAria')}
           className="flex items-center justify-center rounded-full text-white font-extrabold text-[34px]"
           style={{
             width: 100,
@@ -283,7 +285,7 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
           onClick={onSkip}
           className="bg-transparent border-none text-[13px] font-bold text-text-softer cursor-pointer hover:text-text-soft transition-colors"
         >
-          O&apos;tkazib yuborish
+          {t('games.common.skip')}
         </button>
       </div>
     </div>
