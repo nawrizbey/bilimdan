@@ -55,6 +55,7 @@ interface ActiveMatch {
   players: [Connection, Connection];
   scores: Record<number, number>;
   answered: Record<number, number | undefined>; // questionId not needed; reset per question
+  revealed: boolean; // true once revealQuestion has scored+sent this question — guards against a late answer arriving during the reveal delay from re-triggering it
   questionTimer: ReturnType<typeof setTimeout> | null;
   revealTimer: ReturnType<typeof setTimeout> | null;
   forfeitTimers: Record<number, ReturnType<typeof setTimeout> | undefined>;
@@ -196,6 +197,7 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
     players: [p1, p2],
     scores: { [p1.userId]: 0, [p2.userId]: 0 },
     answered: {},
+    revealed: false,
     questionTimer: null,
     revealTimer: null,
     forfeitTimers: {},
@@ -247,6 +249,7 @@ function beginMatch(p1: Connection, p2: Connection, isPrivate = false) {
 function startQuestion(match: ActiveMatch) {
   if (match.ended) return;
   match.answered = {};
+  match.revealed = false;
   const qIndexAtStart = match.qIndex;
   const q = match.questions[match.qIndex];
   // Every caller is a bare setTimeout callback, so a missing question here
@@ -288,7 +291,15 @@ function startQuestion(match: ActiveMatch) {
 }
 
 function revealQuestion(match: ActiveMatch) {
-  if (match.ended) return;
+  // A late answer:submit can still arrive for this qIndex during the
+  // REVEAL_DELAY_MS window after the timeout already triggered a reveal — the
+  // qIndex doesn't advance until revealTimer fires, so handleAnswerSubmit's
+  // qIndex check alone doesn't catch it. Without this guard that second call
+  // rescored the question (double-counting whichever player had already
+  // locked in an answer) and scheduled a second revealTimer, advancing
+  // qIndex twice.
+  if (match.ended || match.revealed) return;
+  match.revealed = true;
   if (match.questionTimer) {
     clearTimeout(match.questionTimer);
     match.questionTimer = null;

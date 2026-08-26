@@ -20,13 +20,14 @@ type DayState = 'done' | 'today' | 'upcoming' | 'missed';
  * - missed  → muted red (past day, outside streak)
  * - upcoming → grey (future day this week)
  */
-function buildWeekDays(streak: number, goalDoneToday: number): { label: string; state: DayState }[] {
+function buildWeekDays(streak: number, streakActiveToday: boolean): { label: string; state: DayState }[] {
   const jsDay = new Date().getDay(); // 0=Sun..6=Sat
   // Convert to Mon-based index (0=Mon..6=Sun)
   const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
-  // If the user has been active today, streak includes today; otherwise streak covers days-before-today.
-  const activeToday = goalDoneToday > 0;
-  const doneBack = activeToday ? streak - 1 : streak; // how many days back (from today) are "done"
+  // If today's rollover has already run, streak includes today; otherwise streak covers days-before-today.
+  // NB: this must come from the server (goalDoneToday > 0 is NOT equivalent —
+  // a streak-rolling award can carry zero goal-minutes, e.g. a battle win).
+  const doneBack = streakActiveToday ? streak - 1 : streak; // how many days back (from today) are "done"
 
   return DAY_LABELS.map((label, i) => {
     const diff = i - todayIdx; // negative=past, 0=today, positive=future
@@ -63,6 +64,7 @@ export function DashboardScreen() {
   const role = useAppStore((s) => s.role);
   const studentName = useAppStore((s) => s.studentName);
   const streak = useAppStore((s) => s.streak);
+  const streakActiveToday = useAppStore((s) => s.streakActiveToday);
   const goalMin = useAppStore((s) => s.goalMin);
   const goalDone = useAppStore((s) => s.goalDone);
   const wordsKnownCount = useAppStore((s) => s.wordsKnownCount);
@@ -78,7 +80,7 @@ export function DashboardScreen() {
   const activeUnit = activeLesson ? learnPath!.units.find((u) => u.id === activeLesson.unitId) : undefined;
   const activeLessonWordsCount = activeUnit?.lessons[activeLesson!.lessonIndex]?.wordsCount ?? 0;
   const dueCount = learnPath?.dueCount ?? 0;
-  const weekDays = buildWeekDays(streak, goalDone);
+  const weekDays = buildWeekDays(streak, streakActiveToday);
 
   const [leaderboardError, setLeaderboardError] = useState(false);
   const loadLeaderboardWidget = () => {

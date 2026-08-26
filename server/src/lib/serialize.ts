@@ -1,6 +1,7 @@
 import type { User, Region, District, School } from '@prisma/client';
 import { computeLevel } from './level';
 import { computeSkillBands, computeSkillProgress } from './skills';
+import { streakActiveToday } from './progress';
 
 type UserWithLocation = User & { region: Region; district: District; school: School };
 
@@ -20,6 +21,11 @@ export function serializeUser(user: UserWithLocation) {
     xpInLevel,
     xpForNextLevel,
     streak: user.streak,
+    // Whether today's rollover has already run — `goalDoneToday > 0` is NOT
+    // an equivalent check: a call to awardProgress with no `minutes` (e.g. a
+    // battle-match XP award) still rolls the streak forward for today while
+    // leaving goalDoneToday at 0. See DashboardScreen.tsx's buildWeekDays.
+    streakActiveToday: streakActiveToday(user.lastActiveDate),
     goalMin: user.goalMin,
     goalDoneToday: user.goalDoneToday,
     wordsKnownCount: user.wordsKnownCount,

@@ -32,6 +32,16 @@ function rolloverBaseline(lastActiveDate: Date | null, streak: number, goalDoneT
   return { streak: 1, goalDoneToday: 0 };
 }
 
+/** True when `lastActiveDate` falls on the current UZ calendar day — i.e.
+ * whether a prior `awardProgress` call has already rolled the streak forward
+ * for today, independent of `goalDoneToday` (a call that carries no `minutes`,
+ * e.g. a battle-match XP award, still rolls the streak but leaves
+ * `goalDoneToday` at 0, so callers must not use `goalDoneToday > 0` as a
+ * proxy for this). */
+export function streakActiveToday(lastActiveDate: Date | null): boolean {
+  return lastActiveDate != null && isSameDay(lastActiveDate, new Date());
+}
+
 const userInclude = { region: true, district: true, school: true } as const;
 
 /** Central progress-award chokepoint: applies daily streak rollover, then adds
@@ -41,12 +51,20 @@ const userInclude = { region: true, district: true, school: true } as const;
  * transaction, and the XP write itself is an atomic `increment` rather than
  * `current + xpGain` computed from the earlier read — otherwise two
  * near-simultaneous calls (double-tap, retry, two tabs) can race and one
- * award silently overwrites the other. */
+ * award silently overwrites the other.
+ *
+ * `streak`/`goalDoneToday`, unlike `xp`, aren't plain increments — they're
+ * computed from the row's current value, so an `increment` alone can't make
+ * them race-safe. `SELECT ... FOR UPDATE` locks the row before that read, so
+ * a second concurrent call for the same user blocks until the first commits
+ * and then reads its result, instead of both reading the same stale baseline
+ * and one update silently clobbering the other. */
 export async function awardProgress(
   userId: number,
   { minutes = 0, xpGain = 0, extra = {} }: { minutes?: number; xpGain?: number; extra?: Record<string, { increment: number }> },
 ) {
   const updated = await prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
     const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
     const baseline = rolloverBaseline(user.lastActiveDate, user.streak, user.goalDoneToday);
 

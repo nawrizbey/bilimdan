@@ -635,14 +635,37 @@ learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async 
         : session.type === 'lesson' && session.block === 'intro'
           ? 1
           : Math.min(Math.ceil(answered.length / 2), SESSION_MINUTES_CAP);
-    const user = await awardProgress(userId, { minutes, xpGain });
-
-    // Always closed, even when nothing is awarded — leaving it open would let
-    // /session-active resume a session the student has already left behind.
-    await prisma.learnSession.update({
-      where: { id: sessionIdNum },
-      data: { completedAt: new Date(), xpAwarded: xpGain },
-    });
+    // `answered.length === 0` means not a single item was ever graded — a
+    // client could otherwise call session-start -> session-complete in a
+    // tight loop with an empty `answered` and, even though xpGain/minutes
+    // compute to 0 either way, still (a) trigger awardProgress's daily streak
+    // rollover for free and (b) stamp LearnSession.completedAt, which
+    // rosterQuery.ts reads directly as the teacher-facing "last activity"
+    // signal — fabricating both from zero real work. Gate on real answers,
+    // not `workedThrough`, so a legitimately abandoned-partway session still
+    // gets credit for what was actually answered.
+    const hasRealWork = answered.length > 0;
+    let user;
+    if (hasRealWork) {
+      user = await awardProgress(userId, { minutes, xpGain });
+      // Always closed, even when workedThrough is false — leaving it open
+      // would let /session-active resume a session the student has already
+      // left behind.
+      await prisma.learnSession.update({
+        where: { id: sessionIdNum },
+        data: { completedAt: new Date(), xpAwarded: xpGain },
+      });
+    } else {
+      const current = await prisma.user.findUniqueOrThrow({
+        where: { id: userId },
+        include: { region: true, district: true, school: true },
+      });
+      user = serializeUser(current);
+      // No real answers — nothing to credit and nothing worth remembering as
+      // activity, so delete rather than stamp a fabricated completedAt.
+      // Deleting still frees /session-active to start a fresh session.
+      await prisma.learnSession.delete({ where: { id: sessionIdNum } });
+    }
 
     // Usage analytics (TASK.md C1) — a completed session is the one place we
     // have a genuine session boundary; count it once here. An unworked

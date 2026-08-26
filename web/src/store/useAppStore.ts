@@ -130,6 +130,7 @@ interface AppState {
   goalMin: number;
   goalDone: number;
   streak: number;
+  streakActiveToday: boolean;
   xp: number;
   wordsKnownCount: number;
   battleWins: number;
@@ -283,6 +284,7 @@ function userToFields(user: ApiUser) {
     goalMin: user.goalMin,
     goalDone: user.goalDoneToday,
     streak: user.streak,
+    streakActiveToday: user.streakActiveToday,
     xp: user.xp,
     wordsKnownCount: user.wordsKnownCount,
     battleWins: user.battleWins,
@@ -373,6 +375,7 @@ export const useAppStore = create<AppState>((set, get) => {
   goalMin: 30,
   goalDone: 0,
   streak: 0,
+  streakActiveToday: false,
   xp: 0,
   wordsKnownCount: 0,
   battleWins: 0,

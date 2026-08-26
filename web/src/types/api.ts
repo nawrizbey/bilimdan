@@ -30,6 +30,11 @@ export interface ApiUser {
   xpInLevel: number;
   xpForNextLevel: number;
   streak: number;
+  // Whether today's daily-streak rollover has already happened server-side —
+  // NOT equivalent to `goalDoneToday > 0` (a streak-rolling award can carry
+  // zero goal-minutes). Use this, not goalDoneToday, to know if `streak`
+  // already counts today.
+  streakActiveToday: boolean;
   goalMin: number;
   goalDoneToday: number;
   wordsKnownCount: number;
