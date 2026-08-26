@@ -155,9 +155,11 @@ function loadContent<T>(file: string): T {
  * it, and failing loudly at startup is how seed.ts treats its content too. */
 const TOPICS: Topic[] = TOPIC_FILES.flatMap((file) => loadContent<Topic[]>(file));
 
-/** Every topic, both grades, in unit order. Topics are open to all students
- * regardless of their registered grade — `grade` is a label the UI groups by,
- * not an access rule (see routes/topics.ts). */
+/** Every topic, both grades, in unit order. Callers that build the
+ * student-facing list filter this by the student's own grade themselves
+ * (see routes/topics.ts `GET /`) — this function stays ungated so content
+ * tooling (checkContent.ts) and direct per-unit access (`findTopic`) still
+ * see everything regardless of grade. */
 export function allTopics(): Topic[] {
   return [...TOPICS].sort((a, b) => a.unit - b.unit);
 }

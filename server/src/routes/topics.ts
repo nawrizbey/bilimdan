@@ -21,11 +21,11 @@ export const topicsRouter = Router();
 const CORRECT_XP = 4;
 const EXERCISE_MINUTES = 1;
 
-/** Resolves the requested topic. Every topic is open to every student
- * regardless of their registered grade — a 5th-grader who wants to work ahead,
- * or a 6th-grader revising last year's grammar, should not be blocked. The
- * `grade` field survives as a label the UI shows on each topic, not as an
- * access rule. */
+/** Resolves the requested topic by unit number alone — no grade check. This
+ * still lets a direct link reach any topic regardless of grade (a 5th-grader
+ * working ahead, a 6th-grader revising last year's grammar, the demo
+ * account), even though GET / below now only *lists* the student's own
+ * grade by default. */
 async function resolveTopic(unitParam: unknown): Promise<Topic> {
   if (typeof unitParam !== 'string') throw badRequest('Tema nomeri qáte');
   const unitOrder = Number(unitParam);
@@ -41,9 +41,15 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
   try {
     const userId = req.userId!;
 
-    // Every topic, both grades, for every student — see resolveTopic. The
-    // `grade` on each row is a label the UI groups by, not a filter.
-    const topics = allTopics();
+    // Owner's instruction (2026-08-26): the list a student sees here should
+    // match the grade they registered with, not every grade at once. This is
+    // a default-view filter, not an access rule — resolveTopic below still
+    // resolves any unit regardless of grade, so a direct link to another
+    // grade's topic (a student working ahead, a teacher checking next year's
+    // content, the grade-6 demo account) still works. Only what's *listed*
+    // here changed.
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { grade: true } });
+    const topics = allTopics().filter((t) => t.grade === user?.grade);
     if (topics.length === 0) {
       res.json({ topics: [] });
       return;

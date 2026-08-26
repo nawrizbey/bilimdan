@@ -7,10 +7,13 @@ import { ContentLoader } from '../components/ContentLoader';
 // Cycled per card for visual variety — same palette the learn path uses.
 const TOPIC_COLORS = ['#14B8A6', '#3B82F6', '#F59E0B', '#EC4899', '#06B6D4', '#8B5CF6', '#22C55E'];
 
-/** Topic list for "Taza tema úyreniw". Every topic of both grades is open to
- * every student — a 5th-grader can work ahead and a 6th-grader can revise last
- * year's grammar — so this screen groups by grade under a heading rather than
- * hiding anything. */
+/** Topic list for "Taza tema úyreniw". The server (`GET /api/topics`) filters
+ * this to the student's own registered grade by default (2026-08-26), so in
+ * practice this renders one grade heading. The grouping-by-grade-run
+ * rendering below is kept as-is rather than simplified to "just render the
+ * list" — a direct topic link still works regardless of grade (see
+ * routes/topics.ts), so a student who somehow lands on a mixed list (e.g. a
+ * future opt-in to see other grades) still gets a correct heading per run. */
 export function NewTopicScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();

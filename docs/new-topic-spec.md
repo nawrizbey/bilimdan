@@ -32,13 +32,23 @@ shakl bilan.
 > bilan (*"mavzular hammaga ochiq bolsin, mashqlarni hamma qila olsin"*) bu
 > **bekor qilindi**. Sabab amaliy ham edi: demo hisob 6-sinf, 6-sinf kontenti esa
 > hali yo'q edi — natijada hech kim hech narsa ko'ra olmasdi.
+>
+> **Qayta o'zgartirildi (2026-08-26).** Grade 6 kontenti endi to'liq (18 tema,
+> 823 mashq), demo-hisob muammosi endi mavjud emas. Egasining yangi ko'rsatmasi
+> bilan (*"registraciya qilganda oquvchilar sinifini kiritadi shu sinifiga mos
+> mavzular chiqarilsin yangi mavzu organish bolimida"*) ro'yxat **standart
+> bo'yicha** o'quvchining ro'yxatdan o'tgan sinfiga filtrlanadi —
+> `GET /api/topics` faqat `topic.grade === user.grade` bo'lgan temalarni
+> qaytaradi (`server/src/routes/topics.ts`). Bu **kirish cheklovi emas, faqat
+> ro'yxat filtri**: `resolveTopic()` hamon har qanday `unit`ni sinfdan
+> qat'i nazar ochadi, shuning uchun to'g'ridan-to'g'ri havola (oldinga ketish,
+> o'tgan yilni takrorlash, demo hisob) hamon ishlaydi — faqat standart ro'yxatda
+> ko'rinmaydi.
 
-**Barcha temalar barcha o'quvchilarga ochiq.** 5-sinf o'quvchisi oldinga ketishi,
-6-sinf o'quvchisi o'tgan yilgi grammatikani takrorlashi mumkin.
-
-`grade` maydoni saqlanadi, lekin u endi **faqat yorliq** — ro'yxat shu bo'yicha
-guruhlanadi ("5-KLAS TEMALARI" / "6-KLAS TEMALARI"), kirish cheklovi emas.
-`User.grade` bu modulda ishlatilmaydi.
+`grade` maydoni tema kontentida saqlanadi va ikki ish bajaradi: (1) ro'yxat
+ekranida guruh sarlavhasi ("5-KLAS TEMALARI" / "6-KLAS TEMALARI") va (2) endi
+`GET /api/topics`ning standart filtri. `User.grade` shu ikkinchi maqsad uchun
+o'qiladi (avval bu modulda umuman ishlatilmagan edi).
 
 Tema ↔ sinf bog'lanishi kontent faylining o'zida (`grade` maydoni). `Unit` modeliga
 yangi ustun **qo'shilmaydi**.
