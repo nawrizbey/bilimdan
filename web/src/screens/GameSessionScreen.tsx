@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
 import { HeartsBar } from '../components/HeartsBar';
 import { Confetti } from '../components/Confetti';
@@ -26,15 +27,15 @@ interface ApiWord {
   example: string;
 }
 
-const GAME_META: Record<GameType, { title: string; emoji: string; color: string; isMulti: boolean }> = {
-  memory:    { title: 'Xotira o\'yini',        emoji: '🃏', color: '#F59E0B', isMulti: true  },
-  truefalse: { title: 'Tez javob',             emoji: '⚡', color: '#22C55E', isMulti: true  },
-  fillblank: { title: 'Bo\'sh joyni to\'ldir', emoji: '📝', color: '#3B82F6', isMulti: false },
-  missing:   { title: 'Harfni top',            emoji: '🔤', color: '#EC4899', isMulti: false },
-  dictation: { title: 'Dıktant',               emoji: '🎧', color: '#3B82F6', isMulti: false },
-  sprint:    { title: 'Tez yod al',            emoji: '⏱️', color: '#8B5CF6', isMulti: false },
-  scramble:  { title: 'Gap tuzish',            emoji: '📋', color: '#06B6D4', isMulti: false },
-  category:  { title: 'Saralama',              emoji: '🗂️', color: '#F97316', isMulti: true  },
+const GAME_META: Record<GameType, { emoji: string; color: string; isMulti: boolean }> = {
+  memory:    { emoji: '🃏', color: '#F59E0B', isMulti: true  },
+  truefalse: { emoji: '⚡', color: '#22C55E', isMulti: true  },
+  fillblank: { emoji: '📝', color: '#3B82F6', isMulti: false },
+  missing:   { emoji: '🔤', color: '#EC4899', isMulti: false },
+  dictation: { emoji: '🎧', color: '#3B82F6', isMulti: false },
+  sprint:    { emoji: '⏱️', color: '#8B5CF6', isMulti: false },
+  scramble:  { emoji: '📋', color: '#06B6D4', isMulti: false },
+  category:  { emoji: '🗂️', color: '#F97316', isMulti: true  },
 };
 
 function getDistractors(words: ApiWord[], wordId: number): string[] {
@@ -53,6 +54,7 @@ function scoreStars(correct: number, total: number): number {
 export function GameSessionScreen() {
   const { type } = useParams<{ type: string }>();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const currentUnitWords = useAppStore((s) => s.currentUnitWords);
   const ensureCurrentUnit = useAppStore((s) => s.ensureCurrentUnit);
 
@@ -69,6 +71,7 @@ export function GameSessionScreen() {
 
   const gameType = type as GameType;
   const meta = GAME_META[gameType];
+  const title = meta ? t(`games.hub.games.${gameType}.title`) : '';
 
   useEffect(() => {
     (async () => {
@@ -148,12 +151,12 @@ export function GameSessionScreen() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <div className="text-[48px]">❓</div>
-        <div className="font-bold text-text">Noma'lum o'yin turi</div>
+        <div className="font-bold text-text">{t('games.session.unknownType')}</div>
         <button
           onClick={() => navigate('/app/battle')}
           className="px-6 py-3 rounded-[14px] bg-primary text-white font-bold"
         >
-          Orqaga
+          {t('games.session.back')}
         </button>
       </div>
     );
@@ -164,21 +167,21 @@ export function GameSessionScreen() {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-5">
         <div className="text-[48px]">{meta.emoji}</div>
         {loading ? (
-          <div className="text-[15px] font-bold text-text-softer">Yuklanmoqda...</div>
+          <div className="text-[15px] font-bold text-text-softer">{t('games.session.loading')}</div>
         ) : (
           <>
             <div className="font-display font-extrabold text-[20px] text-text text-center">
-              Avval dars tanlang
+              {t('games.session.pickLessonTitle')}
             </div>
             <div className="text-[14px] font-bold text-text-softer text-center max-w-[280px]">
-              O'yin o'ynash uchun Darslarda birini tanlang
+              {t('games.session.pickLessonDesc')}
             </div>
             <button
               onClick={() => navigate('/app/learn')}
               className="px-6 py-3 rounded-[14px] font-bold text-white"
               style={{ background: meta.color }}
             >
-              Darslarga o'tish
+              {t('games.session.goToLessons')}
             </button>
           </>
         )}
@@ -194,7 +197,7 @@ export function GameSessionScreen() {
         {stars === 3 && <Confetti active />}
         <div className="text-[64px] leading-none">{meta.emoji}</div>
         <div className="font-display font-extrabold text-[28px] text-text">
-          {stars === 3 ? 'Ajoyib!' : stars === 2 ? 'Yaxshi!' : 'Davom eting!'}
+          {stars === 3 ? t('games.session.resultGreat') : stars === 2 ? t('games.session.resultGood') : t('games.session.resultKeepGoing')}
         </div>
 
         {/* Stars */}
@@ -209,15 +212,15 @@ export function GameSessionScreen() {
           <div className="grid grid-cols-3 gap-3">
             <div className="flex flex-col items-center gap-1">
               <div className="text-[22px] font-extrabold text-text">{correct}</div>
-              <div className="text-[11px] font-bold text-text-softer">To'g'ri</div>
+              <div className="text-[11px] font-bold text-text-softer">{t('games.session.correctLabel')}</div>
             </div>
             <div className="flex flex-col items-center gap-1 border-x border-border">
               <div className="text-[22px] font-extrabold text-text">{pct}%</div>
-              <div className="text-[11px] font-bold text-text-softer">Natija</div>
+              <div className="text-[11px] font-bold text-text-softer">{t('games.session.scoreLabel')}</div>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="text-[22px] font-extrabold text-text">{total}</div>
-              <div className="text-[11px] font-bold text-text-softer">Jami</div>
+              <div className="text-[11px] font-bold text-text-softer">{t('games.session.totalLabel')}</div>
             </div>
           </div>
         </div>
@@ -229,13 +232,13 @@ export function GameSessionScreen() {
             className="w-full py-[14px] rounded-[14px] font-extrabold text-[15px] text-white"
             style={{ background: meta.color }}
           >
-            🔄 Qayta o'ynash
+            {t('games.session.restartBtn')}
           </button>
           <button
             onClick={() => navigate('/app/battle')}
             className="w-full py-[14px] rounded-[14px] font-extrabold text-[15px] text-text bg-white border-2 border-border"
           >
-            ← O'yinlarga qaytish
+            {t('games.session.backToGamesBtn')}
           </button>
         </div>
       </div>
@@ -254,12 +257,12 @@ export function GameSessionScreen() {
         <button
           onClick={() => navigate('/app/battle')}
           className="w-9 h-9 rounded-[10px] bg-white border border-border flex items-center justify-center text-text-softer hover:text-text transition-colors flex-none"
-          aria-label="Orqaga"
+          aria-label={t('games.session.back')}
         >
           ←
         </button>
         <div className="flex-1 font-display font-extrabold text-[18px] text-text">
-          {meta.emoji} {meta.title}
+          {meta.emoji} {title}
         </div>
         {showHeader && (
           <div className="text-[13px] font-bold text-text-softer">

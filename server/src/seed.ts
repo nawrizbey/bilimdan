@@ -18,6 +18,8 @@ function loadContent<T>(file: string): T {
 
 interface UnitContent {
   title: string;
+  titleEn?: string;
+  titleUz?: string;
   order: number;
   emoji: string;
   // TASK.md D2 — real, verified textbook citation (extracted from the book's own
@@ -243,7 +245,9 @@ const DEMO_FULL_NAME = 'Ájiniyaz Dáwletov';
  * (SEED_REPLACE_CONTENT) or by checking the tables are empty. */
 async function writeUnitsAndWords() {
   for (const unit of UNITS) {
-    const createdUnit = await prisma.unit.create({ data: { title: unit.title, order: unit.order, emoji: unit.emoji } });
+    const createdUnit = await prisma.unit.create({
+      data: { title: unit.title, titleEn: unit.titleEn, titleUz: unit.titleUz, order: unit.order, emoji: unit.emoji },
+    });
     if (unit.words) {
       await prisma.word.createMany({
         data: unit.words.map((w, i) => ({

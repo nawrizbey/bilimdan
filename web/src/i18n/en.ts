@@ -509,6 +509,42 @@ export const en: DeepStringRecord<typeof kaa> = {
     common: {
       skip: 'Skip',
     },
+    // The Games hub card list + the shared session shell (unlike the 8
+    // per-game phase components above) used to have every title/desc/status
+    // string hardcoded in Uzbek regardless of the student's chosen UI
+    // language — see GamesHubScreen.tsx and GameSessionScreen.tsx.
+    hub: {
+      title: 'Games',
+      subtitle: 'Pick the game you like',
+      playCta: 'Play →',
+      games: {
+        live: { title: 'Live Battle', desc: 'A fast 3-question race against a real student' },
+        memory: { title: 'Memory Game', desc: 'Find the matching English–native pairs among the flipped cards' },
+        truefalse: { title: 'Quick Answer', desc: 'Is the translation right or wrong? Answer within 4 seconds' },
+        fillblank: { title: 'Fill the Blank', desc: 'Find the missing English word in the sentence' },
+        missing: { title: 'Find the Letter', desc: 'Fill in the 1–2 missing letters of the word' },
+        dictation: { title: 'Dictation', desc: 'Listen to the word and write it in English' },
+        sprint: { title: 'Memorize Fast', desc: 'The word shows for 2 seconds — memorize it, then type it' },
+        scramble: { title: 'Build the Sentence', desc: 'Put the scrambled sentence words in the right order' },
+        category: { title: 'Sorting', desc: 'Sort the words into two groups by vowel / consonant' },
+      },
+    },
+    session: {
+      unknownType: 'Unknown game type',
+      back: 'Back',
+      loading: 'Loading...',
+      pickLessonTitle: 'Choose a lesson first',
+      pickLessonDesc: 'Pick a lesson in Learn Words to play a game',
+      goToLessons: 'Go to lessons',
+      resultGreat: 'Amazing!',
+      resultGood: 'Good job!',
+      resultKeepGoing: 'Keep going!',
+      correctLabel: 'Correct',
+      scoreLabel: 'Score',
+      totalLabel: 'Total',
+      restartBtn: '🔄 Play again',
+      backToGamesBtn: '← Back to Games',
+    },
     categorySort: {
       badge: "Sorting",
       progress: "{{current}}/{{total}} sorted",

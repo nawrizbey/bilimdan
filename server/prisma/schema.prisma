@@ -148,11 +148,13 @@ model ClassMember {
 }
 
 model Unit {
-  id    Int    @id @default(autoincrement())
-  title String
-  order Int
-  emoji String
-  words Word[]
+  id      Int     @id @default(autoincrement())
+  title   String // Karakalpak — the canonical value and the fallback for the two below.
+  titleEn String? // English — nullable, same fallback-to-title convention as Word.uz/ru.
+  titleUz String? // Uzbek — nullable, same fallback-to-title convention as Word.uz/ru.
+  order   Int
+  emoji   String
+  words   Word[]
 }
 
 model Word {

@@ -1,6 +1,8 @@
 [
   {
     "title": "1-tema — Dúnya boylap",
+    "titleEn": "Unit 1 — Around the World",
+    "titleUz": "1-mavzu — Dunyo bo'ylab",
     "order": 1,
     "emoji": "🌍",
     "source": {
@@ -103,6 +105,8 @@
   },
   {
     "title": "2-tema — Shańaraq hám úy haywanları",
+    "titleEn": "Unit 2 — Family and Pets",
+    "titleUz": "2-mavzu — Oila va uy hayvonlari",
     "order": 2,
     "emoji": "👨‍👩‍👧‍👦",
     "source": {
@@ -205,6 +209,8 @@
   },
   {
     "title": "3-tema — Oyın maydanında",
+    "titleEn": "Unit 3 — On the Playground",
+    "titleUz": "3-mavzu — O'yin maydonida",
     "order": 3,
     "emoji": "🛝",
     "source": {
@@ -307,6 +313,8 @@
   },
   {
     "title": "4-tema — Okean astında",
+    "titleEn": "Unit 4 — Under the Ocean",
+    "titleUz": "4-mavzu — Okean ostida",
     "order": 4,
     "emoji": "🐠",
     "source": {
@@ -409,6 +417,8 @@
   },
   {
     "title": "5-tema — Elektron úskeneler",
+    "titleEn": "Unit 5 — Gadgets",
+    "titleUz": "5-mavzu — Elektron qurilmalar",
     "order": 5,
     "emoji": "📱",
     "source": {
@@ -511,6 +521,8 @@
   },
   {
     "title": "6-tema — Tábiyiy dúnya",
+    "titleEn": "Unit 6 — The Natural World",
+    "titleUz": "6-mavzu — Tabiiy dunyo",
     "order": 6,
     "emoji": "🏔️",
     "source": {
@@ -613,6 +625,8 @@
   },
   {
     "title": "7-tema — Úyde járdem beriw",
+    "titleEn": "Unit 7 — Helping at Home",
+    "titleUz": "7-mavzu — Uyda yordam berish",
     "order": 7,
     "emoji": "🧹",
     "source": {
@@ -715,6 +729,8 @@
   },
   {
     "title": "8-tema — Sezimler",
+    "titleEn": "Unit 8 — Feelings",
+    "titleUz": "8-mavzu — His-tuyg'ular",
     "order": 8,
     "emoji": "🎭",
     "source": {
@@ -817,6 +833,8 @@
   },
   {
     "title": "9-tema — Ashıq hawa sportı",
+    "titleEn": "Unit 9 — Outdoor Sports",
+    "titleUz": "9-mavzu — Ochiq havo sporti",
     "order": 9,
     "emoji": "🏕️",
     "source": {
@@ -919,6 +937,8 @@
   },
   {
     "title": "10-tema — Pasıllar hám hawa-rayı",
+    "titleEn": "Unit 10 — Seasons and Weather",
+    "titleUz": "10-mavzu — Fasllar va ob-havo",
     "order": 10,
     "emoji": "🌦️",
     "source": {
@@ -1012,6 +1032,8 @@
   },
   {
     "title": "11-tema — Kemping",
+    "titleEn": "Unit 11 — Camping",
+    "titleUz": "11-mavzu — Kemping",
     "order": 11,
     "emoji": "⛺",
     "source": {
@@ -1114,6 +1136,8 @@
   },
   {
     "title": "12-tema — Talant kórsetiw keshesi",
+    "titleEn": "Unit 12 — Talent Show",
+    "titleUz": "12-mavzu — Talantlar kechasi",
     "order": 12,
     "emoji": "🎤",
     "source": {
@@ -1216,6 +1240,8 @@
   },
   {
     "title": "13-tema — Xalıqaralıq taǵamlar",
+    "titleEn": "Unit 13 — International Food",
+    "titleUz": "13-mavzu — Xalqaro taomlar",
     "order": 13,
     "emoji": "🍽️",
     "source": {
@@ -1318,6 +1344,8 @@
   },
   {
     "title": "14-tema — Muzıka",
+    "titleEn": "Unit 14 — Music",
+    "titleUz": "14-mavzu — Musiqa",
     "order": 14,
     "emoji": "🎵",
     "source": {
@@ -1420,6 +1448,8 @@
   },
   {
     "title": "15-tema — Házir hám burın",
+    "titleEn": "Unit 15 — Now and Then",
+    "titleUz": "15-mavzu — Hozir va o'tmish",
     "order": 15,
     "emoji": "💻",
     "source": {
@@ -1522,6 +1552,8 @@
   },
   {
     "title": "16-tema — Qorshaǵan ortalıq",
+    "titleEn": "Unit 16 — The Environment",
+    "titleUz": "16-mavzu — Atrof-muhit",
     "order": 16,
     "emoji": "♻️",
     "source": {
@@ -1624,6 +1656,8 @@
   },
   {
     "title": "17-tema — Kosmos",
+    "titleEn": "Unit 17 — Space",
+    "titleUz": "17-mavzu — Kosmos",
     "order": 17,
     "emoji": "🚀",
     "source": {
@@ -1726,6 +1760,8 @@
   },
   {
     "title": "18-tema — Bayramlar",
+    "titleEn": "Unit 18 — Celebrations",
+    "titleUz": "18-mavzu — Bayramlar",
     "order": 18,
     "emoji": "🎉",
     "source": {

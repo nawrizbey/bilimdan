@@ -3,88 +3,22 @@ import { useTranslation } from 'react-i18next';
 
 interface GameCard {
   type: string;
-  title: string;
-  desc: string;
   emoji: string;
   color: string;
   bg: string;
-  badge?: string;
+  hasBadge?: boolean;
 }
 
 const GAMES: GameCard[] = [
-  {
-    type: 'live',
-    title: 'Janlı atıspa',
-    desc: 'Haqıyqıy oqıwshıǵa qarsı 3 soraw boyınsha tezkor jarıs',
-    emoji: '⚔️',
-    color: '#EC4899',
-    bg: '#FDF2F8',
-    badge: 'JANLI',
-  },
-  {
-    type: 'memory',
-    title: 'Xotira o\'yini',
-    desc: 'Yopıq kartalardan inglizcha–o\'zbekcha juptlerdi tap',
-    emoji: '🃏',
-    color: '#F59E0B',
-    bg: '#FFFBEB',
-  },
-  {
-    type: 'truefalse',
-    title: 'Tez javob',
-    desc: 'Tarjima to\'g\'rimi yoki noto\'g\'rimi? 4 sekund ichida javob ber',
-    emoji: '⚡',
-    color: '#22C55E',
-    bg: '#F0FDF4',
-  },
-  {
-    type: 'fillblank',
-    title: 'Bo\'sh joyni to\'ldir',
-    desc: 'Gapda tusib qolgan inglizcha so\'zni top',
-    emoji: '📝',
-    color: '#3B82F6',
-    bg: '#EFF6FF',
-  },
-  {
-    type: 'missing',
-    title: 'Harfni top',
-    desc: '1–2 harfi o\'chirilgan so\'zni to\'ldir',
-    emoji: '🔤',
-    color: '#EC4899',
-    bg: '#FDF2F8',
-  },
-  {
-    type: 'dictation',
-    title: 'Dıktant',
-    desc: 'So\'zni eshit, inglizcha yoz',
-    emoji: '🎧',
-    color: '#3B82F6',
-    bg: '#EFF6FF',
-  },
-  {
-    type: 'sprint',
-    title: 'Tez yod al',
-    desc: 'So\'z 2 sekund ko\'rinadi — yodlab, keyin yoz',
-    emoji: '⏱️',
-    color: '#8B5CF6',
-    bg: '#F3E8FF',
-  },
-  {
-    type: 'scramble',
-    title: 'Gap tuzish',
-    desc: 'Aralashtirilgan gap so\'zlarini to\'g\'ri tartibga sol',
-    emoji: '📋',
-    color: '#06B6D4',
-    bg: '#ECFEFF',
-  },
-  {
-    type: 'category',
-    title: 'Saralama',
-    desc: 'So\'zlarni unli / undosh harfga qarab ikki guruhga ajrat',
-    emoji: '🗂️',
-    color: '#F97316',
-    bg: '#FFF7ED',
-  },
+  { type: 'live', emoji: '⚔️', color: '#EC4899', bg: '#FDF2F8', hasBadge: true },
+  { type: 'memory', emoji: '🃏', color: '#F59E0B', bg: '#FFFBEB' },
+  { type: 'truefalse', emoji: '⚡', color: '#22C55E', bg: '#F0FDF4' },
+  { type: 'fillblank', emoji: '📝', color: '#3B82F6', bg: '#EFF6FF' },
+  { type: 'missing', emoji: '🔤', color: '#EC4899', bg: '#FDF2F8' },
+  { type: 'dictation', emoji: '🎧', color: '#3B82F6', bg: '#EFF6FF' },
+  { type: 'sprint', emoji: '⏱️', color: '#8B5CF6', bg: '#F3E8FF' },
+  { type: 'scramble', emoji: '📋', color: '#06B6D4', bg: '#ECFEFF' },
+  { type: 'category', emoji: '🗂️', color: '#F97316', bg: '#FFF7ED' },
 ];
 
 export function GamesHubScreen() {
@@ -106,7 +40,7 @@ export function GamesHubScreen() {
           🎮 {t('nav.battle')}
         </h2>
         <p className="text-[14px] font-bold text-text-softer">
-          O'zingizga yoqqan o'yin turini tanlang
+          {t('games.hub.subtitle')}
         </p>
       </div>
 
@@ -123,12 +57,12 @@ export function GamesHubScreen() {
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = '#E8EDF3'; }}
           >
             {/* Live badge */}
-            {game.badge && (
+            {game.hasBadge && (
               <span
                 className="absolute top-3 right-3 text-white text-[10px] font-extrabold py-[2px] px-[7px] rounded-[20px]"
                 style={{ background: game.color }}
               >
-                {game.badge}
+                {t('nav.liveBadge')}
               </span>
             )}
 
@@ -145,10 +79,10 @@ export function GamesHubScreen() {
               className="font-display font-extrabold text-[16px] mb-1"
               style={{ color: game.color }}
             >
-              {game.title}
+              {t(`games.hub.games.${game.type}.title`)}
             </div>
             <div className="text-[13px] font-bold text-text-softer leading-snug">
-              {game.desc}
+              {t(`games.hub.games.${game.type}.desc`)}
             </div>
 
             {/* Play button */}
@@ -156,7 +90,7 @@ export function GamesHubScreen() {
               className="mt-4 inline-flex items-center gap-1 text-[13px] font-extrabold"
               style={{ color: game.color }}
             >
-              O'ynash →
+              {t('games.hub.playCta')}
             </div>
           </button>
         ))}

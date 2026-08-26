@@ -12,6 +12,7 @@ import { recordBlockCompleted, recordCorrectAnswer, recordNewWordLearned } from 
 import { recordActivity } from '../lib/activity';
 import { recordSkillAnswer } from '../lib/skills';
 import { parseWordLang, resolveWordText, type WordLang } from '../lib/wordText';
+import { getUiLang, resolveUnitTitle, type UiLang } from '../lib/unitTitle';
 import {
   blockProgressMapKey,
   buildBlockQueue,
@@ -103,7 +104,7 @@ function toPublicItems(storedItems: StoredItem[], allWords: WordRow[], lang: Wor
   });
 }
 
-async function fetchUnitsStatus(userId: number) {
+async function fetchUnitsStatus(userId: number, uiLang: UiLang) {
   const units = await prisma.unit.findMany({
     orderBy: { order: 'asc' },
     include: { words: { select: { id: true }, orderBy: { order: 'asc' } } },
@@ -130,7 +131,7 @@ async function fetchUnitsStatus(userId: number) {
 
   const unitInputs: UnitInput[] = units.map((u) => ({
     id: u.id,
-    title: u.title,
+    title: resolveUnitTitle(u, uiLang),
     emoji: u.emoji,
     order: u.order,
     wordIds: u.words.map((w) => w.id),
@@ -141,7 +142,8 @@ async function fetchUnitsStatus(userId: number) {
 
 learnRouter.get('/path', requireAuth, async (req, res, next) => {
   try {
-    const { statuses } = await fetchUnitsStatus(req.userId!);
+    const uiLang = await getUiLang(req.userId!);
+    const { statuses } = await fetchUnitsStatus(req.userId!, uiLang);
     const dueCount = await prisma.userWordProgress.count({
       where: { userId: req.userId!, level: { gte: 1 }, due: { lte: new Date() } },
     });
@@ -181,6 +183,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
     // sends this yet (B1 wires up the switcher); it defaults to `kaa`, today's
     // only behavior.
     const lang = parseWordLang(req.query.lang);
+    const uiLang = await getUiLang(userId);
     const { type } = req.body ?? {};
     if (type !== 'lesson' && type !== 'review' && type !== 'hard') throw badRequest("Sessiya túri qáte");
 
@@ -198,7 +201,7 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
       if (!unitId || !Number.isInteger(lessonIndex) || lessonIndex < 0) throw badRequest("Sabaq kórsetilmegen");
       if (!isBlockKey(block)) throw badRequest('Blok kórsetilmegen');
 
-      const { statuses } = await fetchUnitsStatus(userId);
+      const { statuses } = await fetchUnitsStatus(userId, uiLang);
       const unitStatus = statuses.find((u) => u.id === unitId);
       if (!unitStatus) throw notFound('Tema tabılmadı', 'UNIT_NOT_FOUND');
       if (!isBlockStartable(unitStatus, lessonIndex, block)) throw badRequest('Bul blok ele qulıplanǵan', 'BLOCK_LOCKED');
@@ -520,6 +523,7 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
 learnRouter.get('/session-active', requireAuth, async (req, res, next) => {
   try {
     const lang = parseWordLang(req.query.lang);
+    const uiLang = await getUiLang(req.userId!);
     const session = await prisma.learnSession.findFirst({
       where: { userId: req.userId!, completedAt: null },
       orderBy: { startedAt: 'desc' },
@@ -531,9 +535,10 @@ learnRouter.get('/session-active', requireAuth, async (req, res, next) => {
 
     const storedItems = session.items as unknown as StoredItem[];
     const allWords = await prisma.word.findMany();
-    const unit = session.unitId
-      ? await prisma.unit.findUnique({ where: { id: session.unitId }, select: { id: true, title: true, emoji: true } })
+    const unitRow = session.unitId
+      ? await prisma.unit.findUnique({ where: { id: session.unitId }, select: { id: true, title: true, titleEn: true, titleUz: true, emoji: true } })
       : null;
+    const unit = unitRow ? { id: unitRow.id, title: resolveUnitTitle(unitRow, uiLang), emoji: unitRow.emoji } : null;
 
     res.json({
       sessionId: session.id,

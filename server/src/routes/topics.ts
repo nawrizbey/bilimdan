@@ -7,6 +7,7 @@ import { recordActivity, ACTIVE_MS_PER_EVENT_CAP } from '../lib/activity';
 import { recordSkillAnswer } from '../lib/skills';
 import { serializeUser } from '../lib/serialize';
 import { badRequest, notFound } from '../lib/errors';
+import { getUiLang, isUiLang, resolveUnitTitle } from '../lib/unitTitle';
 import {
   findExercise,
   findTopic,
@@ -48,7 +49,8 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
     // grade's topic (a student working ahead, a teacher checking next year's
     // content, the grade-6 demo account) still works. Only what's *listed*
     // here changed.
-    const user = await prisma.user.findUnique({ where: { id: userId }, select: { grade: true } });
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { grade: true, uiLang: true } });
+    const uiLang = isUiLang(user?.uiLang) ? user!.uiLang : 'en';
     const topics = allTopics().filter((t) => t.grade === user?.grade);
     if (topics.length === 0) {
       res.json({ topics: [] });
@@ -60,7 +62,7 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
     // in both modules at once.
     const units = await prisma.unit.findMany({
       where: { order: { in: topics.map((t) => t.unit) } },
-      select: { order: true, title: true, emoji: true },
+      select: { order: true, title: true, titleEn: true, titleUz: true, emoji: true },
     });
     const unitByOrder = new Map(units.map((u) => [u.order, u]));
 
@@ -76,7 +78,7 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
         return {
           unit: t.unit,
           grade: t.grade,
-          title: unit?.title ?? t.title,
+          title: unit ? resolveUnitTitle(unit, uiLang) : t.title,
           emoji: unit?.emoji ?? '📘',
           exerciseCount: t.exercises.length,
           correctCount: progress?.correctCount ?? 0,
@@ -93,15 +95,16 @@ topicsRouter.get('/', requireAuth, async (req, res, next) => {
 topicsRouter.get('/:unit', requireAuth, async (req, res, next) => {
   try {
     const topic = await resolveTopic(req.params.unit);
+    const uiLang = await getUiLang(req.userId!);
 
     const unit = await prisma.unit.findFirst({
       where: { order: topic.unit },
-      select: { title: true, emoji: true },
+      select: { title: true, titleEn: true, titleUz: true, emoji: true },
     });
 
     res.json({
       unit: topic.unit,
-      title: unit?.title ?? topic.title,
+      title: unit ? resolveUnitTitle(unit, uiLang) : topic.title,
       emoji: unit?.emoji ?? '📘',
       grammar: topic.grammar,
       sayIt: topic.sayIt,
