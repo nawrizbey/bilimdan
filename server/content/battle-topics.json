@@ -1,0 +1,82 @@
+[
+  {
+    "key": "animals",
+    "title": "Haywanlar",
+    "titleEn": "Animals",
+    "titleUz": "Hayvonlar",
+    "emoji": "🐾",
+    "words": ["dog", "cat", "cow", "horse", "sheep", "goat", "pig", "rabbit", "lion", "tiger", "elephant", "monkey"]
+  },
+  {
+    "key": "body_parts",
+    "title": "Adam músheleri",
+    "titleEn": "Body Parts",
+    "titleUz": "Tana a'zolari",
+    "emoji": "🧍",
+    "words": ["head", "hair", "eye", "ear", "nose", "mouth", "tooth", "neck", "arm", "hand", "leg", "foot"]
+  },
+  {
+    "key": "vegetables",
+    "title": "Paliz eginleri",
+    "titleEn": "Vegetables",
+    "titleUz": "Poliz ekinlari",
+    "emoji": "🥕",
+    "words": ["potato", "tomato", "onion", "carrot", "cabbage", "cucumber", "pepper", "garlic", "pumpkin", "beet", "radish", "corn"]
+  },
+  {
+    "key": "fruits",
+    "title": "Miyweler",
+    "titleEn": "Fruits",
+    "titleUz": "Mevalar",
+    "emoji": "🍎",
+    "words": ["apple", "banana", "orange", "grape", "lemon", "pear", "peach", "plum", "watermelon", "melon", "cherry", "apricot"]
+  },
+  {
+    "key": "colors",
+    "title": "Reńler",
+    "titleEn": "Colors",
+    "titleUz": "Ranglar",
+    "emoji": "🎨",
+    "words": ["red", "blue", "green", "yellow", "black", "white", "orange", "purple", "pink", "brown", "gray", "gold"]
+  },
+  {
+    "key": "clothes",
+    "title": "Kiyim-keshekler",
+    "titleEn": "Clothes",
+    "titleUz": "Kiyimlar",
+    "emoji": "👕",
+    "words": ["shirt", "dress", "skirt", "trousers", "jacket", "coat", "hat", "sock", "shoe", "glove", "scarf", "belt"]
+  },
+  {
+    "key": "furniture",
+    "title": "Úy jıhazları",
+    "titleEn": "Furniture",
+    "titleUz": "Mebel",
+    "emoji": "🛋️",
+    "words": ["table", "chair", "bed", "sofa", "shelf", "wardrobe", "mirror", "lamp", "desk", "cupboard", "stool", "bench"]
+  },
+  {
+    "key": "vehicles",
+    "title": "Kólik túrleri",
+    "titleEn": "Vehicles",
+    "titleUz": "Transport turlari",
+    "emoji": "🚗",
+    "words": ["car", "bus", "train", "bike", "plane", "ship", "truck", "taxi", "tram", "boat", "motorcycle", "scooter"]
+  },
+  {
+    "key": "school_supplies",
+    "title": "Mektep buyımları",
+    "titleEn": "School Supplies",
+    "titleUz": "Maktab buyumlari",
+    "emoji": "🎒",
+    "words": ["pen", "pencil", "book", "bag", "ruler", "eraser", "notebook", "scissors", "glue", "marker", "folder", "backpack"]
+  },
+  {
+    "key": "kitchen_items",
+    "title": "Asxana buyımları",
+    "titleEn": "Kitchen Items",
+    "titleUz": "Oshxona buyumlari",
+    "emoji": "🍽️",
+    "words": ["plate", "cup", "spoon", "fork", "knife", "bowl", "pot", "pan", "kettle", "glass", "jug", "tray"]
+  }
+]

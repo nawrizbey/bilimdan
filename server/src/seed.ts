@@ -33,6 +33,14 @@ interface McqQuestion {
   options: string[];
   correctIndex: number;
 }
+interface BattleTopicContent {
+  key: string;
+  title: string;
+  titleEn?: string;
+  titleUz?: string;
+  emoji: string;
+  words: string[];
+}
 
 // Region/district/school names are official place/institution names — left
 // unchanged rather than guessed at in Karakalpak, per the same reasoning as the
@@ -230,6 +238,8 @@ const UNITS = loadContent<UnitContent[]>('units.json');
 const BATTLE_QUESTIONS_KAA = loadContent<McqQuestion[]>('battle.json');
 const BATTLE_QUESTIONS_UZ = loadContent<McqQuestion[]>('battle-uz.json');
 
+const BATTLE_TOPICS = loadContent<BattleTopicContent[]>('battle-topics.json');
+
 const BADGES: { key: string; title: string; desc: string; emoji: string; criteriaType: 'STREAK_GTE' | 'WORDS_KNOWN_GTE' | 'BATTLE_WINS_GTE' | 'SPEAK_ATTEMPTS_GTE'; criteriaValue: number }[] = [
   { key: 'olovli_start', title: 'Otlı baslaw', desc: '7 kún izbe-iz', emoji: '🔥', criteriaType: 'STREAK_GTE', criteriaValue: 7 },
   { key: '100_soz', title: '100 sóz', desc: '100 sóz úyrenildi', emoji: '📚', criteriaType: 'WORDS_KNOWN_GTE', criteriaValue: 100 },
@@ -363,6 +373,18 @@ async function main() {
       ...BATTLE_QUESTIONS_UZ.map((q, i) => ({ ...q, order: i, lang: 'uz' })),
     ],
   });
+
+  // Upserted by `key` (not delete+recreate like the battle questions above) —
+  // BattleMatch.topicId is a real FK into this table, so re-seeding must not
+  // reassign an existing row's id out from under a completed match's history.
+  console.log('Seeding battle topics...');
+  for (const topic of BATTLE_TOPICS) {
+    await prisma.battleTopic.upsert({
+      where: { key: topic.key },
+      update: { title: topic.title, titleEn: topic.titleEn, titleUz: topic.titleUz, emoji: topic.emoji, words: topic.words },
+      create: topic,
+    });
+  }
 
   console.log('Seeding badges...');
   for (const badge of BADGES) {

@@ -8,10 +8,10 @@ import { recordActivity } from '../lib/activity';
 
 const ROUND_SECONDS = 60;
 const MATCH_START_DELAY_MS = 3000;
-// A unit needs at least this many distinct words to make a 60s word-race
-// interesting — a 2-3 word unit would be exhausted by both players in
+// A topic needs at least this many distinct words to make a 60s word-race
+// interesting — a 2-3 word topic would be exhausted by both players in
 // seconds and just sit there idle for the rest of the round.
-const MIN_WORDS_PER_UNIT = 4;
+const MIN_WORDS_PER_TOPIC = 4;
 // Credited once at match end, same cadence as ACTIVE_MS_PER_EVENT_CAP below —
 // one played round is one real minute of study, not a per-word fabrication.
 const ROUND_MINUTES = 1;
@@ -26,7 +26,7 @@ const BOT_WORD_INTERVAL_MIN_MS = 2500;
 const BOT_WORD_INTERVAL_MAX_MS = 4500;
 // The bot only ever attempts a fraction of the topic's words (and one at a
 // time, on a human-ish delay) so it stays beatable by a student who actually
-// knows the unit, instead of instantly listing every valid word.
+// knows the topic, instead of instantly listing every valid word.
 const BOT_MAX_WORD_FRACTION = 0.65;
 const AUTH_TIMEOUT_MS = 5_000;
 const ROOM_TTL_MS = 10 * 60 * 1000;
@@ -60,8 +60,8 @@ interface TopicInfo {
 
 interface ActiveMatch {
   id: number;
-  unit: TopicInfo;
-  validWords: Set<string>; // normalized (trim+lowercase) English words for the unit
+  topic: TopicInfo;
+  validWords: Set<string>; // normalized (trim+lowercase) English words for the topic
   totalWords: number;
   players: [Connection, Connection];
   scores: Record<number, number>;
@@ -147,20 +147,22 @@ async function loadPlayerInfo(userId: number): Promise<PlayerInfo> {
   return { userId, name: first, initial: first.charAt(0).toUpperCase() };
 }
 
-/** Picks one random Unit (topic) with enough words to race over, and returns
- * its normalized (trim+lowercase) English word list. The content bank is
- * small, so it's cheaper to read every unit's word count in one query and
- * pick in-process than to fight Postgres for a random row with a subquery. */
-async function drawTopic(): Promise<{ unit: TopicInfo; words: string[] } | null> {
-  const units = await prisma.unit.findMany({
-    select: { id: true, title: true, titleEn: true, titleUz: true, emoji: true, words: { select: { en: true } } },
+/** Picks one random BattleTopic (a simple everyday category — Animals,
+ * Colors, Fruits, ... — deliberately separate from the grade-curriculum
+ * Units) with enough words to race over, and returns its normalized
+ * (trim+lowercase) English word list. The content bank is small, so it's
+ * cheaper to read every topic's word list in one query and pick in-process
+ * than to fight Postgres for a random row with a subquery. */
+async function drawTopic(): Promise<{ topic: TopicInfo; words: string[] } | null> {
+  const topics = await prisma.battleTopic.findMany({
+    select: { id: true, title: true, titleEn: true, titleUz: true, emoji: true, words: true },
   });
-  const eligible = units.filter((u) => u.words.length >= MIN_WORDS_PER_UNIT);
+  const eligible = topics.filter((t) => t.words.length >= MIN_WORDS_PER_TOPIC);
   if (eligible.length === 0) return null;
-  const unit = eligible[Math.floor(Math.random() * eligible.length)];
-  const words = Array.from(new Set(unit.words.map((w) => w.en.trim().toLowerCase()).filter(Boolean)));
+  const picked = eligible[Math.floor(Math.random() * eligible.length)];
+  const words = Array.from(new Set(picked.words.map((w) => w.trim().toLowerCase()).filter(Boolean)));
   return {
-    unit: { id: unit.id, title: unit.title, titleEn: unit.titleEn, titleUz: unit.titleUz, emoji: unit.emoji },
+    topic: { id: picked.id, title: picked.title, titleEn: picked.titleEn, titleUz: picked.titleUz, emoji: picked.emoji },
     words,
   };
 }
@@ -169,12 +171,12 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
   clearBotFallback(p1.userId);
   clearBotFallback(p2.userId);
 
-  const topic = await drawTopic();
-  if (!topic) {
-    // No unit has enough words seeded. Every later step assumes a topic
+  const drawn = await drawTopic();
+  if (!drawn) {
+    // No topic has enough words seeded. Every later step assumes a topic
     // exists — refuse the match instead of dereferencing one, and release
     // both players so they aren't left stuck in `pairingInProgress` forever.
-    console.error(`Battle requested but no unit has >= ${MIN_WORDS_PER_UNIT} words — refusing to start a match.`);
+    console.error(`Battle requested but no topic has >= ${MIN_WORDS_PER_TOPIC} words — refusing to start a match.`);
     for (const p of [p1, p2]) {
       pairingInProgress.delete(p.userId);
       send(p, { type: 'error', code: 'NO_BATTLE_CONTENT', message: 'Atıspa mazmunı tabılmadı' });
@@ -188,15 +190,15 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
       player2Id: p2.isBot ? null : p2.userId,
       isBot: !!p2.isBot,
       status: 'active',
-      unitId: topic.unit.id,
+      topicId: drawn.topic.id,
     },
   });
 
   const match: ActiveMatch = {
     id: dbMatch.id,
-    unit: topic.unit,
-    validWords: new Set(topic.words),
-    totalWords: topic.words.length,
+    topic: drawn.topic,
+    validWords: new Set(drawn.words),
+    totalWords: drawn.words.length,
     players: [p1, p2],
     scores: { [p1.userId]: 0, [p2.userId]: 0 },
     foundWords: { [p1.userId]: new Set(), [p2.userId]: new Set() },
@@ -293,7 +295,7 @@ function startRound(match: ActiveMatch) {
     const opponent = opponentOf(match, p.userId);
     send(p, {
       type: 'round:start',
-      unit: match.unit,
+      topic: match.topic,
       totalWords: match.totalWords,
       deadline: match.deadline,
       yourWords: Array.from(match.foundWords[p.userId]),
@@ -366,7 +368,7 @@ async function endMatch(match: ActiveMatch, abandonedBy?: number) {
       finalScores: { yours: match.scores[p.userId], opponent: match.scores[opponent.userId] },
       xpAwarded,
       user,
-      unit: match.unit,
+      topic: match.topic,
       yourWords: Array.from(match.foundWords[p.userId]).sort(),
       oppWords: Array.from(match.foundWords[opponent.userId]).sort(),
       allWords,
@@ -536,7 +538,7 @@ function tryResume(conn: Connection): boolean {
   if (match.deadline > 0) {
     send(conn, {
       type: 'round:start',
-      unit: match.unit,
+      topic: match.topic,
       totalWords: match.totalWords,
       deadline: match.deadline,
       yourWords: Array.from(match.foundWords[conn.userId]),

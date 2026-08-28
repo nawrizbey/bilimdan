@@ -515,7 +515,7 @@ export type BattleServerMessage =
   | { type: 'match:found'; matchId: number; opponent: BattleOpponent; startsInMs: number; yourScore: number; oppScore: number }
   | {
       type: 'round:start';
-      unit: BattleTopic;
+      topic: BattleTopic;
       totalWords: number;
       deadline: number;
       yourWords: string[];
@@ -530,7 +530,7 @@ export type BattleServerMessage =
       finalScores: { yours: number; opponent: number };
       xpAwarded: number;
       user: ApiUser;
-      unit: BattleTopic;
+      topic: BattleTopic;
       yourWords: string[];
       oppWords: string[];
       allWords: string[];

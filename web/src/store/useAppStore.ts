@@ -803,7 +803,7 @@ export const useAppStore = create<AppState>((set, get) => {
       case 'round:start':
         set({
           battleStatus: 'playing',
-          battleTopic: msg.unit,
+          battleTopic: msg.topic,
           battleTotalWords: msg.totalWords,
           battleDeadline: msg.deadline,
           battleYourWords: msg.yourWords,
@@ -829,7 +829,7 @@ export const useAppStore = create<AppState>((set, get) => {
           battleMyScore: msg.finalScores.yours,
           battleOppScore: msg.finalScores.opponent,
           battleXpAwarded: msg.xpAwarded,
-          battleTopic: msg.unit,
+          battleTopic: msg.topic,
           battleYourWords: msg.yourWords,
           battleOppWords: msg.oppWords,
           battleAllWords: msg.allWords,

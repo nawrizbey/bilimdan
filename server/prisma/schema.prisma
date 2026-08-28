@@ -155,6 +155,23 @@ model Unit {
   order   Int
   emoji   String
   words   Word[]
+}
+
+// Live Battle's word-race topics (server/content/battle-topics.json) — simple,
+// everyday categories (Animals, Colors, Fruits, ...) picked deliberately
+// separate from the grade-curriculum Units above: a battle round wants a
+// topic anyone can rattle off words for in 60 seconds, not a vocabulary unit
+// a student may not have reached yet. `key` is the stable identity seed.ts
+// upserts on, so re-seeding never reassigns a BattleMatch's topicId to a
+// different category.
+model BattleTopic {
+  id            Int           @id @default(autoincrement())
+  key           String        @unique
+  title         String // Karakalpak — same fallback convention as Unit.title.
+  titleEn       String?
+  titleUz       String?
+  emoji         String
+  words         String[] // English words a player's typed word is checked against.
   battleMatches BattleMatch[]
 }
 
@@ -378,8 +395,8 @@ enum BattleMatchStatus {
 }
 
 // Live Battle (see server/src/ws/battle.ts) — two players race to type as
-// many valid English words from a shared, randomly-picked Unit as they can
-// within one 60s round. `unitId` is nullable rather than backfilled for
+// many valid English words from a shared, randomly-picked BattleTopic as they
+// can within one 60s round. `topicId` is nullable rather than backfilled for
 // matches played under the old MCQ-trivia format, which had no topic concept.
 model BattleMatch {
   id           Int               @id @default(autoincrement())
@@ -390,11 +407,11 @@ model BattleMatch {
   player1Score Int               @default(0)
   player2Score Int               @default(0)
   winnerId     Int?
-  unitId       Int?
+  topicId      Int?
   startedAt    DateTime          @default(now())
   endedAt      DateTime?
 
-  player1 User  @relation("Player1", fields: [player1Id], references: [id])
-  player2 User? @relation("Player2", fields: [player2Id], references: [id])
-  unit    Unit? @relation(fields: [unitId], references: [id])
+  player1 User         @relation("Player1", fields: [player1Id], references: [id])
+  player2 User?        @relation("Player2", fields: [player2Id], references: [id])
+  topic   BattleTopic? @relation(fields: [topicId], references: [id])
 }
