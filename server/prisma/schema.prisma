@@ -155,6 +155,7 @@ model Unit {
   order   Int
   emoji   String
   words   Word[]
+  battleMatches BattleMatch[]
 }
 
 model Word {
@@ -376,6 +377,10 @@ enum BattleMatchStatus {
   abandoned
 }
 
+// Live Battle (see server/src/ws/battle.ts) — two players race to type as
+// many valid English words from a shared, randomly-picked Unit as they can
+// within one 60s round. `unitId` is nullable rather than backfilled for
+// matches played under the old MCQ-trivia format, which had no topic concept.
 model BattleMatch {
   id           Int               @id @default(autoincrement())
   player1Id    Int
@@ -385,10 +390,11 @@ model BattleMatch {
   player1Score Int               @default(0)
   player2Score Int               @default(0)
   winnerId     Int?
-  questionIds  Int[]
+  unitId       Int?
   startedAt    DateTime          @default(now())
   endedAt      DateTime?
 
   player1 User  @relation("Player1", fields: [player1Id], references: [id])
   player2 User? @relation("Player2", fields: [player2Id], references: [id])
+  unit    Unit? @relation(fields: [unitId], references: [id])
 }

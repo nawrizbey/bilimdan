@@ -6,11 +6,15 @@ import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
 
-const QUESTIONS_PER_MATCH = 3;
-const QUESTION_SECONDS = 10;
+const ROUND_SECONDS = 60;
 const MATCH_START_DELAY_MS = 3000;
-const REVEAL_DELAY_MS = 1500;
-const QUESTION_MINUTES = 1;
+// A unit needs at least this many distinct words to make a 60s word-race
+// interesting — a 2-3 word unit would be exhausted by both players in
+// seconds and just sit there idle for the rest of the round.
+const MIN_WORDS_PER_UNIT = 4;
+// Credited once at match end, same cadence as ACTIVE_MS_PER_EVENT_CAP below —
+// one played round is one real minute of study, not a per-word fabrication.
+const ROUND_MINUTES = 1;
 const BATTLE_WIN_XP = 40;
 const BATTLE_DRAW_XP = 15;
 const BATTLE_LOSS_XP = 5;
@@ -18,7 +22,12 @@ const RECONNECT_GRACE_MS = 18_000;
 const HEARTBEAT_MS = 20_000;
 const BOT_MATCH_DELAY_MS = 8_000;
 const BOT_USER_ID = -1;
-const BOT_CORRECT_PROBABILITY = 0.55;
+const BOT_WORD_INTERVAL_MIN_MS = 2500;
+const BOT_WORD_INTERVAL_MAX_MS = 4500;
+// The bot only ever attempts a fraction of the topic's words (and one at a
+// time, on a human-ish delay) so it stays beatable by a student who actually
+// knows the unit, instead of instantly listing every valid word.
+const BOT_MAX_WORD_FRACTION = 0.65;
 const AUTH_TIMEOUT_MS = 5_000;
 const ROOM_TTL_MS = 10 * 60 * 1000;
 const ROOM_CODE_LENGTH = 4;
@@ -41,23 +50,25 @@ interface Connection extends PlayerInfo {
 
 const BOT_CONNECTION: Connection = { userId: BOT_USER_ID, name: 'Jasur', initial: 'J', ws: null, alive: true, isBot: true };
 
-interface BattleQuestionRow {
+interface TopicInfo {
   id: number;
-  question: string;
-  options: string[];
-  correctIndex: number;
+  title: string;
+  titleEn: string | null;
+  titleUz: string | null;
+  emoji: string;
 }
 
 interface ActiveMatch {
   id: number;
-  questions: BattleQuestionRow[];
-  qIndex: number;
+  unit: TopicInfo;
+  validWords: Set<string>; // normalized (trim+lowercase) English words for the unit
+  totalWords: number;
   players: [Connection, Connection];
   scores: Record<number, number>;
-  answered: Record<number, number | undefined>; // questionId not needed; reset per question
-  revealed: boolean; // true once revealQuestion has scored+sent this question — guards against a late answer arriving during the reveal delay from re-triggering it
-  questionTimer: ReturnType<typeof setTimeout> | null;
-  revealTimer: ReturnType<typeof setTimeout> | null;
+  foundWords: Record<number, Set<string>>; // normalized words already credited per player
+  deadline: number; // epoch ms; 0 until the round actually starts
+  roundTimer: ReturnType<typeof setTimeout> | null;
+  botTimers: ReturnType<typeof setTimeout>[];
   forfeitTimers: Record<number, ReturnType<typeof setTimeout> | undefined>;
   ended: boolean;
   isPrivate: boolean;
@@ -136,46 +147,37 @@ async function loadPlayerInfo(userId: number): Promise<PlayerInfo> {
   return { userId, name: first, initial: first.charAt(0).toUpperCase() };
 }
 
-/** Draws a fresh random set of questions for one match.
- *
- * Ordering by `order` and taking the first N — which this used to do — served
- * every match ever played the same three questions out of a 60-question bank:
- * memorising three answers beat learning anything, and 57 authored questions
- * were dead content.
- *
- * The bank is small and fully static, so it's cheaper to read it whole and
- * shuffle in-process than to make Postgres do a random ordering. */
-async function drawQuestions(): Promise<BattleQuestionRow[]> {
-  // TASK.md B2 added a `lang` column (kaa/uz) to this table. The WebSocket
-  // protocol has no per-connection language preference yet (that's B1's
-  // job), so this stays hardcoded to 'kaa' — the only language that existed
-  // before B2, and today's exact behavior.
-  const pool = await prisma.battleQuestion.findMany({
-    where: { lang: 'kaa' },
-    select: { id: true, question: true, options: true, correctIndex: true },
+/** Picks one random Unit (topic) with enough words to race over, and returns
+ * its normalized (trim+lowercase) English word list. The content bank is
+ * small, so it's cheaper to read every unit's word count in one query and
+ * pick in-process than to fight Postgres for a random row with a subquery. */
+async function drawTopic(): Promise<{ unit: TopicInfo; words: string[] } | null> {
+  const units = await prisma.unit.findMany({
+    select: { id: true, title: true, titleEn: true, titleUz: true, emoji: true, words: { select: { en: true } } },
   });
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, QUESTIONS_PER_MATCH);
+  const eligible = units.filter((u) => u.words.length >= MIN_WORDS_PER_UNIT);
+  if (eligible.length === 0) return null;
+  const unit = eligible[Math.floor(Math.random() * eligible.length)];
+  const words = Array.from(new Set(unit.words.map((w) => w.en.trim().toLowerCase()).filter(Boolean)));
+  return {
+    unit: { id: unit.id, title: unit.title, titleEn: unit.titleEn, titleUz: unit.titleUz, emoji: unit.emoji },
+    words,
+  };
 }
 
 async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
   clearBotFallback(p1.userId);
   clearBotFallback(p2.userId);
 
-  const questions = await drawQuestions();
-  if (questions.length === 0) {
-    // No battle content seeded. Every later step assumes at least one
-    // question — startQuestion would dereference `undefined` inside a bare
-    // setTimeout callback, which is an uncaught exception and takes the whole
-    // API process down with it. Refuse the match instead, and release both
-    // players so they aren't left stuck in `pairingInProgress` forever.
-    console.error('Battle requested but no questions exist for lang=kaa — refusing to start a match.');
+  const topic = await drawTopic();
+  if (!topic) {
+    // No unit has enough words seeded. Every later step assumes a topic
+    // exists — refuse the match instead of dereferencing one, and release
+    // both players so they aren't left stuck in `pairingInProgress` forever.
+    console.error(`Battle requested but no unit has >= ${MIN_WORDS_PER_UNIT} words — refusing to start a match.`);
     for (const p of [p1, p2]) {
       pairingInProgress.delete(p.userId);
-      send(p, { type: 'error', code: 'NO_BATTLE_CONTENT', message: 'Atıspa sorawları tabılmadı' });
+      send(p, { type: 'error', code: 'NO_BATTLE_CONTENT', message: 'Atıspa mazmunı tabılmadı' });
     }
     return;
   }
@@ -186,20 +188,21 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
       player2Id: p2.isBot ? null : p2.userId,
       isBot: !!p2.isBot,
       status: 'active',
-      questionIds: questions.map((q) => q.id),
+      unitId: topic.unit.id,
     },
   });
 
   const match: ActiveMatch = {
     id: dbMatch.id,
-    questions,
-    qIndex: 0,
+    unit: topic.unit,
+    validWords: new Set(topic.words),
+    totalWords: topic.words.length,
     players: [p1, p2],
     scores: { [p1.userId]: 0, [p2.userId]: 0 },
-    answered: {},
-    revealed: false,
-    questionTimer: null,
-    revealTimer: null,
+    foundWords: { [p1.userId]: new Set(), [p2.userId]: new Set() },
+    deadline: 0,
+    roundTimer: null,
+    botTimers: [],
     forfeitTimers: {},
     ended: false,
     isPrivate,
@@ -215,19 +218,19 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
     matchId: match.id,
     opponent: { name: p2.name, initial: p2.initial },
     startsInMs: MATCH_START_DELAY_MS,
-    yourScore: match.scores[p1.userId],
-    oppScore: match.scores[p2.userId],
+    yourScore: 0,
+    oppScore: 0,
   });
   send(p2, {
     type: 'match:found',
     matchId: match.id,
     opponent: { name: p1.name, initial: p1.initial },
     startsInMs: MATCH_START_DELAY_MS,
-    yourScore: match.scores[p2.userId],
-    oppScore: match.scores[p1.userId],
+    yourScore: 0,
+    oppScore: 0,
   });
 
-  setTimeout(() => startQuestion(match), MATCH_START_DELAY_MS);
+  setTimeout(() => startRound(match), MATCH_START_DELAY_MS);
 }
 
 /** Fire-and-forget wrapper for startMatch. Both players are added to
@@ -246,106 +249,69 @@ function beginMatch(p1: Connection, p2: Connection, isPrivate = false) {
   });
 }
 
-function startQuestion(match: ActiveMatch) {
-  if (match.ended) return;
-  match.answered = {};
-  match.revealed = false;
-  const qIndexAtStart = match.qIndex;
-  const q = match.questions[match.qIndex];
-  // Every caller is a bare setTimeout callback, so a missing question here
-  // would throw uncaught and kill the process rather than fail this one
-  // match. End the match instead — startMatch already refuses to create one
-  // with an empty bank, so this is the belt to that braces.
-  if (!q) {
-    console.error(`Battle match ${match.id}: no question at index ${match.qIndex} — ending match.`);
-    void endMatch(match);
-    return;
+function creditWord(match: ActiveMatch, userId: number, word: string) {
+  match.foundWords[userId].add(word);
+  match.scores[userId] += 1;
+}
+
+/** Has the bot "discover" a random subset of the topic's words at
+ * human-paced, randomized intervals over the course of the round — never all
+ * at once, and never the full list, so a student who knows the topic can
+ * still win. */
+function scheduleBotWords(match: ActiveMatch) {
+  const bot = match.players.find((p) => p.isBot);
+  if (!bot) return;
+
+  const pool = Array.from(match.validWords);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  const deadline = Date.now() + QUESTION_SECONDS * 1000;
+  const attemptCount = Math.max(1, Math.round(pool.length * BOT_MAX_WORD_FRACTION));
+  const words = pool.slice(0, attemptCount);
+
+  const submitNext = (index: number) => {
+    if (match.ended || index >= words.length) return;
+    const delay = BOT_WORD_INTERVAL_MIN_MS + Math.random() * (BOT_WORD_INTERVAL_MAX_MS - BOT_WORD_INTERVAL_MIN_MS);
+    const timer = setTimeout(() => {
+      if (match.ended) return;
+      creditWord(match, bot.userId, words[index]);
+      const opponent = opponentOf(match, bot.userId);
+      send(opponent, { type: 'opp:progress', oppScore: match.scores[bot.userId] });
+      submitNext(index + 1);
+    }, delay);
+    match.botTimers.push(timer);
+  };
+  submitNext(0);
+}
+
+function startRound(match: ActiveMatch) {
+  if (match.ended) return;
+  match.deadline = Date.now() + ROUND_SECONDS * 1000;
 
   for (const p of match.players) {
+    const opponent = opponentOf(match, p.userId);
     send(p, {
-      type: 'question:start',
-      qIndex: match.qIndex,
-      question: { id: q.id, question: q.question, options: q.options },
-      deadline,
+      type: 'round:start',
+      unit: match.unit,
+      totalWords: match.totalWords,
+      deadline: match.deadline,
+      yourWords: Array.from(match.foundWords[p.userId]),
+      yourScore: match.scores[p.userId],
+      oppScore: match.scores[opponent.userId],
     });
   }
 
-  const bot = match.players.find((p) => p.isBot);
-  if (bot) {
-    const thinkMs = 1500 + Math.random() * 6000;
-    setTimeout(() => {
-      if (match.ended || match.qIndex !== qIndexAtStart || match.answered[bot.userId] !== undefined) return;
-      const correct = Math.random() < BOT_CORRECT_PROBABILITY;
-      const choice = correct ? q.correctIndex : (q.correctIndex + 1 + Math.floor(Math.random() * (q.options.length - 1))) % q.options.length;
-      match.answered[bot.userId] = choice;
-      const [p1, p2] = match.players;
-      if (match.answered[p1.userId] !== undefined && match.answered[p2.userId] !== undefined) {
-        revealQuestion(match);
-      }
-    }, thinkMs);
-  }
+  scheduleBotWords(match);
 
-  match.questionTimer = setTimeout(() => revealQuestion(match), QUESTION_SECONDS * 1000);
-}
-
-function revealQuestion(match: ActiveMatch) {
-  // A late answer:submit can still arrive for this qIndex during the
-  // REVEAL_DELAY_MS window after the timeout already triggered a reveal — the
-  // qIndex doesn't advance until revealTimer fires, so handleAnswerSubmit's
-  // qIndex check alone doesn't catch it. Without this guard that second call
-  // rescored the question (double-counting whichever player had already
-  // locked in an answer) and scheduled a second revealTimer, advancing
-  // qIndex twice.
-  if (match.ended || match.revealed) return;
-  match.revealed = true;
-  if (match.questionTimer) {
-    clearTimeout(match.questionTimer);
-    match.questionTimer = null;
-  }
-
-  const q = match.questions[match.qIndex];
-  const [p1, p2] = match.players;
-  const p1Choice = match.answered[p1.userId] ?? null;
-  const p2Choice = match.answered[p2.userId] ?? null;
-  if (p1Choice === q.correctIndex) match.scores[p1.userId] += 1;
-  if (p2Choice === q.correctIndex) match.scores[p2.userId] += 1;
-
-  send(p1, {
-    type: 'question:reveal',
-    qIndex: match.qIndex,
-    correctIndex: q.correctIndex,
-    yourChoice: p1Choice,
-    oppChoice: p2Choice,
-    yourScore: match.scores[p1.userId],
-    oppScore: match.scores[p2.userId],
-  });
-  send(p2, {
-    type: 'question:reveal',
-    qIndex: match.qIndex,
-    correctIndex: q.correctIndex,
-    yourChoice: p2Choice,
-    oppChoice: p1Choice,
-    yourScore: match.scores[p2.userId],
-    oppScore: match.scores[p1.userId],
-  });
-
-  match.revealTimer = setTimeout(() => {
-    match.qIndex += 1;
-    if (match.qIndex >= match.questions.length) {
-      void endMatch(match);
-    } else {
-      startQuestion(match);
-    }
-  }, REVEAL_DELAY_MS);
+  match.roundTimer = setTimeout(() => void endMatch(match), ROUND_SECONDS * 1000);
 }
 
 async function endMatch(match: ActiveMatch, abandonedBy?: number) {
   if (match.ended) return;
   match.ended = true;
-  if (match.questionTimer) clearTimeout(match.questionTimer);
-  if (match.revealTimer) clearTimeout(match.revealTimer);
+  if (match.roundTimer) clearTimeout(match.roundTimer);
+  for (const t of match.botTimers) clearTimeout(t);
   for (const t of Object.values(match.forfeitTimers)) if (t) clearTimeout(t);
 
   const [p1, p2] = match.players;
@@ -369,8 +335,11 @@ async function endMatch(match: ActiveMatch, abandonedBy?: number) {
     },
   });
 
+  const allWords = Array.from(match.validWords).sort();
+
   for (const p of match.players) {
     if (p.isBot) continue;
+    const opponent = opponentOf(match, p.userId);
     const isWinner = winnerId === p.userId;
     const isDraw = winnerId === null;
     const baseXp = isDraw ? BATTLE_DRAW_XP : isWinner ? BATTLE_WIN_XP : BATTLE_LOSS_XP;
@@ -380,17 +349,27 @@ async function endMatch(match: ActiveMatch, abandonedBy?: number) {
     const counterField = isDraw ? 'battleDraws' : isWinner ? 'battleWins' : 'battleLosses';
     const user = await awardProgress(p.userId, {
       xpGain: xpAwarded,
+      minutes: ROUND_MINUTES,
       extra: { [counterField]: { increment: 1 } },
     });
     // Usage analytics (TASK.md C1) — a completed match is this module's
-    // session boundary, mirroring learn's /session-complete.
-    await recordActivity(p.userId, { sessionCount: 1 });
+    // session boundary, mirroring learn's /session-complete. activeMs is the
+    // round's real wall-clock duration, not a per-word fabrication.
+    await recordActivity(p.userId, {
+      sessionCount: 1,
+      answerCount: match.foundWords[p.userId].size,
+      activeMs: ROUND_SECONDS * 1000,
+    });
     send(p, {
       type: 'match:end',
       winnerId,
-      finalScores: { yours: match.scores[p.userId], opponent: match.scores[opponentOf(match, p.userId).userId] },
+      finalScores: { yours: match.scores[p.userId], opponent: match.scores[opponent.userId] },
       xpAwarded,
       user,
+      unit: match.unit,
+      yourWords: Array.from(match.foundWords[p.userId]).sort(),
+      oppWords: Array.from(match.foundWords[opponent.userId]).sort(),
+      allWords,
     });
   }
 
@@ -475,25 +454,38 @@ function handleRoomJoin(conn: Connection, data: { code?: unknown }) {
   beginMatch(room.creatorConn, conn, true);
 }
 
-function handleAnswerSubmit(conn: Connection, data: { qIndex?: number; choice?: number }) {
+function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
   const matchId = userToMatchId.get(conn.userId);
   if (matchId == null) return;
   const match = activeMatches.get(matchId);
   if (!match || match.ended) return;
-  if (data.qIndex !== match.qIndex) return; // stale/late answer for a past question
-  if (match.answered[conn.userId] !== undefined) return; // already answered
-  const optionCount = match.questions[match.qIndex]?.options.length ?? 0;
-  if (typeof data.choice !== 'number' || !Number.isInteger(data.choice) || data.choice < 0 || data.choice >= optionCount) return;
+  if (typeof data.word !== 'string') return;
+  const word = data.word.trim().toLowerCase();
+  if (!word) return;
 
-  match.answered[conn.userId] = data.choice;
-  void awardProgress(conn.userId, { minutes: QUESTION_MINUTES });
-  // Usage analytics (TASK.md C1) — same QUESTION_MINUTES heuristic already
-  // used above for goal-minutes, not a new timing measurement.
-  void recordActivity(conn.userId, { answerCount: 1, activeMs: QUESTION_MINUTES * 60_000 });
+  const opponent = opponentOf(match, conn.userId);
+  let status: 'correct' | 'duplicate' | 'invalid';
+  if (match.foundWords[conn.userId].has(word)) {
+    status = 'duplicate';
+  } else if (match.validWords.has(word)) {
+    status = 'correct';
+    creditWord(match, conn.userId, word);
+  } else {
+    status = 'invalid';
+  }
 
-  const [p1, p2] = match.players;
-  if (match.answered[p1.userId] !== undefined && match.answered[p2.userId] !== undefined) {
-    revealQuestion(match);
+  send(conn, {
+    type: 'word:result',
+    word,
+    status,
+    yourScore: match.scores[conn.userId],
+    oppScore: match.scores[opponent.userId],
+  });
+
+  // Opponent only learns the updated score, never the word itself — no
+  // reason to hand them a hint mid-round.
+  if (status === 'correct') {
+    send(opponent, { type: 'opp:progress', oppScore: match.scores[conn.userId] });
   }
 }
 
@@ -541,14 +533,15 @@ function tryResume(conn: Connection): boolean {
     oppScore: match.scores[opponent.userId],
   });
 
-  if (match.qIndex < match.questions.length) {
-    const q = match.questions[match.qIndex];
-    const deadline = Date.now() + QUESTION_SECONDS * 1000; // approximate remaining time on resume
+  if (match.deadline > 0) {
     send(conn, {
-      type: 'question:start',
-      qIndex: match.qIndex,
-      question: { id: q.id, question: q.question, options: q.options },
-      deadline,
+      type: 'round:start',
+      unit: match.unit,
+      totalWords: match.totalWords,
+      deadline: match.deadline,
+      yourWords: Array.from(match.foundWords[conn.userId]),
+      yourScore: match.scores[conn.userId],
+      oppScore: match.scores[opponent.userId],
     });
   }
   return true;
@@ -633,8 +626,8 @@ export function setupBattleWebSocket(server: HttpServer) {
           send(conn, { type: 'queue:waiting' });
           tryMatchmake();
           if (!userToMatchId.has(userId) && !pairingInProgress.has(userId)) scheduleBotFallback(conn);
-        } else if (msg.type === 'answer:submit') {
-          handleAnswerSubmit(conn, msg as { qIndex?: number; choice?: number });
+        } else if (msg.type === 'word:submit') {
+          handleWordSubmit(conn, msg as { word?: unknown });
         } else if (msg.type === 'room:create') {
           handleRoomCreate(conn);
         } else if (msg.type === 'room:join') {

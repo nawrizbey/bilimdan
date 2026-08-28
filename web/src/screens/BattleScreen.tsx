@@ -2,18 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
-import { connectBattleSocket, sendAnswer, sendQueueJoin, sendRoomCreate, sendRoomJoin } from '../lib/battleSocket';
+import { connectBattleSocket, sendWordSubmit, sendQueueJoin, sendRoomCreate, sendRoomJoin } from '../lib/battleSocket';
 import { playCorrect, playIncorrect, playMatchFound, playTick } from '../lib/sound';
 
-const QUESTION_SECONDS = 10;
-const TOTAL_QUESTIONS = 3;
+const ROUND_SECONDS = 60;
 const RECONNECT_DELAYS_MS = [1500, 2500, 4000, 4000];
 const RESUME_WATCHDOG_MS = 4000;
 
 type ConnectionState = 'connected' | 'reconnecting' | 'reconnect-failed';
 
 export function BattleScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const userId = useAppStore((s) => s.userId);
   const studentName = useAppStore((s) => s.studentName);
@@ -21,14 +20,15 @@ export function BattleScreen() {
   const battleStatus = useAppStore((s) => s.battleStatus);
   const battleWinnerId = useAppStore((s) => s.battleWinnerId);
   const battleOpponent = useAppStore((s) => s.battleOpponent);
-  const battleQIndex = useAppStore((s) => s.battleQIndex);
-  const battleQuestion = useAppStore((s) => s.battleQuestion);
+  const battleTopic = useAppStore((s) => s.battleTopic);
+  const battleTotalWords = useAppStore((s) => s.battleTotalWords);
   const battleDeadline = useAppStore((s) => s.battleDeadline);
   const battleMyScore = useAppStore((s) => s.battleMyScore);
   const battleOppScore = useAppStore((s) => s.battleOppScore);
-  const battleYourChoice = useAppStore((s) => s.battleYourChoice);
-  const battleOppChoice = useAppStore((s) => s.battleOppChoice);
-  const battleCorrectIndex = useAppStore((s) => s.battleCorrectIndex);
+  const battleYourWords = useAppStore((s) => s.battleYourWords);
+  const battleLastResult = useAppStore((s) => s.battleLastResult);
+  const battleOppWords = useAppStore((s) => s.battleOppWords);
+  const battleAllWords = useAppStore((s) => s.battleAllWords);
   const battleXpAwarded = useAppStore((s) => s.battleXpAwarded);
   const battleRoomCode = useAppStore((s) => s.battleRoomCode);
   const battleRoomError = useAppStore((s) => s.battleRoomError);
@@ -43,7 +43,9 @@ export function BattleScreen() {
   const reconnectAttemptsRef = useRef(0);
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resumeWatchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [remainingSeconds, setRemainingSeconds] = useState(QUESTION_SECONDS);
+  const wordInputRef = useRef<HTMLInputElement | null>(null);
+  const [wordInput, setWordInput] = useState('');
+  const [remainingSeconds, setRemainingSeconds] = useState(ROUND_SECONDS);
   const [connectError, setConnectError] = useState<string | null>(null);
   const [connectionState, setConnectionState] = useState<ConnectionState>('connected');
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
@@ -73,7 +75,7 @@ export function BattleScreen() {
         return;
       }
       const status = useAppStore.getState().battleStatus;
-      if (status === 'matched' || status === 'playing' || status === 'revealed') {
+      if (status === 'matched' || status === 'playing') {
         scheduleReconnect();
       }
     };
@@ -90,7 +92,7 @@ export function BattleScreen() {
       reconnectAttemptsRef.current += 1;
       const ws = connectBattleSocket((msg) => {
         battleApplyMessage(msg);
-        if (msg.type === 'match:found' || msg.type === 'question:start' || msg.type === 'question:reveal' || msg.type === 'match:end') {
+        if (msg.type === 'match:found' || msg.type === 'round:start' || msg.type === 'match:end') {
           clearReconnectTimers();
           reconnectAttemptsRef.current = 0;
           setConnectionState('connected');
@@ -124,22 +126,25 @@ export function BattleScreen() {
     return () => clearInterval(id);
   }, [battleStatus, battleDeadline]);
 
+  // Keep the word input focused whenever the round is live, so a student can
+  // keep typing without re-clicking the field after every submit.
+  useEffect(() => {
+    if (battleStatus === 'playing') wordInputRef.current?.focus();
+  }, [battleStatus]);
+
   // Sound effects (gated by the "Ovoz effektlari" setting).
   useEffect(() => {
     if (sfxEnabled && battleStatus === 'matched') playMatchFound();
   }, [battleStatus, sfxEnabled]);
 
-  const prevStatusRef = useRef(battleStatus);
   useEffect(() => {
-    if (sfxEnabled && battleStatus === 'revealed' && prevStatusRef.current !== 'revealed' && battleYourChoice != null) {
-      if (battleYourChoice === battleCorrectIndex) playCorrect();
-      else playIncorrect();
-    }
-    prevStatusRef.current = battleStatus;
-  }, [battleStatus, battleYourChoice, battleCorrectIndex, sfxEnabled]);
+    if (!sfxEnabled || !battleLastResult) return;
+    if (battleLastResult.status === 'correct') playCorrect();
+    else if (battleLastResult.status === 'invalid') playIncorrect();
+  }, [battleLastResult, sfxEnabled]);
 
   useEffect(() => {
-    if (sfxEnabled && battleStatus === 'playing' && remainingSeconds > 0 && remainingSeconds <= 3) playTick();
+    if (sfxEnabled && battleStatus === 'playing' && remainingSeconds > 0 && remainingSeconds <= 5) playTick();
   }, [remainingSeconds, battleStatus, sfxEnabled]);
 
   /** Shared connect step for all three entry points (queue, create room, join
@@ -214,9 +219,12 @@ export function BattleScreen() {
     if (battleRoomError || battleStatus === 'matched') setJoiningRoom(false);
   }, [battleRoomError, battleStatus]);
 
-  const handleAnswer = (choice: number) => {
-    if (!wsRef.current || battleQuestion == null) return;
-    sendAnswer(wsRef.current, battleQIndex, choice);
+  const handleWordSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const word = wordInput.trim();
+    if (!wsRef.current || !word || battleStatus !== 'playing') return;
+    sendWordSubmit(wsRef.current, word);
+    setWordInput('');
   };
 
   const handleRematch = () => {
@@ -245,7 +253,14 @@ export function BattleScreen() {
   };
 
   const initial = studentName.charAt(0).toUpperCase();
-  const inActiveMatch = battleStatus === 'matched' || battleStatus === 'playing' || battleStatus === 'revealed';
+  const inActiveMatch = battleStatus === 'matched' || battleStatus === 'playing';
+
+  const topicTitle = (() => {
+    if (!battleTopic) return '';
+    if (i18n.language === 'en') return battleTopic.titleEn ?? battleTopic.title;
+    if (i18n.language === 'uz') return battleTopic.titleUz ?? battleTopic.title;
+    return battleTopic.title;
+  })();
 
   if (connectionState === 'reconnect-failed') {
     return (
@@ -277,7 +292,7 @@ export function BattleScreen() {
       <div className="animate-pop max-w-[680px] mx-auto text-center bg-white border border-border-2 rounded-[24px] p-10" style={{ boxShadow: '0 8px 26px rgba(15,23,42,.06)' }}>
         <div className="text-[64px] mb-2">⚔️</div>
         <h2 className="font-display font-extrabold text-[26px] text-text mb-1">{t('battle.title')}</h2>
-        <p className="text-[14px] font-bold text-text-softer mb-6">{t('battle.subtitle', { n: TOTAL_QUESTIONS })}</p>
+        <p className="text-[14px] font-bold text-text-softer mb-6">{t('battle.subtitle')}</p>
         {connectError && (
           <div className="bg-danger-light border border-[#FECACA] text-danger-dark text-[13px] font-bold rounded-[12px] p-3 mb-4">
             {connectError}
@@ -449,9 +464,11 @@ export function BattleScreen() {
           <div className="font-display font-extrabold text-[18px] sm:text-[22px] text-[#FACC15] bg-[#FACC15]/[.12] w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center">
             VS
           </div>
-          <div className="text-[10px] sm:text-[11px] font-extrabold text-text-soft whitespace-nowrap">
-            {t('battle.questionLabel', { n: Math.min(battleQIndex + 1, TOTAL_QUESTIONS), total: TOTAL_QUESTIONS })}
-          </div>
+          {battleStatus === 'playing' && (
+            <div className="text-[10px] sm:text-[11px] font-extrabold text-text-soft whitespace-nowrap">
+              {t('battle.wordsFoundLabel', { count: battleYourWords.length, total: battleTotalWords })}
+            </div>
+          )}
         </div>
         <div className="flex items-center gap-2 sm:gap-[13px] flex-1 min-w-0 justify-end text-right">
           <div className="min-w-0">
@@ -475,65 +492,67 @@ export function BattleScreen() {
         </div>
       )}
 
-      {(battleStatus === 'playing' || battleStatus === 'revealed') && battleQuestion && (
+      {battleStatus === 'playing' && battleTopic && (
         <div className="mt-[18px]">
           <div className="flex items-center gap-3 mb-[18px]">
             <div className="flex-1 h-2 bg-border rounded-[20px] overflow-hidden">
               <div
                 className="h-full rounded-[20px] transition-[width] duration-1000 ease-linear"
                 style={{
-                  width: `${(remainingSeconds / QUESTION_SECONDS) * 100}%`,
-                  background: remainingSeconds <= 3 ? 'linear-gradient(90deg,#EF4444,#DC2626)' : 'linear-gradient(90deg,#F59E0B,#EC4899)',
+                  width: `${(remainingSeconds / ROUND_SECONDS) * 100}%`,
+                  background: remainingSeconds <= 8 ? 'linear-gradient(90deg,#EF4444,#DC2626)' : 'linear-gradient(90deg,#F59E0B,#EC4899)',
                 }}
               />
             </div>
             <span
               className="font-display font-extrabold text-[15px] min-w-[34px] text-right"
-              style={{ color: remainingSeconds <= 3 ? '#DC2626' : '#B45309' }}
+              style={{ color: remainingSeconds <= 8 ? '#DC2626' : '#B45309' }}
             >
               {remainingSeconds}s
             </span>
           </div>
 
           <div className="bg-white border border-border-2 rounded-[24px] p-[30px] text-center" style={{ boxShadow: '0 8px 26px rgba(15,23,42,.06)' }}>
-            <div className="text-[12.5px] font-extrabold text-battle tracking-[.06em] mb-2">{t('battle.answerFast')}</div>
-            <h2 className="font-display font-extrabold text-[28px] text-text mb-[22px]">{battleQuestion.question}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[13px]">
-              {battleQuestion.options.map((label, i) => {
-                const revealed = battleStatus === 'revealed';
-                let bg = '#F8FAFC';
-                let bd = '#E8EDF3';
-                let col = '#0F172A';
-                if (revealed) {
-                  if (i === battleCorrectIndex) {
-                    bg = '#DCFCE7';
-                    bd = '#22C55E';
-                    col = '#15803D';
-                  } else if (i === battleYourChoice) {
-                    bg = '#FEE2E2';
-                    bd = '#EF4444';
-                    col = '#DC2626';
-                  }
-                } else if (battleYourChoice === i) {
-                  bg = '#F1F5F9';
-                  bd = '#94A3B8';
-                }
-                return (
-                  <button
-                    key={i}
-                    onClick={() => handleAnswer(i)}
-                    disabled={revealed || battleYourChoice != null}
-                    className="p-[18px] rounded-[16px] border-2 font-display font-bold text-[18px] transition-all"
-                    style={{ background: bg, borderColor: bd, color: col, cursor: revealed || battleYourChoice != null ? 'default' : 'pointer' }}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-            {battleStatus === 'revealed' && battleOppChoice != null && (
-              <div className="mt-4 text-[12.5px] font-bold text-text-softer">
-                {t(battleOppChoice === battleCorrectIndex ? 'battle.opponentAnsweredCorrect' : 'battle.opponentAnsweredWrong', { name: oppName })}
+            <div className="text-[12.5px] font-extrabold text-battle tracking-[.06em] mb-2">{t('battle.typePrompt')}</div>
+            <h2 className="font-display font-extrabold text-[26px] text-text mb-1">
+              {battleTopic.emoji} {topicTitle}
+            </h2>
+            <p className="text-[12.5px] font-bold text-text-softer mb-5">{t('battle.wordsFoundLabel', { count: battleYourWords.length, total: battleTotalWords })}</p>
+
+            <form onSubmit={handleWordSubmit} className="flex gap-2 justify-center mb-3">
+              <input
+                ref={wordInputRef}
+                value={wordInput}
+                onChange={(e) => setWordInput(e.target.value)}
+                placeholder={t('battle.wordInputPlaceholder') ?? undefined}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                className="flex-1 max-w-[320px] text-center font-display font-extrabold text-[18px] border-2 border-border-2 rounded-[14px] py-[12px] px-4 outline-none focus:border-battle"
+              />
+              <button
+                type="submit"
+                disabled={!wordInput.trim()}
+                className="bg-battle text-white border-none rounded-[14px] py-[12px] px-6 font-display font-extrabold text-[16px] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {t('battle.wordSubmitBtn')}
+              </button>
+            </form>
+
+            {battleLastResult && battleLastResult.status !== 'correct' && (
+              <div className="text-[12.5px] font-bold text-danger-dark mb-4">
+                {t(battleLastResult.status === 'duplicate' ? 'battle.wordDuplicate' : 'battle.wordInvalid')}
+              </div>
+            )}
+
+            {battleYourWords.length > 0 && (
+              <div className="flex flex-wrap gap-2 justify-center mt-2">
+                {battleYourWords.map((w) => (
+                  <span key={w} className="bg-[#DCFCE7] border border-[#86EFAC] text-[#15803D] font-bold text-[13px] rounded-full py-[5px] px-[13px]">
+                    {w}
+                  </span>
+                ))}
               </div>
             )}
           </div>
@@ -571,6 +590,46 @@ export function BattleScreen() {
               </>
             );
           })()}
+
+          {battleAllWords.length > 0 && (
+            <div className="mb-6 text-left bg-[#F8FAFC] border border-border-2 rounded-[18px] p-4">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[13px] font-extrabold text-text">{t('battle.reviewTitle')}</span>
+                <div className="flex items-center gap-3 text-[11px] font-bold text-text-softer">
+                  <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#22C55E] inline-block" />{t('battle.reviewYou')}</span>
+                  <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#EC4899] inline-block" />{oppName === t('battle.defaultOpponent') ? t('battle.reviewOpponent') : oppName}</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {battleAllWords.map((w) => {
+                  const mine = battleYourWords.includes(w);
+                  const theirs = battleOppWords.includes(w);
+                  let bg = '#F1F5F9';
+                  let bd = '#E2E8F0';
+                  let col = '#64748B';
+                  if (mine && theirs) {
+                    bg = 'linear-gradient(90deg,#DCFCE7,#FCE7F3)';
+                    bd = '#D1D5DB';
+                    col = '#334155';
+                  } else if (mine) {
+                    bg = '#DCFCE7';
+                    bd = '#86EFAC';
+                    col = '#15803D';
+                  } else if (theirs) {
+                    bg = '#FCE7F3';
+                    bd = '#F9A8D4';
+                    col = '#BE185D';
+                  }
+                  return (
+                    <span key={w} className="font-bold text-[12.5px] rounded-full py-[5px] px-[12px] border" style={{ background: bg, borderColor: bd, color: col }}>
+                      {w}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="flex gap-3 justify-center">
             <button
               onClick={handleRematch}

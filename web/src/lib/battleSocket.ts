@@ -2,7 +2,7 @@ import { getToken } from './api';
 import type { BattleServerMessage } from '../types/api';
 
 // Sockets that have completed the auth handshake (received `auth:ok`) — used
-// to hold `queue:join`/`answer:submit` until the server actually knows who
+// to hold `queue:join`/`word:submit` until the server actually knows who
 // this connection is, since auth now happens over the first message instead
 // of a URL query param (keeps the token out of nginx/server access logs).
 const authenticatedSockets = new WeakSet<WebSocket>();
@@ -62,8 +62,8 @@ export function sendQueueJoin(ws: WebSocket) {
   sendWhenAuthenticated(ws, { type: 'queue:join' });
 }
 
-export function sendAnswer(ws: WebSocket, qIndex: number, choice: number) {
-  sendWhenAuthenticated(ws, { type: 'answer:submit', qIndex, choice });
+export function sendWordSubmit(ws: WebSocket, word: string) {
+  sendWhenAuthenticated(ws, { type: 'word:submit', word });
 }
 
 export function sendRoomCreate(ws: WebSocket) {

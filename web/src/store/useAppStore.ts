@@ -21,8 +21,9 @@ import type {
   ApiWord,
   AuthResponse,
   BattleOpponent,
-  BattleQuestionPayload,
   BattleServerMessage,
+  BattleTopic,
+  BattleWordStatus,
   BlockKey,
   DailyQuest,
   LearnAnswerPayload,
@@ -203,17 +204,19 @@ interface AppState {
   dailyQuests: DailyQuest[] | null;
   loadDailyQuests: () => Promise<void>;
 
-  // Battle (WebSocket-driven)
-  battleStatus: 'idle' | 'queueing' | 'room-waiting' | 'matched' | 'playing' | 'revealed' | 'ended';
+  // Battle (WebSocket-driven) — two players race to type valid words from a
+  // shared, randomly-picked topic (Unit) within one timed round.
+  battleStatus: 'idle' | 'queueing' | 'room-waiting' | 'matched' | 'playing' | 'ended';
   battleOpponent: BattleOpponent | null;
-  battleQIndex: number;
-  battleQuestion: BattleQuestionPayload | null;
+  battleTopic: BattleTopic | null;
+  battleTotalWords: number;
   battleDeadline: number | null;
   battleMyScore: number;
   battleOppScore: number;
-  battleYourChoice: number | null;
-  battleOppChoice: number | null;
-  battleCorrectIndex: number | null;
+  battleYourWords: string[];
+  battleLastResult: { word: string; status: BattleWordStatus } | null;
+  battleOppWords: string[];
+  battleAllWords: string[];
   battleWinnerId: number | null;
   battleXpAwarded: number;
   battleRoomCode: string | null;
@@ -465,7 +468,7 @@ export const useAppStore = create<AppState>((set, get) => {
       badges: null,
       battleStatus: 'idle',
       battleOpponent: null,
-      battleQuestion: null,
+      battleTopic: null,
       battleDeadline: null,
     });
   },
@@ -753,14 +756,15 @@ export const useAppStore = create<AppState>((set, get) => {
   // which feeds server messages into battleApplyMessage)
   battleStatus: 'idle',
   battleOpponent: null,
-  battleQIndex: 0,
-  battleQuestion: null,
+  battleTopic: null,
+  battleTotalWords: 0,
   battleDeadline: null,
   battleMyScore: 0,
   battleOppScore: 0,
-  battleYourChoice: null,
-  battleOppChoice: null,
-  battleCorrectIndex: null,
+  battleYourWords: [],
+  battleLastResult: null,
+  battleOppWords: [],
+  battleAllWords: [],
   battleWinnerId: null,
   battleXpAwarded: 0,
   battleRoomCode: null,
@@ -786,36 +790,37 @@ export const useAppStore = create<AppState>((set, get) => {
         set({
           battleStatus: 'matched',
           battleOpponent: msg.opponent,
-          battleQIndex: 0,
           battleMyScore: msg.yourScore,
           battleOppScore: msg.oppScore,
-          battleYourChoice: null,
-          battleOppChoice: null,
-          battleCorrectIndex: null,
+          battleYourWords: [],
+          battleLastResult: null,
+          battleOppWords: [],
+          battleAllWords: [],
           battleRoomCode: null,
           battleRoomError: null,
         });
         break;
-      case 'question:start':
+      case 'round:start':
         set({
           battleStatus: 'playing',
-          battleQIndex: msg.qIndex,
-          battleQuestion: msg.question,
+          battleTopic: msg.unit,
+          battleTotalWords: msg.totalWords,
           battleDeadline: msg.deadline,
-          battleYourChoice: null,
-          battleOppChoice: null,
-          battleCorrectIndex: null,
-        });
-        break;
-      case 'question:reveal':
-        set({
-          battleStatus: 'revealed',
-          battleCorrectIndex: msg.correctIndex,
-          battleYourChoice: msg.yourChoice,
-          battleOppChoice: msg.oppChoice,
+          battleYourWords: msg.yourWords,
           battleMyScore: msg.yourScore,
           battleOppScore: msg.oppScore,
         });
+        break;
+      case 'word:result':
+        set((s) => ({
+          battleLastResult: { word: msg.word, status: msg.status },
+          battleYourWords: msg.status === 'correct' ? [...s.battleYourWords, msg.word] : s.battleYourWords,
+          battleMyScore: msg.yourScore,
+          battleOppScore: msg.oppScore,
+        }));
+        break;
+      case 'opp:progress':
+        set({ battleOppScore: msg.oppScore });
         break;
       case 'match:end':
         set({
@@ -824,6 +829,10 @@ export const useAppStore = create<AppState>((set, get) => {
           battleMyScore: msg.finalScores.yours,
           battleOppScore: msg.finalScores.opponent,
           battleXpAwarded: msg.xpAwarded,
+          battleTopic: msg.unit,
+          battleYourWords: msg.yourWords,
+          battleOppWords: msg.oppWords,
+          battleAllWords: msg.allWords,
           ...userToFields(msg.user),
         });
         break;
@@ -836,14 +845,15 @@ export const useAppStore = create<AppState>((set, get) => {
     set({
       battleStatus: 'idle',
       battleOpponent: null,
-      battleQIndex: 0,
-      battleQuestion: null,
+      battleTopic: null,
+      battleTotalWords: 0,
       battleDeadline: null,
       battleMyScore: 0,
       battleOppScore: 0,
-      battleYourChoice: null,
-      battleOppChoice: null,
-      battleCorrectIndex: null,
+      battleYourWords: [],
+      battleLastResult: null,
+      battleOppWords: [],
+      battleAllWords: [],
       battleWinnerId: null,
       battleXpAwarded: 0,
       battleRoomCode: null,

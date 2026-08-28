@@ -351,11 +351,15 @@ export interface BattleOpponent {
   initial: string;
 }
 
-export interface BattleQuestionPayload {
+export interface BattleTopic {
   id: number;
-  question: string;
-  options: string[];
+  title: string;
+  titleEn: string | null;
+  titleUz: string | null;
+  emoji: string;
 }
+
+export type BattleWordStatus = 'correct' | 'duplicate' | 'invalid';
 
 // ---------------------------------------------------------------------------
 // Taza tema úyreniw (Learn a New Topic) — docs/new-topic-spec.md
@@ -509,22 +513,27 @@ export interface TopicCompleteResponse {
 export type BattleServerMessage =
   | { type: 'queue:waiting' }
   | { type: 'match:found'; matchId: number; opponent: BattleOpponent; startsInMs: number; yourScore: number; oppScore: number }
-  | { type: 'question:start'; qIndex: number; question: BattleQuestionPayload; deadline: number }
   | {
-      type: 'question:reveal';
-      qIndex: number;
-      correctIndex: number;
-      yourChoice: number | null;
-      oppChoice: number | null;
+      type: 'round:start';
+      unit: BattleTopic;
+      totalWords: number;
+      deadline: number;
+      yourWords: string[];
       yourScore: number;
       oppScore: number;
     }
+  | { type: 'word:result'; word: string; status: BattleWordStatus; yourScore: number; oppScore: number }
+  | { type: 'opp:progress'; oppScore: number }
   | {
       type: 'match:end';
       winnerId: number | null;
       finalScores: { yours: number; opponent: number };
       xpAwarded: number;
       user: ApiUser;
+      unit: BattleTopic;
+      yourWords: string[];
+      oppWords: string[];
+      allWords: string[];
     }
   | { type: 'room:created'; code: string }
   | { type: 'room:not_found' }
