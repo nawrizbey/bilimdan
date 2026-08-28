@@ -5,6 +5,7 @@ import { prisma } from '../db';
 import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
+import { wordFitsTopic } from '../lib/gemini';
 
 const ROUND_SECONDS = 60;
 const MATCH_START_DELAY_MS = 3000;
@@ -35,6 +36,14 @@ const ROOM_CODE_LENGTH = 4;
 // reading the code out to a friend across the room.
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const PRIVATE_XP_FACTOR = 0.5;
+// A submitted word longer than this can't be a real single English word —
+// reject before ever spending a Gemini call on it.
+const MAX_WORD_LENGTH = 40;
+// Caps how many not-in-the-seeded-list words trigger a real Gemini call per
+// player per match — generous for a legitimate player (the seeded list
+// already has 12 words) while bounding the API spend a script mashing
+// distinct nonsense strings could otherwise run up.
+const MAX_GEMINI_CHECKS_PER_PLAYER = 15;
 
 interface PlayerInfo {
   userId: number;
@@ -61,7 +70,10 @@ interface TopicInfo {
 interface ActiveMatch {
   id: number;
   topic: TopicInfo;
-  validWords: Set<string>; // normalized (trim+lowercase) English words for the topic
+  validWords: Set<string>; // normalized (trim+lowercase) English words for the topic — the seeded list, plus anything Gemini confirms mid-match
+  knownInvalid: Set<string>; // words Gemini already rejected this match, so a repeated wrong guess doesn't re-spend a call
+  pendingChecks: Set<string>; // words currently mid-flight to Gemini, so a double-submit of the same word doesn't fire twice
+  geminiChecksUsed: Record<number, number>; // per-player count of real Gemini calls this match, capped by MAX_GEMINI_CHECKS_PER_PLAYER
   totalWords: number;
   players: [Connection, Connection];
   scores: Record<number, number>;
@@ -198,6 +210,9 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
     id: dbMatch.id,
     topic: drawn.topic,
     validWords: new Set(drawn.words),
+    knownInvalid: new Set(),
+    pendingChecks: new Set(),
+    geminiChecksUsed: { [p1.userId]: 0, [p2.userId]: 0 },
     totalWords: drawn.words.length,
     players: [p1, p2],
     scores: { [p1.userId]: 0, [p2.userId]: 0 },
@@ -456,26 +471,13 @@ function handleRoomJoin(conn: Connection, data: { code?: unknown }) {
   beginMatch(room.creatorConn, conn, true);
 }
 
-function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
-  const matchId = userToMatchId.get(conn.userId);
-  if (matchId == null) return;
-  const match = activeMatches.get(matchId);
-  if (!match || match.ended) return;
-  if (typeof data.word !== 'string') return;
-  const word = data.word.trim().toLowerCase();
-  if (!word) return;
-
+function respondWordResult(
+  match: ActiveMatch,
+  conn: Connection,
+  word: string,
+  status: 'correct' | 'duplicate' | 'invalid',
+) {
   const opponent = opponentOf(match, conn.userId);
-  let status: 'correct' | 'duplicate' | 'invalid';
-  if (match.foundWords[conn.userId].has(word)) {
-    status = 'duplicate';
-  } else if (match.validWords.has(word)) {
-    status = 'correct';
-    creditWord(match, conn.userId, word);
-  } else {
-    status = 'invalid';
-  }
-
   send(conn, {
     type: 'word:result',
     word,
@@ -483,11 +485,77 @@ function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
     yourScore: match.scores[conn.userId],
     oppScore: match.scores[opponent.userId],
   });
-
   // Opponent only learns the updated score, never the word itself — no
   // reason to hand them a hint mid-round.
   if (status === 'correct') {
     send(opponent, { type: 'opp:progress', oppScore: match.scores[conn.userId] });
+  }
+}
+
+/** A word Gemini confirms fits the topic is pushed onto that BattleTopic's
+ * seeded list, so every future match on this topic recognizes it for free —
+ * the word bank grows from real play instead of needing a content update.
+ * Fire-and-forget: a failure here doesn't affect the match that discovered
+ * the word, which already has it in memory via match.validWords. */
+async function enrichTopicContent(topicId: number, word: string) {
+  try {
+    await prisma.battleTopic.update({ where: { id: topicId }, data: { words: { push: word } } });
+  } catch (err) {
+    console.error('Failed to persist a Gemini-discovered battle word:', err);
+  }
+}
+
+async function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
+  const matchId = userToMatchId.get(conn.userId);
+  if (matchId == null) return;
+  const match = activeMatches.get(matchId);
+  if (!match || match.ended) return;
+  if (typeof data.word !== 'string') return;
+  const word = data.word.trim().toLowerCase();
+  if (!word || word.length > MAX_WORD_LENGTH) return;
+
+  if (match.foundWords[conn.userId].has(word)) {
+    respondWordResult(match, conn, word, 'duplicate');
+    return;
+  }
+  if (match.validWords.has(word)) {
+    creditWord(match, conn.userId, word);
+    respondWordResult(match, conn, word, 'correct');
+    return;
+  }
+  if (match.knownInvalid.has(word)) {
+    respondWordResult(match, conn, word, 'invalid');
+    return;
+  }
+  // Already mid-flight to Gemini (e.g. a double-submit of the same word) —
+  // let that first check resolve rather than firing a second call for it.
+  if (match.pendingChecks.has(word)) return;
+  if ((match.geminiChecksUsed[conn.userId] ?? 0) >= MAX_GEMINI_CHECKS_PER_PLAYER) {
+    respondWordResult(match, conn, word, 'invalid');
+    return;
+  }
+
+  match.pendingChecks.add(word);
+  match.geminiChecksUsed[conn.userId] = (match.geminiChecksUsed[conn.userId] ?? 0) + 1;
+  const fits = await wordFitsTopic(word, match.topic.titleEn ?? match.topic.title);
+  match.pendingChecks.delete(word);
+
+  if (match.ended) return; // round ended while awaiting Gemini — don't credit late
+  // Re-check: the opponent's concurrent guess of the same word may have
+  // already resolved it while this one was in flight.
+  if (match.foundWords[conn.userId].has(word)) {
+    respondWordResult(match, conn, word, 'duplicate');
+    return;
+  }
+
+  if (fits) {
+    match.validWords.add(word); // no repeat Gemini call for this word for the rest of the match
+    void enrichTopicContent(match.topic.id, word);
+    creditWord(match, conn.userId, word);
+    respondWordResult(match, conn, word, 'correct');
+  } else {
+    match.knownInvalid.add(word);
+    respondWordResult(match, conn, word, 'invalid');
   }
 }
 
@@ -629,7 +697,7 @@ export function setupBattleWebSocket(server: HttpServer) {
           tryMatchmake();
           if (!userToMatchId.has(userId) && !pairingInProgress.has(userId)) scheduleBotFallback(conn);
         } else if (msg.type === 'word:submit') {
-          handleWordSubmit(conn, msg as { word?: unknown });
+          void handleWordSubmit(conn, msg as { word?: unknown });
         } else if (msg.type === 'room:create') {
           handleRoomCreate(conn);
         } else if (msg.type === 'room:join') {
