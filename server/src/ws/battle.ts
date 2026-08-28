@@ -5,7 +5,7 @@ import { prisma } from '../db';
 import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
-import { wordFitsTopic } from '../lib/gemini';
+import { wordFitsTopic } from '../lib/wordTopicCheck';
 
 const ROUND_SECONDS = 60;
 const MATCH_START_DELAY_MS = 3000;
