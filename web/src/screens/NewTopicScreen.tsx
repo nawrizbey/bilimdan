@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
 import { ContentLoader } from '../components/ContentLoader';
+import { LoadError } from '../components/LoadError';
 
 // Cycled per card for visual variety — same palette the learn path uses.
 const TOPIC_COLORS = ['#14B8A6', '#3B82F6', '#F59E0B', '#EC4899', '#06B6D4', '#8B5CF6', '#22C55E'];
@@ -20,6 +21,7 @@ export function NewTopicScreen() {
   const topics = useAppStore((s) => s.topics);
   const loadTopics = useAppStore((s) => s.loadTopics);
   const [failed, setFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     loadTopics().catch((err) => {
@@ -27,14 +29,16 @@ export function NewTopicScreen() {
       setFailed(true);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [reloadKey]);
 
   if (failed) {
     return (
-      <div className="animate-pop max-w-[640px] mx-auto text-center py-20">
-        <div className="text-[40px] mb-2">😕</div>
-        <p className="text-[14px] font-bold text-text-softer">{t('common.loadError')}</p>
-      </div>
+      <LoadError
+        onRetry={() => {
+          setFailed(false);
+          setReloadKey((k) => k + 1);
+        }}
+      />
     );
   }
 

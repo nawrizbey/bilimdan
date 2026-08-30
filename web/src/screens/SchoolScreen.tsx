@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContentLoader } from '../components/ContentLoader';
+import { LoadError } from '../components/LoadError';
 import { RosterTable } from '../components/RosterTable';
 import { SIGNUP_GRADES, type SignupGrade } from '../store/useAppStore';
 import { ApiError } from '../lib/api';
@@ -70,7 +71,8 @@ export function SchoolScreen() {
   const [teachers, setTeachers] = useState<SchoolTeacherSummary[] | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [roster, setRoster] = useState<ClassRosterEntry[] | null>(null);
-  const [rosterLoading, setRosterLoading] = useState(false);
+  const [loadedFor, setLoadedFor] = useState<number | null>(null);
+  const rosterLoading = selectedId != null && loadedFor !== selectedId;
   const [error, setError] = useState('');
 
   const loadAll = () => {
@@ -88,17 +90,47 @@ export function SchoolScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Same shape as TeacherScreen's roster effect: `loadedFor` makes "still
+  // loading" derived instead of stored, and the cancelled flag stops a slow
+  // response for a class the admin has already clicked away from from
+  // overwriting a newer one. `t` is left out of the deps on purpose — it is
+  // only read in the catch, and its identity changes on every language
+  // switch, which would refetch the roster for no reason.
   useEffect(() => {
-    if (selectedId == null) {
-      setRoster(null);
-      return;
-    }
-    setRosterLoading(true);
+    if (selectedId == null) return;
+    let cancelled = false;
     getSchoolClassRoster(selectedId)
-      .then((r) => setRoster(r.roster))
-      .catch((err) => setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err)))
-      .finally(() => setRosterLoading(false));
-  }, [selectedId, t]);
+      .then((r) => {
+        if (cancelled) return;
+        setRoster(r.roster);
+        setLoadedFor(selectedId);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err));
+        setLoadedFor(selectedId);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
+  // Order matters: a failed initial load leaves these null forever, so
+  // checking only for null below would spin the loader for good with the
+  // error message stranded in a banner further down the tree that never
+  // renders.
+  if ((overview === null || classes === null || teachers === null) && error) {
+    return (
+      <LoadError
+        message={error}
+        onRetry={() => {
+          setError('');
+          loadAll();
+        }}
+      />
+    );
+  }
 
   if (overview === null || classes === null || teachers === null) {
     return <ContentLoader />;

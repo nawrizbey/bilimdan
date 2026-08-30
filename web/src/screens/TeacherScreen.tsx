@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContentLoader } from '../components/ContentLoader';
+import { LoadError } from '../components/LoadError';
 import { RosterTable } from '../components/RosterTable';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
@@ -13,10 +14,13 @@ export function TeacherScreen() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [roster, setRoster] = useState<ClassRosterEntry[] | null>(null);
   const [hardWords, setHardWords] = useState<HardWordAggregate[] | null>(null);
-  const [rosterLoading, setRosterLoading] = useState(false);
+  const [loadedFor, setLoadedFor] = useState<number | null>(null);
+  const rosterLoading = selectedId != null && loadedFor !== selectedId;
   const [newName, setNewName] = useState('');
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState('');
+
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     getTeacherClasses()
@@ -26,23 +30,40 @@ export function TeacherScreen() {
       })
       .catch((err) => setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [reloadKey]);
 
+  // `loadedFor` records which class the roster in state actually belongs to,
+  // which makes both "is it still loading" and "is what we're holding stale"
+  // derived rather than stored — no synchronous setState in the effect, and
+  // no window where the previous class's roster is shown under the new
+  // class's name. The cancelled flag drops a slow response for a class the
+  // teacher has already clicked away from, so an out-of-order reply can't
+  // overwrite a newer one.
+  //
+  // `t` is deliberately not a dependency: it is only read in the catch, and
+  // i18next hands back a new `t` identity on every language change, which
+  // would otherwise refetch the whole roster just because the UI language
+  // changed.
   useEffect(() => {
-    if (selectedId == null) {
-      setRoster(null);
-      setHardWords(null);
-      return;
-    }
-    setRosterLoading(true);
+    if (selectedId == null) return;
+    let cancelled = false;
     Promise.all([getClassRoster(selectedId), getClassHardWords(selectedId)])
       .then(([r, h]) => {
+        if (cancelled) return;
         setRoster(r.roster);
         setHardWords(h.hardWords);
+        setLoadedFor(selectedId);
       })
-      .catch((err) => setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err)))
-      .finally(() => setRosterLoading(false));
-  }, [selectedId, t]);
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err));
+        setLoadedFor(selectedId);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
 
   async function handleCreateClass() {
     if (!newName.trim() || creating) return;
@@ -58,6 +79,22 @@ export function TeacherScreen() {
     } finally {
       setCreating(false);
     }
+  }
+
+  // Order matters: a failed initial load leaves `classes` null forever, so
+  // checking only for null below would spin the loader for good with the
+  // error message stranded in a banner further down the tree that never
+  // renders.
+  if (classes === null && error) {
+    return (
+      <LoadError
+        message={error}
+        onRetry={() => {
+          setError('');
+          setReloadKey((k) => k + 1);
+        }}
+      />
+    );
   }
 
   if (classes === null) {
