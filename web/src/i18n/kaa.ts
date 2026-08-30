@@ -38,6 +38,11 @@ export const kaa = {
     leaders: 'Reyting',
     teacher: 'Muǵallim',
     school: 'Mektep',
+    schoolStats: 'Statistika',
+    schoolTeachers: 'Muǵallimler',
+    schoolGroups: 'Guruhlar',
+    schoolStudents: 'Oqıwshılar',
+    schoolSettings: 'Mektep sazlawları',
     profile: 'Profil',
     settings: 'Sazlawlar',
     grade: '5–6 KLASS · INGLIZ TILI',
@@ -176,11 +181,6 @@ export const kaa = {
   // docs/admin-panel-spec.md §5 — mektep administraciya paneli.
   school: {
     title: 'Mektep paneli',
-    tabStats: 'Statistika',
-    tabTeachers: 'Muǵallimler',
-    tabGroups: 'Guruhlar',
-    tabStudents: 'Oqıwshılar',
-    tabSettings: 'Sazlawlar',
     // Programmadaǵı hár bir guruh atınıń jalǵız derekleri — lib/groups.ts
     // ishindegi formatGroupName. Bul attı esh qashan qosıp jazbań.
     groupName: '{{grade}}-{{letter}} {{number}}-guruh',

@@ -40,6 +40,11 @@ export const en: DeepStringRecord<typeof kaa> = {
     leaders: 'Leaderboard',
     teacher: 'Teacher',
     school: 'School',
+    schoolStats: 'Statistics',
+    schoolTeachers: 'Teachers',
+    schoolGroups: 'Groups',
+    schoolStudents: 'Students',
+    schoolSettings: 'School settings',
     profile: 'Profile',
     settings: 'Settings',
     grade: '5–6 GRADE · ENGLISH LANGUAGE',
@@ -176,11 +181,6 @@ export const en: DeepStringRecord<typeof kaa> = {
   // docs/admin-panel-spec.md §5 — the school administration panel.
   school: {
     title: 'School panel',
-    tabStats: 'Statistics',
-    tabTeachers: 'Teachers',
-    tabGroups: 'Groups',
-    tabStudents: 'Students',
-    tabSettings: 'Settings',
     // The one interpolated key behind every group label in the app — see
     // lib/groups.ts's formatGroupName. Never build this name by concatenation.
     groupName: '{{grade}}-{{letter}} Group {{number}}',

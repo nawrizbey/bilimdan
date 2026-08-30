@@ -68,6 +68,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.end}
               className={({ isActive }) =>
                 `flex items-center gap-[11px] w-full text-left border-none cursor-pointer font-sans font-bold text-[14.5px] py-[11px] px-3 rounded-[13px] transition-colors ${
                   isActive ? 'bg-border-3 text-text' : 'text-text-soft hover:bg-border-3/60'

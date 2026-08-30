@@ -25,6 +25,11 @@ const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) =>
 const AdminApp = lazy(() => import('./screens/admin/AdminApp').then((m) => ({ default: m.AdminApp })));
 const TeacherScreen = lazy(() => import('./screens/TeacherScreen').then((m) => ({ default: m.TeacherScreen })));
 const SchoolScreen = lazy(() => import('./screens/SchoolScreen').then((m) => ({ default: m.SchoolScreen })));
+const StatsSection = lazy(() => import('./screens/school/StatsSection').then((m) => ({ default: m.StatsSection })));
+const TeachersSection = lazy(() => import('./screens/school/TeachersSection').then((m) => ({ default: m.TeachersSection })));
+const GroupsSection = lazy(() => import('./screens/school/GroupsSection').then((m) => ({ default: m.GroupsSection })));
+const StudentsSection = lazy(() => import('./screens/school/StudentsSection').then((m) => ({ default: m.StudentsSection })));
+const SettingsSection = lazy(() => import('./screens/school/SettingsSection').then((m) => ({ default: m.SettingsSection })));
 
 function App() {
   const loadSession = useAppStore((s) => s.loadSession);
@@ -68,6 +73,10 @@ function App() {
               </RequireTeacher>
             }
           />
+          {/* Each section of the administration panel is its own route so it
+              can be a sidebar entry, reloaded, and linked to — see
+              SchoolScreen's docstring. The guard sits on the layout, so it
+              covers every child without repeating itself. */}
           <Route
             path="school"
             element={
@@ -75,7 +84,13 @@ function App() {
                 <SchoolScreen />
               </RequireAdministrator>
             }
-          />
+          >
+            <Route index element={<StatsSection />} />
+            <Route path="teachers" element={<TeachersSection />} />
+            <Route path="groups" element={<GroupsSection />} />
+            <Route path="students" element={<StudentsSection />} />
+            <Route path="settings" element={<SettingsSection />} />
+          </Route>
           <Route path="profile" element={<ProfileScreen />} />
           <Route path="settings" element={<SettingsScreen />} />
         </Route>
