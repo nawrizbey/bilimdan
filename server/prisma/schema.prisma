@@ -107,31 +107,38 @@ model User {
   @@index([xp])
 }
 
-// A teacher's roster group ("guruh"). Students join either by entering
-// `joinCode` in Settings (POST /api/classes/join,
-// server/src/routes/classes.ts) or by being registered directly into the
-// group by their school's administrator (POST /api/school/register-student).
+// A teacher's roster group ("guruh"). Students are put into a group by their
+// school's administrator (POST /api/school/students,
+// server/src/routes/school.ts) — there is no self-join any more, which is why
+// `joinCode` is gone (docs/admin-panel-spec.md §0 decision #1).
 // Read-only monitoring for the teacher (server/src/routes/teacher.ts) and
 // administrator (server/src/routes/school.ts); no messaging.
+//
+// Identity is (grade, letter, groupNumber) rather than a free-text name: two
+// schools — or two administrators in one school — used to describe the same
+// thing three different ways ("5-A Klass", "6-A", "6-A"). Exactly one teacher
+// per group.
 model Class {
-  id        Int      @id @default(autoincrement())
-  name      String
-  // Sequential per school (1, 2, 3…), assigned at creation — a
-  // human-friendly "N-guruh" label alongside the free-text `name` an admin
-  // already chooses (e.g. name "5-A", groupNumber 1). Not a grade column:
-  // the grade stays implicit in `name`, same as before this field existed.
+  id          Int      @id @default(autoincrement())
+  schoolId    Int
+  grade       String // '5' | '6' — same domain as User.grade
+  letter      String // 'A' | 'B' | 'C' | 'D'
+  // Which of the two English groups a (grade, letter) class was split into —
+  // 1 or 2. Was previously sequential per school (1, 2, 3…), a different
+  // concept under the same name; see the migration for the remap.
   groupNumber Int
-  teacherId Int
-  schoolId  Int
-  joinCode  String   @unique
-  createdAt DateTime @default(now())
+  teacherId   Int
+  createdAt   DateTime @default(now())
 
   teacher User          @relation("TeacherClasses", fields: [teacherId], references: [id])
   school  School        @relation(fields: [schoolId], references: [id])
   members ClassMember[]
 
-  @@unique([schoolId, groupNumber])
+  // The display name ("6-B 2-guruh") is never stored: it is composed in the
+  // client from these three fields so it can be localized.
+  @@unique([schoolId, grade, letter, groupNumber])
   @@index([teacherId])
+  @@index([schoolId])
 }
 
 model ClassMember {

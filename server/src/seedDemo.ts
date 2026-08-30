@@ -4,11 +4,11 @@
  *   npm run seed:demo
  *
  * Creates a demo school in Nukus, a demo teacher (`demo_muǵallim`,
- * password `demo1234`) owning class "5-A klass", and 25 demo students with
+ * password `demo1234`) owning group 5-A/1, and 25 demo students with
  * a deliberately varied distribution (6 strong / 12 average / 5 weak /
  * 2 at-risk-inactive) so the teacher dashboard, leaderboard, and B4's future
  * risk view all have something real to show. The pre-existing `demo`
- * student (server/src/seed.ts) joins the class too and gets mid-range
+ * student (server/src/seed.ts) is put in the group too and gets mid-range
  * progress (~unit 4).
  *
  * Every demo username is prefixed `demo_` (except the legacy `demo` account,
@@ -39,7 +39,6 @@
 import 'dotenv/config';
 import { prisma } from './db';
 import { hashPassword } from './lib/auth';
-import { generateJoinCode, nextGroupNumber } from './lib/classCode';
 import { initialSrsState, nextLevel, reviewWord, type SrsState } from './lib/srs';
 import { BLOCK_ORDER, BLOCK_EXERCISE, chunkLessons, type BlockKey } from './lib/learnQueue';
 import { uzDateKey } from './lib/quests';
@@ -552,13 +551,16 @@ async function main() {
   // In case this account pre-existed from a partial run with the wrong role.
   await prisma.user.update({ where: { id: teacherId }, data: { role: 'teacher' } });
 
-  let cls = await prisma.class.findFirst({ where: { teacherId, name: '5-A klass' } });
+  // The demo group's identity, in the (grade, letter, groupNumber) shape a
+  // group has had since docs/admin-panel-spec.md §2 — "5-A klass" as a stored
+  // name is gone, and the display label is composed in the client.
+  const demoGroup = { grade: '5', letter: 'A', groupNumber: 1 };
+  let cls = await prisma.class.findFirst({ where: { schoolId: school.id, ...demoGroup } });
   if (!cls) {
-    const [joinCode, groupNumber] = await Promise.all([generateJoinCode(), nextGroupNumber(school.id)]);
-    cls = await prisma.class.create({ data: { name: '5-A klass', teacherId, schoolId: school.id, joinCode, groupNumber } });
-    console.log(`Created class "5-A klass" (join code ${joinCode})`);
+    cls = await prisma.class.create({ data: { ...demoGroup, teacherId, schoolId: school.id } });
+    console.log('Created group 5-A (1)');
   } else {
-    console.log(`Class "5-A klass" already exists (join code ${cls.joinCode})`);
+    console.log('Group 5-A (1) already exists');
   }
 
   // --- lesson map, shared by every student ---
@@ -614,7 +616,7 @@ async function main() {
 Demo dataset ready.
   Teacher login:  demo_muǵallim / ${DEMO_PASSWORD}
   Student logins: demo_student01..25 / ${DEMO_PASSWORD}  (or the existing demo / demo1234)
-  Class:          5-A klass (join code ${cls.joinCode})
+  Group:          5-A, guruh 1
 
 Run "npm run backfill:activity" next so GET /api/admin/metrics reflects this
 history too (it only backfills days that don't already have a live

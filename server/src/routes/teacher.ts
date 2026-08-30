@@ -2,7 +2,6 @@ import { Router } from 'express';
 import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { badRequest, forbidden, notFound } from '../lib/errors';
-import { generateJoinCode, nextGroupNumber } from '../lib/classCode';
 import { parseWordLang, resolveWordText } from '../lib/wordText';
 import { getClassRoster } from '../lib/rosterQuery';
 import { requireRole } from '../lib/requireRole';
@@ -37,9 +36,11 @@ teacherRouter.get('/classes', async (req, res, next) => {
     res.json({
       classes: classes.map((c) => ({
         id: c.id,
-        name: c.name,
+        // The display name ("6-B 2-guruh") is composed in the client from
+        // these three so it can be localized — see docs/admin-panel-spec.md §5.
+        grade: c.grade,
+        letter: c.letter,
         groupNumber: c.groupNumber,
-        joinCode: c.joinCode,
         memberCount: c._count.members,
         createdAt: c.createdAt,
       })),
@@ -49,22 +50,10 @@ teacherRouter.get('/classes', async (req, res, next) => {
   }
 });
 
-teacherRouter.post('/classes', async (req, res, next) => {
-  try {
-    const userId = req.userId!;
-    const teacher = await requireTeacher(userId);
-    const { name } = req.body ?? {};
-    if (typeof name !== 'string' || !name.trim()) throw badRequest('Klass atı kiritilmegen', 'CLASS_NAME_REQUIRED');
-
-    const [joinCode, groupNumber] = await Promise.all([generateJoinCode(), nextGroupNumber(teacher.schoolId)]);
-    const cls = await prisma.class.create({
-      data: { name: name.trim(), teacherId: userId, schoolId: teacher.schoolId, joinCode, groupNumber },
-    });
-    res.json({ class: { id: cls.id, name: cls.name, groupNumber: cls.groupNumber, joinCode: cls.joinCode, memberCount: 0, createdAt: cls.createdAt } });
-  } catch (err) {
-    next(err);
-  }
-});
+// Groups are created by the school's administrator now
+// (POST /api/school/groups), not by teachers — a teacher inventing their own
+// group would have no grade/letter/number the administrator agreed to. See
+// docs/admin-panel-spec.md §4.
 
 teacherRouter.get('/classes/:id/roster', async (req, res, next) => {
   try {
