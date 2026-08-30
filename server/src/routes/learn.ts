@@ -162,6 +162,7 @@ learnRouter.get('/path', requireAuth, async (req, res, next) => {
           emoji: u.emoji,
           order: u.order,
           wordsCount: u.wordsCount,
+          knownCount: u.knownCount,
           lessons: u.lessons,
           complete: u.complete,
           locked: u.locked,
