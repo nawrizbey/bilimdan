@@ -110,6 +110,28 @@ button:not(:disabled):active {
   40%, 60% { transform: translateX(4px); }
 }
 
+/* Printing. The only surface in this app meant to reach paper is the school
+   panel's one-time generated-credentials sheet (docs/admin-panel-spec.md
+   §3.4): the passwords exist in readable form exactly once, so the school has
+   to be able to walk away with them. That dialog is portalled to <body> and
+   tagged `.print-surface`; printing hides its siblings (the app shell, the
+   scrim's fixed positioning) and drops its own controls, leaving the table. */
+@media print {
+  body:has(.print-surface) > *:not(.print-surface) {
+    display: none !important;
+  }
+  .print-surface {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .print-surface .no-print {
+    display: none !important;
+  }
+}
+
 .animate-floaty { animation: floaty 4s ease-in-out infinite; }
 .animate-pop { animation: pop .35s ease; }
 .animate-ring { animation: ring 1.1s ease-out infinite; }

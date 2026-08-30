@@ -14,7 +14,6 @@ import { getTodayQuests } from '../lib/questsApi';
 import { gradeOffline } from '../lib/offlineGrade';
 import { clearOfflineQueue, enqueueOfflineAnswer } from '../lib/offlineQueue';
 import { clearPerUserApiCaches } from '../lib/apiCache';
-import { joinClass as apiJoinClass } from '../lib/classesApi';
 import type {
   ApiBadge,
   ApiUnit,
@@ -34,7 +33,6 @@ import type {
   LearnQueueItem,
   LearnSessionUnit,
   LearnSummaryResponse,
-  LocationsResponse,
   SkillBands,
   SkillsProgress,
   ApiTopicDetail,
@@ -43,23 +41,6 @@ import type {
   TopicCompleteResponse,
   UnitWordsResponse,
 } from '../types/api';
-
-/** `grade` is the student's school year. It is stored on the User row and is
- * what the admin metrics screen's per-grade breakdown counts, so it has to be
- * asked for rather than assumed — signup used to hardcode every account to
- * grade 5, which made that breakdown meaningless for real users. */
-export const SIGNUP_GRADES = ['5', '6'] as const;
-export type SignupGrade = (typeof SIGNUP_GRADES)[number];
-
-interface SignupForm {
-  fullName: string;
-  username: string;
-  password: string;
-  grade: SignupGrade;
-  regionId: number | null;
-  districtId: number | null;
-  schoolId: number | null;
-}
 
 interface SettingsToggles {
   mic: boolean;
@@ -139,15 +120,8 @@ interface AppState {
   skills: SkillBands;
   skillsProgress: SkillsProgress;
 
-  signupForm: SignupForm;
-  setSignupField: <K extends keyof SignupForm>(field: K, value: SignupForm[K]) => void;
-
-  locations: LocationsResponse | null;
-  loadLocations: () => Promise<void>;
-
   loadSession: () => Promise<void>;
   login: (username: string, password: string, remember?: boolean) => Promise<void>;
-  signup: () => Promise<void>;
   logout: () => void;
 
   // Units (Lessons)
@@ -242,23 +216,12 @@ interface AppState {
   settings: SettingsToggles;
   toggleSetting: (key: keyof SettingsToggles) => Promise<void>;
   setGoalMin: (min: number) => Promise<void>;
-  joinClass: (code: string) => Promise<string>;
   // TASK.md B1 — switches the UI language immediately (client-side), and
   // persists it server-side for a logged-in user so it follows the account
   // across devices. Safe to call while logged out (e.g. from the landing
   // page or login screen) — it just skips the server half then.
   setUiLang: (lang: SupportedLang) => Promise<void>;
 }
-
-const emptySignupForm: SignupForm = {
-  fullName: '',
-  username: '',
-  password: '',
-  grade: '5',
-  regionId: null,
-  districtId: null,
-  schoolId: null,
-};
 
 const emptySkills: SkillBands = { listening: null, reading: null, writing: null, speaking: null };
 const emptySkillsProgress: SkillsProgress = {
@@ -386,27 +349,6 @@ export const useAppStore = create<AppState>((set, get) => {
   skills: emptySkills,
   skillsProgress: emptySkillsProgress,
 
-  signupForm: emptySignupForm,
-  setSignupField: (field, value) =>
-    set((s) => {
-      const next = { ...s.signupForm, [field]: value };
-      if (field === 'regionId') {
-        next.districtId = null;
-        next.schoolId = null;
-      }
-      if (field === 'districtId') {
-        next.schoolId = null;
-      }
-      return { signupForm: next };
-    }),
-
-  locations: null,
-  loadLocations: async () => {
-    if (get().locations) return;
-    const data = await api.get<LocationsResponse>('/api/locations');
-    set({ locations: data });
-  },
-
   loadSession: async () => {
     const token = getToken();
     if (!token) {
@@ -429,21 +371,6 @@ export const useAppStore = create<AppState>((set, get) => {
     set({ ...userToFields(user), authStatus: 'authenticated' });
   },
 
-  signup: async () => {
-    const f = get().signupForm;
-    const { token, user } = await api.post<AuthResponse>('/api/auth/signup', {
-      fullName: f.fullName,
-      username: f.username,
-      password: f.password,
-      grade: f.grade,
-      regionId: f.regionId,
-      districtId: f.districtId,
-      schoolId: f.schoolId,
-    });
-    setToken(token);
-    set({ ...userToFields(user), authStatus: 'authenticated', signupForm: emptySignupForm });
-  },
-
   logout: () => {
     setToken(null);
     // Clearing the token is not enough on a shared device: the service worker
@@ -455,7 +382,6 @@ export const useAppStore = create<AppState>((set, get) => {
     set({
       authStatus: 'unauthenticated',
       userId: null,
-      signupForm: emptySignupForm,
       studentName: '',
       role: 'student',
       region: '',
@@ -899,10 +825,6 @@ export const useAppStore = create<AppState>((set, get) => {
   setGoalMin: async (min) => {
     set({ goalMin: min });
     await syncUser(api.patch<{ user: ApiUser }>('/api/profile', { goalMin: min }));
-  },
-  joinClass: async (code) => {
-    const { className } = await apiJoinClass(code);
-    return className;
   },
   setUiLang: async (lang) => {
     setLang(lang);

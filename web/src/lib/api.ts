@@ -63,4 +63,7 @@ export const api = {
     request<T>(path, { method: 'POST', body: body !== undefined ? JSON.stringify(body) : undefined }),
   patch: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: 'PATCH', body: body !== undefined ? JSON.stringify(body) : undefined }),
+  // Named `del` because `delete` is a reserved word. Typed `<T = void>` so the
+  // common 204-No-Content case needs no type argument at the call site.
+  del: <T = void>(path: string) => request<T>(path, { method: 'DELETE' }),
 };

@@ -5,7 +5,8 @@ import { LoadError } from '../components/LoadError';
 import { RosterTable } from '../components/RosterTable';
 import { ApiError } from '../lib/api';
 import { getErrorMessage } from '../lib/errorMessage';
-import { createTeacherClass, getClassHardWords, getClassRoster, getTeacherClasses } from '../lib/teacherApi';
+import { formatGroupName } from '../lib/groups';
+import { getClassHardWords, getClassRoster, getTeacherClasses } from '../lib/teacherApi';
 import type { ClassRosterEntry, HardWordAggregate, TeacherClass } from '../types/api';
 
 export function TeacherScreen() {
@@ -16,8 +17,6 @@ export function TeacherScreen() {
   const [hardWords, setHardWords] = useState<HardWordAggregate[] | null>(null);
   const [loadedFor, setLoadedFor] = useState<number | null>(null);
   const rosterLoading = selectedId != null && loadedFor !== selectedId;
-  const [newName, setNewName] = useState('');
-  const [creating, setCreating] = useState(false);
   const [error, setError] = useState('');
 
   const [reloadKey, setReloadKey] = useState(0);
@@ -64,22 +63,6 @@ export function TeacherScreen() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId]);
-
-  async function handleCreateClass() {
-    if (!newName.trim() || creating) return;
-    setCreating(true);
-    setError('');
-    try {
-      const { class: cls } = await createTeacherClass(newName.trim());
-      setClasses((prev) => [cls, ...(prev ?? [])]);
-      setSelectedId(cls.id);
-      setNewName('');
-    } catch (err) {
-      setError(err instanceof ApiError ? getErrorMessage(t, err) : String(err));
-    } finally {
-      setCreating(false);
-    }
-  }
 
   // Order matters: a failed initial load leaves `classes` null forever, so
   // checking only for null below would spin the loader for good with the
@@ -131,32 +114,13 @@ export function TeacherScreen() {
                       : { background: '#F8FAFC', border: '2px solid #E8EDF3' }
                   }
                 >
-                  <div className="font-display font-extrabold text-[15px] text-text">{c.name}</div>
-                  <div className="text-[12px] font-bold text-text-softer">
-                    {t('teacher.memberCount', { count: c.memberCount })} · {t('teacher.joinCodeLabel')}: <span className="font-mono">{c.joinCode}</span>
-                  </div>
+                  <div className="font-display font-extrabold text-[15px] text-text">{formatGroupName(t, c)}</div>
+                  <div className="text-[12px] font-bold text-text-softer">{t('teacher.memberCount', { count: c.memberCount })}</div>
                 </button>
               );
             })}
           </div>
         )}
-
-        <div className="flex gap-2">
-          <input
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            placeholder={t('teacher.createClassPlaceholder') ?? undefined}
-            className="flex-1 rounded-[12px] border-2 border-border-2 px-3 py-2 text-[14px] font-bold outline-none focus:border-[#7C3AED]"
-          />
-          <button
-            onClick={handleCreateClass}
-            disabled={creating || !newName.trim()}
-            className="rounded-[12px] px-4 py-2 font-display font-extrabold text-[14px] text-white cursor-pointer disabled:opacity-50"
-            style={{ background: '#7C3AED' }}
-          >
-            {t('teacher.createClassBtn')}
-          </button>
-        </div>
       </div>
 
       {selectedId != null && (

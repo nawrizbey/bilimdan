@@ -237,11 +237,11 @@ export interface UnitWordsResponse {
 
 // --- Teacher dashboard (class monitoring) ---
 
-export interface TeacherClass {
+/** A group as its own teacher sees it. `name` and `joinCode` are gone with
+ * docs/admin-panel-spec.md §2 — the display name is composed client-side from
+ * the identity triple (see lib/groups.ts) and nothing self-joins any more. */
+export interface TeacherClass extends GroupIdentity {
   id: number;
-  name: string;
-  groupNumber: number;
-  joinCode: string;
   memberCount: number;
   createdAt: string;
 }
@@ -284,37 +284,108 @@ export interface HardWordAggregate {
   totalLapses: number;
 }
 
-// --- School dashboard (administrator role, TASK.md B3 — renamed from
-// "director" 2026-08-26, same scope, now also registers teachers/students) ---
+// ---------------------------------------------------------------------------
+// School administration panel — docs/admin-panel-spec.md §3.
+//
+// The administrator account is the school itself (one login per school). Every
+// route below is scoped server-side to that account's own schoolId; nothing
+// here ever carries a client-supplied school.
+// ---------------------------------------------------------------------------
+
+/** The three columns that identify a group. There is no stored name: the
+ * label a human reads is composed from these by `formatGroupName` in
+ * lib/groups.ts so it can be localized (spec §2, §5). */
+export interface GroupIdentity {
+  /** '5' | '6' — same domain as `ApiUser.grade`. */
+  grade: string;
+  /** 'A' | 'B' | 'C' | 'D'. */
+  letter: string;
+  /** 1 | 2 — which of the two English groups (grade, letter) was split into. */
+  groupNumber: number;
+}
+
+/** A group reference as it is embedded in a student row. */
+export interface GroupRef extends GroupIdentity {
+  id: number;
+}
+
+export interface SchoolIdentity {
+  name: string;
+  district: string;
+  region: string;
+}
+
+export interface SchoolOverviewGroup extends GroupRef {
+  teacherName: string;
+  studentCount: number;
+  avgXp: number;
+  activeWeek: number;
+}
 
 export interface SchoolOverview {
+  school: SchoolIdentity;
   totals: {
-    studentsRegistered: number;
-    activeThisWeek: number;
-    wordsLearnedSchoolWide: number;
-    averageStreak: number;
+    teachers: number;
+    groups: number;
+    students: number;
+    activeToday: number;
+    activeWeek: number;
   };
+  /** Last 30 days. */
   sparkline: { dateKey: string; activeCount: number }[];
+  groups: SchoolOverviewGroup[];
 }
 
-export interface SchoolClassSummary {
-  id: number;
-  name: string;
-  groupNumber: number;
-  teacherName: string;
-  teacherId: number;
-  memberCount: number;
-  averageWordsKnown: number;
-  activeThisWeekShare: number;
-}
-
-export interface SchoolTeacherSummary {
+export interface SchoolTeacher {
   id: number;
   fullName: string;
   username: string;
-  classCount: number;
+  groupCount: number;
+  createdAt: string;
+}
+
+export interface SchoolGroup extends GroupRef {
+  teacher: { id: number; fullName: string };
   studentCount: number;
-  averageWordsKnown: number;
+}
+
+export interface SchoolStudent {
+  id: number;
+  fullName: string;
+  username: string;
+  grade: string;
+  /** Null only for a legacy account that predates administrator-only
+   * enrolment — every student created through this panel has a group. */
+  group: GroupRef | null;
+  xp: number;
+  wordsKnownCount: number;
+  lastActiveDate: string | null;
+}
+
+export interface SchoolStudentsPage {
+  students: SchoolStudent[];
+  total: number;
+}
+
+/** The server generates the username and the password and returns them
+ * **once** (spec §3.4) — they are hashed at rest and unrecoverable
+ * afterwards, only resettable. Everything shaped like this has to reach a
+ * printable/copyable surface before the admin navigates away. */
+export interface GeneratedCredential {
+  id: number;
+  fullName: string;
+  username: string;
+  password: string;
+}
+
+export interface SchoolCreatedStudent extends GeneratedCredential {
+  group: GroupRef;
+}
+
+export interface SchoolSettings {
+  school: SchoolIdentity;
+  /** The administrator's own account — the only thing this panel may edit. */
+  admin: { username: string; fullName: string };
 }
 
 export interface ApiBadge {

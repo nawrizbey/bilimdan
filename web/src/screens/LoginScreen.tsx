@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MascotIcon } from '../components/MascotIcon';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
@@ -177,13 +177,6 @@ export function LoginScreen() {
           >
             {t('login.demoTeacherLogin')}
           </button>
-
-          <div className="text-center text-[14px] font-bold text-text-softer">
-            {t('login.noAccount')}{' '}
-            <Link to="/signup" className="text-primary font-extrabold">
-              {t('login.signupLink')}
-            </Link>
-          </div>
         </form>
       </div>
     </div>

@@ -1,7 +1,7 @@
-// Shared text-input/select styling for the app's plain HTML forms
-// (SignupScreen's self-signup, SchoolScreen's admin registration forms) —
-// factored out after both screens had grown byte-for-byte identical
-// border/focus/error logic, differing only in padding size.
+// Shared text-input/select styling for the app's plain HTML forms — every
+// form in the school administration panel, plus its dialogs. Factored out
+// after two screens had grown byte-for-byte identical border/focus/error
+// logic, differing only in padding size.
 export type FormFieldSize = 'default' | 'compact';
 
 const PADDING: Record<FormFieldSize, string> = {
