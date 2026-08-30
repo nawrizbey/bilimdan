@@ -225,17 +225,31 @@ export function AdminMetrics() {
   const [to, setTo] = useState(() => todayKey());
   const [metrics, setMetrics] = useState<AdminMetrics | null>(null);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  // Derived from which range the data in state actually covers, rather than a
+  // stored flag flipped synchronously at the top of the effect. The cancelled
+  // flag matters here more than anywhere else in the admin panel: changing the
+  // date pickers quickly fires overlapping requests, and without it a slower
+  // earlier response could land last and overwrite the newer range's numbers.
+  const [loadedRange, setLoadedRange] = useState<string | null>(null);
+  const loading = loadedRange !== `${from}..${to}`;
 
   useEffect(() => {
-    setLoading(true);
-    setError('');
+    let cancelled = false;
     adminFetch(`/metrics?from=${from}&to=${to}`)
       .then((data) => {
+        if (cancelled) return;
         if (data) setMetrics(data as AdminMetrics);
+        setError('');
+        setLoadedRange(`${from}..${to}`);
       })
-      .catch(() => setError('Failed to load metrics'))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (cancelled) return;
+        setError('Failed to load metrics');
+        setLoadedRange(`${from}..${to}`);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [from, to]);
 
   function handleExportCsv() {

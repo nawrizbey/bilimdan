@@ -43,15 +43,10 @@ export function DictationPhase({
     playTimerRef.current = setTimeout(() => setIsPlaying(false), 2000);
   }
 
+  // Mount-only: GameSessionScreen keys this component on `wordIndex`, so a new
+  // word is a fresh mount and the input/result/isPlaying state above is
+  // already back at its initial value.
   useEffect(() => {
-    if (resultTimerRef.current) clearTimeout(resultTimerRef.current);
-    if (playTimerRef.current) clearTimeout(playTimerRef.current);
-
-    setInput('');
-    setResult(null);
-    setIsPlaying(false);
-
-    // Capture current word so the closure is never stale
     const currentEn = word.en;
 
     const mountTimer = setTimeout(() => {
@@ -67,7 +62,7 @@ export function DictationPhase({
       if (playTimerRef.current) clearTimeout(playTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIndex, word.id]);
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

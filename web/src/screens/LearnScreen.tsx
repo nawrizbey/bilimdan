@@ -124,7 +124,22 @@ export function LearnScreen() {
 
   if (!learnPath) return <ContentLoader />;
 
-  let foundActiveRow = false;
+  // The "active" row is the first reachable, not-yet-complete lesson across
+  // every unit — it gets the scroll anchor. Resolved up front rather than by
+  // flipping a `let` flag inside the render's .map: mutating a variable
+  // during render is not safe under concurrent rendering (a re-entered or
+  // abandoned render leaves the flag set), and it is what the
+  // react-hooks/immutability rule flags here.
+  const activeRow = (() => {
+    for (const unit of learnPath.units) {
+      for (const lesson of unit.lessons) {
+        if (isLessonReachable(unit, lesson.index) && !lesson.complete) {
+          return { unitId: unit.id, lessonIndex: lesson.index };
+        }
+      }
+    }
+    return null;
+  })();
 
   return (
     <div className="animate-pop max-w-[640px] mx-auto relative pb-16">
@@ -197,8 +212,7 @@ export function LearnScreen() {
                   const reachable = isLessonReachable(unit, lesson.index);
                   const doneCount = lesson.blocks.filter((b) => b.done).length;
                   const pct = Math.round((doneCount / lesson.blocks.length) * 100);
-                  const isActiveRow = reachable && !lesson.complete && !foundActiveRow;
-                  if (isActiveRow) foundActiveRow = true;
+                  const isActiveRow = activeRow?.unitId === unit.id && activeRow.lessonIndex === lesson.index;
 
                   return (
                     <div

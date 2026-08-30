@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { TypeAnswerData } from '../../types/api';
-import { CheckButton, TopicCard, TopicPrompt, TopicTextInput, type TopicExerciseProps } from './shared';
+import { CheckButton, TopicCard, TopicPrompt, TopicTextInput } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** "Answer the question in a full sentence" — free typing, graded server-side
  * against a list of accepted answers with typo tolerance. `hint` is optional

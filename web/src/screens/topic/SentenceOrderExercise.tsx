@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SentenceOrderData } from '../../types/api';
-import { CheckButton, TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
+import { CheckButton, TopicCard, TopicPrompt } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 interface Token {
   id: number;

@@ -51,7 +51,17 @@ export function BattleScreen() {
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
   const [showJoinInput, setShowJoinInput] = useState(false);
   const [joinCode, setJoinCode] = useState('');
-  const [joiningRoom, setJoiningRoom] = useState(false);
+  // Tracks only the local intent to join; whether the spinner is still
+  // showing is derived from it below. Storing the spinner itself meant an
+  // effect flipping it off whenever the server answered — a synchronous
+  // setState in an effect, and one more place this could get out of step
+  // with the actual battle status.
+  const [joinRequested, setJoinRequested] = useState(false);
+  // The spinner runs from the moment the code is sent until the server has
+  // actually answered — connectAndSend's onOpen fires before that, so "socket
+  // open" is not the signal. A rejected code (battleRoomError) or a made match
+  // (status 'matched') is.
+  const joiningRoom = joinRequested && !battleRoomError && battleStatus !== 'matched';
 
   const clearReconnectTimers = () => {
     if (reconnectTimeoutRef.current) {
@@ -158,7 +168,7 @@ export function BattleScreen() {
     if (!navigator.onLine) {
       setConnectError(t('battle.offlineError'));
       battleReset();
-      setJoiningRoom(false);
+      setJoinRequested(false);
       return;
     }
     const ws = connectBattleSocket((msg) => {
@@ -170,7 +180,7 @@ export function BattleScreen() {
       if (msg.type === 'error') {
         setConnectError(t('battle.connectError'));
         battleReset();
-        setJoiningRoom(false);
+        setJoinRequested(false);
       }
     });
     if (!ws) {
@@ -186,7 +196,7 @@ export function BattleScreen() {
       // to 'idle', where connectError already renders.
       setConnectError(t('battle.connectError'));
       battleReset();
-      setJoiningRoom(false);
+      setJoinRequested(false);
     };
     wsRef.current = ws;
   };
@@ -205,19 +215,12 @@ export function BattleScreen() {
     const code = joinCode.trim().toUpperCase();
     if (code.length !== 4 || joiningRoom) return;
     battleClearRoomError();
-    setJoiningRoom(true);
+    setJoinRequested(true);
     // Deliberately doesn't touch battleStatus — a joiner isn't "waiting for
     // a friend" the way the creator is, this is just a brief connect step
     // before match:found fires.
     connectAndSend((ws) => sendRoomJoin(ws, code));
   };
-
-  // Clears the joining spinner once we know the outcome (matched, or the
-  // server rejected the code) — connectAndSend's onOpen fires before the
-  // server has actually responded to room:join.
-  useEffect(() => {
-    if (battleRoomError || battleStatus === 'matched') setJoiningRoom(false);
-  }, [battleRoomError, battleStatus]);
 
   const handleWordSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();

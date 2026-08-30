@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import type { TransformData } from '../../types/api';
-import {
-  BlankedSentence,
-  CheckButton,
-  TopicCard,
-  TopicPrompt,
-  TopicTextInput,
-  type TopicExerciseProps,
-} from './shared';
+import { BlankedSentence, CheckButton, TopicCard, TopicPrompt, TopicTextInput } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** "Complete the sentence using the word in brackets" — the prompt carries a
  * `___` gap and `hint` is the base word the student has to reshape (e.g. shy →

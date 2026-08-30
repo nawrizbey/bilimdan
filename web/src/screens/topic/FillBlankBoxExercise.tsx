@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FillBlankBoxData } from '../../types/api';
-import { BlankedSentence, TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
+import { BlankedSentence, TopicCard, TopicPrompt } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** "Complete the sentence" with a shared word bank underneath. Tapping a chip
  * drops it into the gap; tapping the filled gap clears it again so the student

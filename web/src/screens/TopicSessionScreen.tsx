@@ -24,7 +24,7 @@ import { TransformExercise } from './topic/TransformExercise';
 import { TypeAnswerExercise } from './topic/TypeAnswerExercise';
 import { EventOrderExercise } from './topic/EventOrderExercise';
 import { TopicIntroCard } from './topic/TopicIntroCard';
-import { TOPIC_ACCENT, localizedText } from './topic/shared';
+import { TOPIC_ACCENT, localizedText } from './topic/topicKit';
 
 /** How long the verdict stays on screen before the next exercise mounts —
  * matches the learn module's reveal pacing. Wrong answers linger longer so
@@ -79,7 +79,12 @@ export function TopicSessionScreen() {
   const resetTopicSession = useAppStore((s) => s.resetTopicSession);
   const settings = useAppStore((s) => s.settings);
 
-  const [loading, setLoading] = useState(true);
+  // Derived, not stored: `loading` is simply "the unit in the URL is not the
+  // one we have finished loading". Storing it meant flipping it to true
+  // synchronously inside the effect below on every unit change, which costs an
+  // extra render and is what react-hooks/set-state-in-effect flags.
+  const [loadedUnit, setLoadedUnit] = useState<number | null>(null);
+  const loading = loadedUnit !== unitNum;
   const [verdict, setVerdict] = useState<null | { correct: boolean; expected?: string; almost?: boolean }>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -88,9 +93,8 @@ export function TopicSessionScreen() {
       navigate('/app/new-topic', { replace: true });
       return;
     }
-    setLoading(true);
     startTopic(unitNum)
-      .then(() => setLoading(false))
+      .then(() => setLoadedUnit(unitNum))
       .catch((err) => {
         console.error('Topic start failed:', err);
         navigate('/app/new-topic', { replace: true });

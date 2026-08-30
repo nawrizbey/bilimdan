@@ -88,7 +88,7 @@ export function FillBlankPhase({
   totalWords,
 }: Props) {
   const { t } = useTranslation();
-  const [options, setOptions] = useState<string[]>(() =>
+  const [options] = useState<string[]>(() =>
     shuffle([word.en, ...distractors.slice(0, 3)]),
   );
   const [selected, setSelected] = useState<number | null>(null);
@@ -96,14 +96,12 @@ export function FillBlankPhase({
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Reset when word changes
-  useEffect(() => {
+  // No per-word reset effect: GameSessionScreen keys this component on
+  // `wordIndex`, so a new word remounts it and the lazy initializer above
+  // reshuffles the options on its own.
+  useEffect(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    setOptions(shuffle([word.en, ...distractors.slice(0, 3)]));
-    setSelected(null);
-    setResult(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIndex, word.en]);
+  }, []);
 
   // Derive display sentence
   const { sentence: blanked, ok } = blankSentence(word.example ?? '', word.en);

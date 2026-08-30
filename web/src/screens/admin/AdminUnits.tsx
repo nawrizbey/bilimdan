@@ -44,11 +44,23 @@ export function AdminUnits() {
   const [addingWord, setAddingWord] = useState(false);
   const [wordError, setWordError] = useState('');
 
+  // Split in two on purpose. `requestUnits` only fetches — it touches no
+  // state, so the mount effect below can call it and write state purely from
+  // the promise callbacks. `fetchUnits` is the version the event handlers use,
+  // where showing the spinner again is wanted.
+  async function requestUnits(): Promise<Unit[] | null> {
+    const data = await adminFetch('/units');
+    return data ? (data.units as Unit[]) : null;
+  }
+
   async function fetchUnits() {
     setLoading(true);
     try {
-      const data = await adminFetch('/units');
-      if (data) setUnits(data.units as Unit[]);
+      const units = await requestUnits();
+      if (units) setUnits(units);
+      // Cleared on success rather than optimistically before the request, so
+      // a stale error survives exactly as long as it is still true.
+      setError('');
     } catch {
       setError('Failed to load units');
     } finally {
@@ -57,7 +69,22 @@ export function AdminUnits() {
   }
 
   useEffect(() => {
-    void fetchUnits();
+    let cancelled = false;
+    requestUnits()
+      .then((units) => {
+        if (cancelled) return;
+        if (units) setUnits(units);
+        setError('');
+        setLoading(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError('Failed to load units');
+        setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function fetchWords(unitId: number) {

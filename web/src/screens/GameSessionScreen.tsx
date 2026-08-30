@@ -58,7 +58,11 @@ export function GameSessionScreen() {
   const currentUnitWords = useAppStore((s) => s.currentUnitWords);
   const ensureCurrentUnit = useAppStore((s) => s.ensureCurrentUnit);
 
-  const [words, setWords] = useState<ApiWord[]>([]);
+  // Read straight from the store rather than mirrored into local state by an
+  // effect. The mirror existed to hold the previous unit's words while a new
+  // one loaded, but `loading` already covers that window — and holding them
+  // meant switching to a unit with no words left the old ones on screen.
+  const words = currentUnitWords;
   const [loading, setLoading] = useState(true);
 
   // single-word game state
@@ -79,12 +83,6 @@ export function GameSessionScreen() {
       setLoading(false);
     })();
   }, [ensureCurrentUnit]);
-
-  useEffect(() => {
-    if (currentUnitWords.length > 0) {
-      setWords(currentUnitWords);
-    }
-  }, [currentUnitWords]);
 
   const handleCorrect = useCallback(() => {
     setCorrect((c) => c + 1);
@@ -194,7 +192,7 @@ export function GameSessionScreen() {
     const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-6 max-w-[400px] mx-auto text-center">
-        {stars === 3 && <Confetti active />}
+        {stars === 3 && <Confetti />}
         <div className="text-[64px] leading-none">{meta.emoji}</div>
         <div className="font-display font-extrabold text-[28px] text-text">
           {stars === 3 ? t('games.session.resultGreat') : stars === 2 ? t('games.session.resultGood') : t('games.session.resultKeepGoing')}
@@ -246,6 +244,14 @@ export function GameSessionScreen() {
   }
 
   // Header shown for single-word games
+  //
+  // The single-word phases below are keyed on `wordIdx`, so advancing to the
+  // next word remounts them. That remount IS their reset: each phase's
+  // per-word state (input, result, shuffled options, flash countdown) simply
+  // returns to its initial value, instead of every phase carrying an effect
+  // that re-sets each piece of state by hand whenever `wordIndex` changed —
+  // effects that had to be kept in sync with the initial values, and that
+  // fired an extra render each time.
   const showHeader = !meta.isMulti;
   const currentWord = words[wordIdx];
   const distractors = getDistractors(words, currentWord?.id ?? -1);
@@ -301,6 +307,7 @@ export function GameSessionScreen() {
       )}
       {gameType === 'fillblank' && currentWord && (
         <FillBlankPhase
+          key={wordIdx}
           word={currentWord}
           distractors={distractors}
           onCorrect={handleCorrect}
@@ -312,6 +319,7 @@ export function GameSessionScreen() {
       )}
       {gameType === 'missing' && currentWord && (
         <MissingLetterPhase
+          key={wordIdx}
           word={currentWord}
           onCorrect={handleCorrect}
           onWrong={handleWrong}
@@ -322,6 +330,7 @@ export function GameSessionScreen() {
       )}
       {gameType === 'dictation' && currentWord && (
         <DictationPhase
+          key={wordIdx}
           word={currentWord}
           onCorrect={handleCorrect}
           onWrong={handleWrong}
@@ -332,6 +341,7 @@ export function GameSessionScreen() {
       )}
       {gameType === 'sprint' && currentWord && (
         <FlashcardSprintPhase
+          key={wordIdx}
           word={currentWord}
           onCorrect={handleCorrect}
           onWrong={handleWrong}
@@ -342,6 +352,7 @@ export function GameSessionScreen() {
       )}
       {gameType === 'scramble' && currentWord && (
         <SentenceScramblePhase
+          key={wordIdx}
           word={currentWord}
           onCorrect={handleCorrect}
           onWrong={handleWrong}

@@ -134,7 +134,7 @@ export function DashboardScreen() {
 
   return (
     <div className="animate-pop max-w-[1180px]">
-      <Confetti active={questCelebration} />
+      {questCelebration && <Confetti />}
       {/* HERO */}
       <div
         className="relative overflow-hidden rounded-[26px] p-6 sm:p-[32px_36px] flex flex-col sm:flex-row items-center gap-6"

@@ -110,41 +110,25 @@ export function MissingLetterPhase({
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Reset when word changes
-  useEffect(() => {
+  // No per-word reset effect: GameSessionScreen keys this component on
+  // `wordIndex`, so a new word remounts it and the lazy initializer above
+  // rebuilds the tiles on its own.
+  useEffect(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    setState(buildInitialState(word.en));
-  }, [wordIndex, word.en]);
+  }, []);
 
   // Build lookup: tileId → tile
   const tileById = new Map(pool.map((t) => [t.id, t]));
 
-  // Auto-check when all blanks filled
-  useEffect(() => {
-    const { positions: pos, filledSlots: slots, result: res, pool: p } = state;
-    if (res !== null) return;
-    if (slots.length === 0) return;
-    if (!slots.every((s) => s !== null)) return;
-
-    const lookup = new Map(p.map((t) => [t.id, t]));
-    const target = word.en.toLowerCase();
-    const isCorrect = pos.every((position, blankIdx) => {
-      const tileId = slots[blankIdx]!;
-      return (lookup.get(tileId)?.letter ?? '') === target[position];
-    });
-
-    if (isCorrect) {
-      setState((prev) => ({ ...prev, result: 'correct' }));
-      speak(word.en);
-      timerRef.current = setTimeout(() => onCorrect(), 1000);
-    } else {
-      setState((prev) => ({ ...prev, result: 'wrong' }));
-      timerRef.current = setTimeout(() => onWrong(), 1200);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.filledSlots]);
-
-  // Tap a pool tile → fill the first empty blank
+  // Tap a pool tile → fill the first empty blank, and grade if that was the
+  // last one.
+  //
+  // Grading lives here rather than in an effect watching `filledSlots`:
+  // filling the final blank is the only way the answer can become complete,
+  // so this is the event that decides it. As an effect it graded through a
+  // stale closure over `onCorrect`/`onWrong`/`word`, needed an
+  // exhaustive-deps suppression to stay quiet about that, and cost an extra
+  // render before the verdict appeared.
   function handleTileTap(tileId: number) {
     if (result !== null) return;
     const tile = pool.find((t) => t.id === tileId);
@@ -152,11 +136,34 @@ export function MissingLetterPhase({
     const firstEmpty = filledSlots.findIndex((s) => s === null);
     if (firstEmpty === -1) return;
 
+    const nextPool = pool.map((t) => (t.id === tileId ? { ...t, used: true } : t));
+    const nextSlots = filledSlots.map((s, i) => (i === firstEmpty ? tileId : s));
+
+    if (!nextSlots.every((s) => s !== null)) {
+      setState((prev) => ({ ...prev, pool: nextPool, filledSlots: nextSlots }));
+      return;
+    }
+
+    const lookup = new Map(nextPool.map((t) => [t.id, t]));
+    const target = word.en.toLowerCase();
+    const isCorrect = positions.every((position, blankIdx) => {
+      const id = nextSlots[blankIdx]!;
+      return (lookup.get(id)?.letter ?? '') === target[position];
+    });
+
     setState((prev) => ({
       ...prev,
-      pool: prev.pool.map((t) => (t.id === tileId ? { ...t, used: true } : t)),
-      filledSlots: prev.filledSlots.map((s, i) => (i === firstEmpty ? tileId : s)),
+      pool: nextPool,
+      filledSlots: nextSlots,
+      result: isCorrect ? 'correct' : 'wrong',
     }));
+
+    if (isCorrect) {
+      speak(word.en);
+      timerRef.current = setTimeout(() => onCorrect(), 1000);
+    } else {
+      timerRef.current = setTimeout(() => onWrong(), 1200);
+    }
   }
 
   // Tap a filled blank → return tile to pool

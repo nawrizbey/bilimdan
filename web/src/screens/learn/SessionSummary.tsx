@@ -18,7 +18,7 @@ export function SessionSummary({ summary, type, onContinue, onBackToPath, hasNex
 
   return (
     <div className="max-w-[440px] mx-auto text-center animate-pop">
-      <Confetti active />
+      <Confetti />
       <div className="text-[64px] mb-2 leading-none">🎉</div>
       <h2 className="font-display font-extrabold text-[24px] text-text mb-6">{title}</h2>
 

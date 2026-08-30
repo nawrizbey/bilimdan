@@ -61,13 +61,12 @@ export function SentenceScramblePhase({
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Reset everything when the word changes
-  useEffect(() => {
+  // No per-word reset effect: GameSessionScreen keys this component on
+  // `wordIndex`, so a new word remounts it and the lazy initializer above
+  // rebuilds the tokens on its own.
+  useEffect(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    setTokens(buildTokens(word.example, word.en));
-    setAnswer([]);
-    setResult(null);
-  }, [wordIndex, word.example, word.en]);
+  }, []);
 
   // Quick lookup: token id → token
   const tokenById = new Map(tokens.map((t) => [t.id, t]));

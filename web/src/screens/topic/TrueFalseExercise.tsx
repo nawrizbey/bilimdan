@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TrueFalseData } from '../../types/api';
-import { TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
+import { TopicCard, TopicPrompt } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** "Read and decide: true or false" — two large tap targets, sized for the
  * 10–12 year old audience on a phone. `data.labels` swaps the button text for

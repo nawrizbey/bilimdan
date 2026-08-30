@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ApiTopicDetail } from '../../types/api';
-import { TOPIC_ACCENT, localizedText } from './shared';
+import { TOPIC_ACCENT, localizedText } from './topicKit';
 
 /** The ungraded opener: the topic's grammar points and its pronunciation
  * focus, shown once before the exercises start. Reading only — nothing here is

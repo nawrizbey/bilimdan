@@ -42,15 +42,20 @@ export function LearnSessionScreen() {
   const startLearnSession = useAppStore((s) => s.startLearnSession);
   const loadLearnPath = useAppStore((s) => s.loadLearnPath);
 
-  const [checking, setChecking] = useState(true);
+  // Lazily initialised from the store: if a session is already in memory there
+  // is nothing to check, so the mount effect below no longer has to flip this
+  // synchronously (which costs an extra render and trips
+  // react-hooks/set-state-in-effect).
+  const [checking, setChecking] = useState(() => !learnSession);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
-  const [heartsToast, setHeartsToast] = useState(false);
+  // Derived from the session's hearts-empty tick counter against the last tick
+  // this screen has already shown a toast for. Storing a plain boolean meant
+  // setting it synchronously from an effect watching the counter; deriving it
+  // leaves the only state write in the dismissal timer's callback.
+  const [dismissedHeartsTick, setDismissedHeartsTick] = useState(0);
 
   useEffect(() => {
-    if (learnSession) {
-      setChecking(false);
-      return;
-    }
+    if (learnSession) return;
     resumeLearnSession()
       .then((resumed) => {
         if (!resumed) navigate('/app/learn', { replace: true });
@@ -70,14 +75,14 @@ export function LearnSessionScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [learnSession?.status]);
 
+  const heartsEmptyTick = learnSession?.heartsEmptyTick ?? 0;
+  const heartsToast = heartsEmptyTick > 0 && heartsEmptyTick !== dismissedHeartsTick;
+
   useEffect(() => {
-    if (!learnSession || learnSession.heartsEmptyTick === 0) return;
-    setHeartsToast(true);
-    const timer = setTimeout(() => setHeartsToast(false), 1800);
+    if (!heartsToast) return;
+    const timer = setTimeout(() => setDismissedHeartsTick(heartsEmptyTick), 1800);
     return () => clearTimeout(timer);
-    // Deliberately keyed on the tick counter alone, not the whole (frequently-changing) session object.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [learnSession?.heartsEmptyTick]);
+  }, [heartsToast, heartsEmptyTick]);
 
   if (checking || !learnSession) return <ContentLoader />;
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { McqWordData } from '../../types/api';
-import { BlankedSentence, TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
+import { BlankedSentence, TopicCard, TopicPrompt } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** "Read and choose the correct word" — the sentence carries a `___` gap and
  * the options are words from this unit's own vocabulary. Same A/B/C option

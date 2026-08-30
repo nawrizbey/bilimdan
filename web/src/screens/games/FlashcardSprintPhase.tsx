@@ -39,15 +39,10 @@ export function FlashcardSprintPhase({
   const inputRef = useRef<HTMLInputElement>(null);
   const resultTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Flash countdown + phase transition
+  // Flash countdown + phase transition. Mount-only: GameSessionScreen keys
+  // this component on `wordIndex`, so a new word is a fresh mount and every
+  // piece of state above is already back at its initial value.
   useEffect(() => {
-    if (resultTimerRef.current) clearTimeout(resultTimerRef.current);
-
-    setPhase('flash');
-    setProgress(1);
-    setInput('');
-    setResult(null);
-
     const start = Date.now();
 
     const intervalId = setInterval(() => {
@@ -64,8 +59,7 @@ export function FlashcardSprintPhase({
       clearInterval(intervalId);
       if (resultTimerRef.current) clearTimeout(resultTimerRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIndex, word.id]);
+  }, []);
 
   // Auto-focus input when entering type phase
   useEffect(() => {

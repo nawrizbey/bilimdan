@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { MatchPairsData } from '../../types/api';
-import { CheckButton, TopicCard, TopicPrompt, type TopicExerciseProps } from './shared';
+import { CheckButton, TopicCard, TopicPrompt } from './shared';
+import { type TopicExerciseProps } from './topicKit';
 
 /** Colors cycled across matched pairs so several links stay visually distinct.
  * Drawn from the palette already used elsewhere in the app. */

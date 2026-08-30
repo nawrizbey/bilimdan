@@ -66,9 +66,14 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const comboTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Always-fresh advance function stored in a ref so the 4 s timeout sees latest state
+  // Always-fresh advance function stored in a ref so the 4 s timeout sees latest state.
+  // Assigned from an effect rather than during render: writing to a ref while
+  // rendering is unsafe under concurrent rendering (a render React throws away
+  // would still have mutated it) and is what react-hooks/refs flags. The
+  // assignment effect is declared before the timer effect below, and effects
+  // run top-down, so the timer never reads the placeholder.
   const advanceRef = useRef<(wasCorrect: boolean) => void>(() => {})
-  advanceRef.current = (wasCorrect: boolean) => {
+  const advance = (wasCorrect: boolean) => {
     if (processingRef.current) return
     processingRef.current = true
 
@@ -107,13 +112,17 @@ export function TrueFalsePhase({ words, onComplete, onSkip }: Props) {
     }, 600)
   }
 
+  useEffect(() => {
+    advanceRef.current = advance
+  })
+
   // Restart the 4 s auto-advance timer on each new question
   useEffect(() => {
     processingRef.current = false
     if (timerRef.current) clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => advanceRef.current(false), 4000)
     return () => { if (timerRef.current) clearTimeout(timerRef.current) }
-  }, [qIdx]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [qIdx])
 
   // Cleanup all timers on unmount
   useEffect(() => {
