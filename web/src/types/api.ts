@@ -529,7 +529,10 @@ export type BattleServerMessage =
       winnerId: number | null;
       finalScores: { yours: number; opponent: number };
       xpAwarded: number;
-      user: ApiUser;
+      // Omitted when the server's own XP/progress write failed — the round
+      // still ends and the result is still shown, there is just no fresh
+      // profile to fold in (server/src/ws/battle.ts `endMatch`).
+      user?: ApiUser;
       topic: BattleTopic;
       yourWords: string[];
       oppWords: string[];

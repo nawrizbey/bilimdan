@@ -833,7 +833,9 @@ export const useAppStore = create<AppState>((set, get) => {
           battleYourWords: msg.yourWords,
           battleOppWords: msg.oppWords,
           battleAllWords: msg.allWords,
-          ...userToFields(msg.user),
+          // `user` is absent when the server couldn't write the award — show
+          // the finished round rather than crashing on a missing profile.
+          ...(msg.user ? userToFields(msg.user) : {}),
         });
         break;
       case 'error':

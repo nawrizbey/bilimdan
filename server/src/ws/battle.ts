@@ -37,13 +37,13 @@ const ROOM_CODE_LENGTH = 4;
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const PRIVATE_XP_FACTOR = 0.5;
 // A submitted word longer than this can't be a real single English word —
-// reject before ever spending a Gemini call on it.
+// reject before ever spending an AI call on it.
 const MAX_WORD_LENGTH = 40;
-// Caps how many not-in-the-seeded-list words trigger a real Gemini call per
+// Caps how many not-in-the-seeded-list words trigger a real AI call per
 // player per match — generous for a legitimate player (the seeded list
 // already has 12 words) while bounding the API spend a script mashing
 // distinct nonsense strings could otherwise run up.
-const MAX_GEMINI_CHECKS_PER_PLAYER = 15;
+const MAX_AI_CHECKS_PER_PLAYER = 15;
 
 interface PlayerInfo {
   userId: number;
@@ -70,10 +70,10 @@ interface TopicInfo {
 interface ActiveMatch {
   id: number;
   topic: TopicInfo;
-  validWords: Set<string>; // normalized (trim+lowercase) English words for the topic — the seeded list, plus anything Gemini confirms mid-match
-  knownInvalid: Set<string>; // words Gemini already rejected this match, so a repeated wrong guess doesn't re-spend a call
-  pendingChecks: Set<string>; // words currently mid-flight to Gemini, so a double-submit of the same word doesn't fire twice
-  geminiChecksUsed: Record<number, number>; // per-player count of real Gemini calls this match, capped by MAX_GEMINI_CHECKS_PER_PLAYER
+  validWords: Set<string>; // normalized (trim+lowercase) English words for the topic — the seeded list, plus anything the AI check confirms mid-match
+  knownInvalid: Set<string>; // words the AI check already rejected this match, so a repeated wrong guess doesn't re-spend a call
+  pendingChecks: Set<string>; // words currently mid-flight to the AI check, so a double-submit of the same word doesn't fire twice
+  aiChecksUsed: Record<number, number>; // per-player count of real AI calls this match, capped by MAX_AI_CHECKS_PER_PLAYER
   totalWords: number;
   players: [Connection, Connection];
   scores: Record<number, number>;
@@ -212,7 +212,7 @@ async function startMatch(p1: Connection, p2: Connection, isPrivate = false) {
     validWords: new Set(drawn.words),
     knownInvalid: new Set(),
     pendingChecks: new Set(),
-    geminiChecksUsed: { [p1.userId]: 0, [p2.userId]: 0 },
+    aiChecksUsed: { [p1.userId]: 0, [p2.userId]: 0 },
     totalWords: drawn.words.length,
     players: [p1, p2],
     scores: { [p1.userId]: 0, [p2.userId]: 0 },
@@ -321,7 +321,20 @@ function startRound(match: ActiveMatch) {
 
   scheduleBotWords(match);
 
-  match.roundTimer = setTimeout(() => void endMatch(match), ROUND_SECONDS * 1000);
+  match.roundTimer = setTimeout(() => void safeEndMatch(match), ROUND_SECONDS * 1000);
+}
+
+/** Both `endMatch` call sites are fire-and-forget timers/handlers with no
+ * caller to await them, so nothing would observe a rejection. `endMatch`
+ * already isolates each of its own awaits, but its `finally` deliberately
+ * does not swallow — a throw from `send()` would still escape as an
+ * unhandled rejection and, under Node's default
+ * `--unhandled-rejections=throw`, take the whole server down mid-match.
+ * This is the last line of defence. */
+function safeEndMatch(match: ActiveMatch, abandonedBy?: number): Promise<void> {
+  return endMatch(match, abandonedBy).catch((err) => {
+    console.error(`Unhandled failure ending battle match ${match.id}:`, err);
+  });
 }
 
 async function endMatch(match: ActiveMatch, abandonedBy?: number) {
@@ -341,58 +354,83 @@ async function endMatch(match: ActiveMatch, abandonedBy?: number) {
     winnerId = p2.userId;
   }
 
-  await prisma.battleMatch.update({
-    where: { id: match.id },
-    data: {
-      status: abandonedBy != null ? 'abandoned' : 'completed',
-      player1Score: match.scores[p1.userId],
-      player2Score: match.scores[p2.userId],
-      winnerId,
-      endedAt: new Date(),
-    },
-  });
+  // Everything below is failure-isolated on purpose. `match.ended` is already
+  // true, so the registry cleanup in the `finally` is the only thing that ever
+  // lets these two players start another match — if a transient DB error
+  // skipped it, both would be stuck "already in a match" for the lifetime of
+  // the process. Both call sites are fire-and-forget (`void endMatch(...)`),
+  // so a rejection escaping here would also be an unhandled rejection. Each
+  // player is awarded independently and still receives `match:end` even if
+  // their own award failed, so a client never hangs on a finished round.
+  try {
+    try {
+      await prisma.battleMatch.update({
+        where: { id: match.id },
+        data: {
+          status: abandonedBy != null ? 'abandoned' : 'completed',
+          player1Score: match.scores[p1.userId],
+          player2Score: match.scores[p2.userId],
+          winnerId,
+          endedAt: new Date(),
+        },
+      });
+    } catch (err) {
+      console.error(`Failed to record the result of battle match ${match.id}:`, err);
+    }
 
-  const allWords = Array.from(match.validWords).sort();
+    const allWords = Array.from(match.validWords).sort();
 
-  for (const p of match.players) {
-    if (p.isBot) continue;
-    const opponent = opponentOf(match, p.userId);
-    const isWinner = winnerId === p.userId;
-    const isDraw = winnerId === null;
-    const baseXp = isDraw ? BATTLE_DRAW_XP : isWinner ? BATTLE_WIN_XP : BATTLE_LOSS_XP;
-    // Halved for private matches — otherwise two friends could farm XP by
-    // repeatedly battling each other instead of the shared matchmaking pool.
-    const xpAwarded = match.isPrivate ? Math.round(baseXp * PRIVATE_XP_FACTOR) : baseXp;
-    const counterField = isDraw ? 'battleDraws' : isWinner ? 'battleWins' : 'battleLosses';
-    const user = await awardProgress(p.userId, {
-      xpGain: xpAwarded,
-      minutes: ROUND_MINUTES,
-      extra: { [counterField]: { increment: 1 } },
-    });
-    // Usage analytics (TASK.md C1) — a completed match is this module's
-    // session boundary, mirroring learn's /session-complete. activeMs is the
-    // round's real wall-clock duration, not a per-word fabrication.
-    await recordActivity(p.userId, {
-      sessionCount: 1,
-      answerCount: match.foundWords[p.userId].size,
-      activeMs: ROUND_SECONDS * 1000,
-    });
-    send(p, {
-      type: 'match:end',
-      winnerId,
-      finalScores: { yours: match.scores[p.userId], opponent: match.scores[opponent.userId] },
-      xpAwarded,
-      user,
-      topic: match.topic,
-      yourWords: Array.from(match.foundWords[p.userId]).sort(),
-      oppWords: Array.from(match.foundWords[opponent.userId]).sort(),
-      allWords,
-    });
+    for (const p of match.players) {
+      if (p.isBot) continue;
+      const opponent = opponentOf(match, p.userId);
+      const isWinner = winnerId === p.userId;
+      const isDraw = winnerId === null;
+      const baseXp = isDraw ? BATTLE_DRAW_XP : isWinner ? BATTLE_WIN_XP : BATTLE_LOSS_XP;
+      // Halved for a private match (two friends could otherwise farm XP by
+      // battling each other instead of the shared pool) and for a bot match
+      // (the 8s bot fallback makes a ~70s win loop trivially repeatable, which
+      // would out-earn the deliberately-capped learn path several times over).
+      const isFarmable = match.isPrivate || match.players.some((q) => q.isBot);
+      const xpAwarded = isFarmable ? Math.round(baseXp * PRIVATE_XP_FACTOR) : baseXp;
+      const counterField = isDraw ? 'battleDraws' : isWinner ? 'battleWins' : 'battleLosses';
+      // Left undefined when the award fails, and the field is optional on the
+      // wire — the client skips its profile refresh rather than crashing on a
+      // half-populated user.
+      let user: Awaited<ReturnType<typeof awardProgress>> | undefined;
+      try {
+        user = await awardProgress(p.userId, {
+          xpGain: xpAwarded,
+          minutes: ROUND_MINUTES,
+          extra: { [counterField]: { increment: 1 } },
+        });
+        // Usage analytics (TASK.md C1) — a completed match is this module's
+        // session boundary, mirroring learn's /session-complete. activeMs is the
+        // round's real wall-clock duration, not a per-word fabrication.
+        await recordActivity(p.userId, {
+          sessionCount: 1,
+          answerCount: match.foundWords[p.userId].size,
+          activeMs: ROUND_SECONDS * 1000,
+        });
+      } catch (err) {
+        console.error(`Failed to award battle progress to user ${p.userId}:`, err);
+      }
+      send(p, {
+        type: 'match:end',
+        winnerId,
+        finalScores: { yours: match.scores[p.userId], opponent: match.scores[opponent.userId] },
+        xpAwarded,
+        user,
+        topic: match.topic,
+        yourWords: Array.from(match.foundWords[p.userId]).sort(),
+        oppWords: Array.from(match.foundWords[opponent.userId]).sort(),
+        allWords,
+      });
+    }
+  } finally {
+    userToMatchId.delete(p1.userId);
+    userToMatchId.delete(p2.userId);
+    activeMatches.delete(match.id);
   }
-
-  userToMatchId.delete(p1.userId);
-  userToMatchId.delete(p2.userId);
-  activeMatches.delete(match.id);
 }
 
 function tryMatchmake() {
@@ -414,6 +452,15 @@ function scheduleBotFallback(conn: Connection) {
     setTimeout(() => {
       botFallbackTimers.delete(conn.userId);
       removeFromQueue(conn);
+      // Claim the player synchronously, before beginMatch's first await —
+      // same guard tryMatchmake and handleRoomJoin already apply. Without it
+      // a `queue:join` arriving during startMatch's awaits (drawTopic +
+      // battleMatch.create) passes both checks in the handler, re-enters the
+      // queue and can be paired into a second concurrent match, overwriting
+      // userToMatchId and leaving the first match's timers running with no
+      // cleanup path. startMatch releases the claim once the match is
+      // registered; beginMatch's catch releases it if the start fails.
+      pairingInProgress.add(conn.userId);
       beginMatch(conn, BOT_CONNECTION);
     }, BOT_MATCH_DELAY_MS),
   );
@@ -492,7 +539,7 @@ function respondWordResult(
   }
 }
 
-/** A word Gemini confirms fits the topic is pushed onto that BattleTopic's
+/** A word the AI check confirms fits the topic is pushed onto that BattleTopic's
  * seeded list, so every future match on this topic recognizes it for free —
  * the word bank grows from real play instead of needing a content update.
  * Fire-and-forget: a failure here doesn't affect the match that discovered
@@ -501,7 +548,7 @@ async function enrichTopicContent(topicId: number, word: string) {
   try {
     await prisma.battleTopic.update({ where: { id: topicId }, data: { words: { push: word } } });
   } catch (err) {
-    console.error('Failed to persist a Gemini-discovered battle word:', err);
+    console.error('Failed to persist a AI-discovered battle word:', err);
   }
 }
 
@@ -527,20 +574,20 @@ async function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
     respondWordResult(match, conn, word, 'invalid');
     return;
   }
-  // Already mid-flight to Gemini (e.g. a double-submit of the same word) —
+  // Already mid-flight to the AI check (e.g. a double-submit of the same word) —
   // let that first check resolve rather than firing a second call for it.
   if (match.pendingChecks.has(word)) return;
-  if ((match.geminiChecksUsed[conn.userId] ?? 0) >= MAX_GEMINI_CHECKS_PER_PLAYER) {
+  if ((match.aiChecksUsed[conn.userId] ?? 0) >= MAX_AI_CHECKS_PER_PLAYER) {
     respondWordResult(match, conn, word, 'invalid');
     return;
   }
 
   match.pendingChecks.add(word);
-  match.geminiChecksUsed[conn.userId] = (match.geminiChecksUsed[conn.userId] ?? 0) + 1;
+  match.aiChecksUsed[conn.userId] = (match.aiChecksUsed[conn.userId] ?? 0) + 1;
   const fits = await wordFitsTopic(word, match.topic.titleEn ?? match.topic.title);
   match.pendingChecks.delete(word);
 
-  if (match.ended) return; // round ended while awaiting Gemini — don't credit late
+  if (match.ended) return; // round ended while awaiting the AI check — don't credit late
   // Re-check: the opponent's concurrent guess of the same word may have
   // already resolved it while this one was in flight.
   if (match.foundWords[conn.userId].has(word)) {
@@ -549,7 +596,7 @@ async function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
   }
 
   if (fits) {
-    match.validWords.add(word); // no repeat Gemini call for this word for the rest of the match
+    match.validWords.add(word); // no repeat AI call for this word for the rest of the match
     void enrichTopicContent(match.topic.id, word);
     creditWord(match, conn.userId, word);
     respondWordResult(match, conn, word, 'correct');
@@ -561,11 +608,18 @@ async function handleWordSubmit(conn: Connection, data: { word?: unknown }) {
 
 function handleDisconnect(conn: Connection) {
   removeFromQueue(conn);
-  clearBotFallback(conn.userId);
   removeOpenRoomsCreatedBy(conn);
-  if (userConnections.get(conn.userId) === conn) {
-    userConnections.delete(conn.userId);
-  }
+
+  // A superseded connection must not touch this user's live state. Opening a
+  // second tab closes the first one (see the `auth` handler), but that close
+  // event arrives *after* the new tab has already registered and resumed — so
+  // acting on it unconditionally would cancel the new tab's pending bot
+  // fallback and arm a forfeit timer against the match it is actively
+  // playing, losing the round ~18s later. Only the connection currently
+  // registered for this user may do either.
+  if (userConnections.get(conn.userId) !== conn) return;
+  userConnections.delete(conn.userId);
+  clearBotFallback(conn.userId);
 
   const matchId = userToMatchId.get(conn.userId);
   if (matchId == null) return;
@@ -573,7 +627,7 @@ function handleDisconnect(conn: Connection) {
   if (!match || match.ended) return;
 
   match.forfeitTimers[conn.userId] = setTimeout(() => {
-    void endMatch(match, conn.userId);
+    void safeEndMatch(match, conn.userId);
   }, RECONNECT_GRACE_MS);
 }
 
