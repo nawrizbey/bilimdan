@@ -189,10 +189,32 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
 
     // Only one session may be in flight at a time — starting a new one abandons
     // whatever was left unfinished, so the student always gets a clean slate.
-    await prisma.learnSession.updateMany({
+    //
+    // How it is abandoned matters. A session with real answers is closed: the
+    // work happened, it just was never finished. One with no answers at all is
+    // deleted, never stamped — `completedAt` is not a bookkeeping flag, it is
+    // the teacher-facing "last activity" signal (rosterQuery.ts reads any
+    // non-null completedAt) and the input to average session duration
+    // (metrics.ts subtracts startedAt from it). Stamping an unworked session
+    // would let a client looping session-start (15/min) manufacture both from
+    // zero work — exactly what /session-complete already refuses to do on its
+    // own no-work path. Deleting frees /session-active just as well.
+    const inFlight = await prisma.learnSession.findMany({
       where: { userId, completedAt: null },
-      data: { completedAt: now },
+      select: { id: true, answered: true },
     });
+    const workedIds: number[] = [];
+    const unworkedIds: number[] = [];
+    for (const s of inFlight) {
+      const entries = s.answered as unknown as AnsweredEntry[];
+      (Array.isArray(entries) && entries.length > 0 ? workedIds : unworkedIds).push(s.id);
+    }
+    if (workedIds.length > 0) {
+      await prisma.learnSession.updateMany({ where: { id: { in: workedIds } }, data: { completedAt: now } });
+    }
+    if (unworkedIds.length > 0) {
+      await prisma.learnSession.deleteMany({ where: { id: { in: unworkedIds } } });
+    }
 
     if (type === 'lesson') {
       const unitId = Number(req.body?.unitId);
@@ -345,17 +367,29 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
       throw badRequest('Bilinbegen mashq túri');
     }
 
+    const answered = session.answered as unknown as AnsweredEntry[];
+    const already = answered.find((a) => a.wordId === wordIdNum && a.exercise === exercise);
+
     // Practice attempts — re-queued repeats after a miss — are graded the
     // same way for immediate UI feedback, but never touch FSRS/mastery or
     // the session's answer log. Only the first real attempt at a
     // (wordId, exercise) pair counts.
-    if (practice === true) {
+    //
+    // The `already` guard is load-bearing, not a formality: `practice` is
+    // client-supplied and the response hands back `correctIndex` so the UI
+    // can highlight the right option, so an unguarded practice branch is an
+    // answer-key oracle — probe with `practice: true`, read `correctIndex`,
+    // then submit the real answer and be correct every time. The client only
+    // ever sets the flag on a re-queued repeat (`isRepeat`,
+    // web/src/store/useAppStore.ts), which by definition already has a
+    // recorded first attempt, so requiring one closes the oracle without
+    // changing the legitimate flow. A `practice: true` with no prior attempt
+    // falls through and is recorded as the real attempt it actually is.
+    if (practice === true && already) {
       res.json({ correct, correctIndex: storedItem.correctIndex, almost });
       return;
     }
 
-    const answered = session.answered as unknown as AnsweredEntry[];
-    const already = answered.find((a) => a.wordId === wordIdNum && a.exercise === exercise);
     if (already) {
       // Idempotent replay (e.g. a retried network request) — don't re-run FSRS.
       // This only catches the SEQUENTIAL case: a second request that arrives
@@ -611,24 +645,6 @@ learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async 
       xpGain += 10;
     }
 
-    if (workedThrough && session.type === 'lesson' && session.block && session.unitId != null && session.lessonIndex != null) {
-      await prisma.learnBlockProgress.upsert({
-        where: {
-          userId_unitId_lessonIndex_block: {
-            userId,
-            unitId: session.unitId,
-            lessonIndex: session.lessonIndex,
-            block: session.block,
-          },
-        },
-        create: { userId, unitId: session.unitId, lessonIndex: session.lessonIndex, block: session.block },
-        update: {},
-      });
-      // Daily quest ① (3 learn blocks) — every fresh block completion counts,
-      // practice replays included (a practice write-block is still real work).
-      await recordBlockCompleted(userId);
-    }
-
     // The intro block is a pure reading step (tap through 5 word cards) —
     // counting it at the same rate as a real retrieval block would credit
     // goal-minutes for near-zero effort. Scaled off `answered`, not `items`,
@@ -650,26 +666,85 @@ learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async 
     // not `workedThrough`, so a legitimately abandoned-partway session still
     // gets credit for what was actually answered.
     const hasRealWork = answered.length > 0;
+
+    // Claim the session atomically before ANY side effect below. The
+    // `session.completedAt` check further up is a read-then-write and loses
+    // the same race /answer's atomic `answered` claim and quests.ts's
+    // conditional updateMany were both hardened against: two concurrent
+    // completes for one sessionId both see NULL there and would otherwise
+    // both award full XP (flat lesson bonus included), both upsert block
+    // progress, and both tick daily quest ①. Only the request that actually
+    // flips NULL -> now proceeds. `deleteMany` rather than `delete` on the
+    // no-work path for the same reason: a concurrent duplicate would
+    // otherwise hit P2025 on the already-deleted row and 500.
+    if (hasRealWork) {
+      const claimed = await prisma.learnSession.updateMany({
+        // Always closed, even when workedThrough is false — leaving it open
+        // would let /session-active resume a session the student has already
+        // left behind.
+        where: { id: sessionIdNum, completedAt: null },
+        data: { completedAt: new Date(), xpAwarded: xpGain },
+      });
+      if (claimed.count === 0) {
+        // Lost the race — report the winner's numbers, never a second award.
+        const [current, done] = await Promise.all([
+          prisma.user.findUniqueOrThrow({
+            where: { id: userId },
+            include: { region: true, district: true, school: true },
+          }),
+          prisma.learnSession.findUnique({ where: { id: sessionIdNum }, select: { xpAwarded: true } }),
+        ]);
+        res.json({
+          user: serializeUser(current),
+          xpGained: done?.xpAwarded ?? 0,
+          correctCount,
+          itemsTotal,
+          newWordsLearned,
+        });
+        return;
+      }
+    } else {
+      // No real answers — nothing to credit and nothing worth remembering as
+      // activity, so delete rather than stamp a fabricated completedAt.
+      // Deleting still frees /session-active to start a fresh session.
+      const removed = await prisma.learnSession.deleteMany({ where: { id: sessionIdNum, completedAt: null } });
+      if (removed.count === 0) {
+        const current = await prisma.user.findUniqueOrThrow({
+          where: { id: userId },
+          include: { region: true, district: true, school: true },
+        });
+        res.json({ user: serializeUser(current), xpGained: 0, correctCount, itemsTotal, newWordsLearned });
+        return;
+      }
+    }
+
+    if (workedThrough && session.type === 'lesson' && session.block && session.unitId != null && session.lessonIndex != null) {
+      await prisma.learnBlockProgress.upsert({
+        where: {
+          userId_unitId_lessonIndex_block: {
+            userId,
+            unitId: session.unitId,
+            lessonIndex: session.lessonIndex,
+            block: session.block,
+          },
+        },
+        create: { userId, unitId: session.unitId, lessonIndex: session.lessonIndex, block: session.block },
+        update: {},
+      });
+      // Daily quest ① (3 learn blocks) — every fresh block completion counts,
+      // practice replays included (a practice write-block is still real work).
+      await recordBlockCompleted(userId);
+    }
+
     let user;
     if (hasRealWork) {
       user = await awardProgress(userId, { minutes, xpGain });
-      // Always closed, even when workedThrough is false — leaving it open
-      // would let /session-active resume a session the student has already
-      // left behind.
-      await prisma.learnSession.update({
-        where: { id: sessionIdNum },
-        data: { completedAt: new Date(), xpAwarded: xpGain },
-      });
     } else {
       const current = await prisma.user.findUniqueOrThrow({
         where: { id: userId },
         include: { region: true, district: true, school: true },
       });
       user = serializeUser(current);
-      // No real answers — nothing to credit and nothing worth remembering as
-      // activity, so delete rather than stamp a fabricated completedAt.
-      // Deleting still frees /session-active to start a fresh session.
-      await prisma.learnSession.delete({ where: { id: sessionIdNum } });
     }
 
     // Usage analytics (TASK.md C1) — a completed session is the one place we
