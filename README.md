@@ -1,5 +1,28 @@
 # Handoff: Bilimdan — 5–6-sinf ingliz tili so'z o'rganish platformasi
 
+> ## ⚠️ Bu hujjat — dastlabki dizayn topshirig'i (2026-06), mahsulotning hozirgi holati emas
+>
+> U mahsulot qurilishidan **oldin** yozilgan va o'shandan beri yangilanmagan. Dizayn tokenlari
+> (ranglar, tipografika, oraliqlar) hamon to'g'ri va foydali. Lekin funksional tavsif bir necha
+> joyda eskirgan:
+>
+> | Bu hujjatda | Aslida (2026-08-30) |
+> |---|---|
+> | Test/Viktorina ekrani (§7) | **O'chirilgan** (2026-08-24, `01f1bcb`) |
+> | Tinglab tushunish ekrani (§5) | **O'chirilgan** (2026-08-24, `d047400`) |
+> | Talaffuz `POST /api/speak/result` | Route o'chirilgan; baholash mijoz tomonida (`useMicScoring.ts`) |
+> | Batl: 3 savolli bot dueli, 10s taymer | 60 soniyalik **umumiy mavzu bo'yicha so'z poygasi** (2026-08-28) |
+> | Flashcard orqasida "tarjima (uz)" | `Word.uz` → `Word.kaa` deb qayta nomlangan; `uz`/`ru` alohida ustunlar (B2) |
+> | Yon menyuda 10 ta band | Quiz/Listen o'rniga "Taza tema úyreniw", ko'nikma ekranlari va maktab paneli |
+> | Reyting/batl — prototip massivlar | Hammasi real API |
+>
+> Bundan tashqari qo'shilgan: 3 tilli interfeys (en/kaa/uz), FSRS takrorlash, kunlik kvestlar,
+> o'qituvchi va maktab panellari, IELTS uslubidagi ko'nikma darajalari, PWA/oflayn rejim, admin
+> paneli va AI misollar.
+>
+> **Mahsulotning hozirgi holati va ochiq ishlar uchun `TASK.md` ga qarang** — u faol yuritiladi.
+
+
 ## Overview
 **Bilimdan** — O'zbekiston 5–6-sinf o'quvchilari uchun ingliz tili so'zlarini
 o'yin (gamifikatsiya) orqali yodlashga mo'ljallangan veb-platforma. Kuniga ~30
