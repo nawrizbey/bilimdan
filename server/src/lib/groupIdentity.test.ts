@@ -41,10 +41,22 @@ describe('parseGroupIdentity', () => {
     rejects({ ...valid, grade: undefined }, 'INVALID_GRADE');
   });
 
-  test('rejects a letter outside A-D', () => {
-    rejects({ ...valid, letter: 'E' }, 'INVALID_LETTER');
+  test('rejects anything that is not a single A-Z letter', () => {
     rejects({ ...valid, letter: '' }, 'INVALID_LETTER');
     rejects({ ...valid, letter: 'AB' }, 'INVALID_LETTER');
+    rejects({ ...valid, letter: '5' }, 'INVALID_LETTER');
+    // Cyrillic А and Latin A look identical in a class list pasted from a
+    // Word document; only one of them is a group this platform can address.
+    rejects({ ...valid, letter: '\u0410' }, 'INVALID_LETTER');
+    rejects({ ...valid, letter: 'Ä' }, 'INVALID_LETTER');
+    rejects({ ...valid, letter: undefined }, 'INVALID_LETTER');
+  });
+
+  test('accepts every letter of the alphabet, not just the first few', () => {
+    assert.equal(LETTERS.length, 26);
+    for (const letter of ['A', 'J', 'Q', 'Z'] as const) {
+      assert.equal(parseGroupIdentity({ ...valid, letter }).letter, letter);
+    }
   });
 
   test('rejects a group number that is not 1 or 2 — including the old sequential-per-school values', () => {

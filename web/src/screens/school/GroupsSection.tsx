@@ -126,7 +126,22 @@ export function GroupsSection() {
         <form onSubmit={submit}>
           <div className="flex flex-wrap gap-x-7 gap-y-4 items-start">
             <ChipGroup label={t('school.stepGrade')} options={GRADES} value={grade} onChange={setGrade} />
-            <ChipGroup label={t('school.stepLetter')} options={LETTERS} value={letter} onChange={setLetter} />
+            {/* A select, not chips: the letter set is the whole alphabet, and
+                26 chips would dwarf every other control in this row. */}
+            <div className="w-[132px]">
+              <FieldLabel>{t('school.stepLetter')}</FieldLabel>
+              <select
+                value={letter}
+                onChange={(e) => setLetter(e.target.value as Letter)}
+                className={selectClass(false, 'compact')}
+              >
+                {LETTERS.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </div>
             <ChipGroup
               label={t('school.stepGroupNumber')}
               options={GROUP_NUMBERS}

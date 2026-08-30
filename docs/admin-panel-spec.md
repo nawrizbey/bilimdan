@@ -9,7 +9,7 @@
 | # | Question | Decision |
 |---|---|---|
 | 1 | How are student accounts created? | **Administrator only.** Public self-signup is removed entirely — no `/signup` page, no `POST /api/auth/signup`, no join-by-code. |
-| 2 | Group structure | **Grade + letter + group number, all mandatory.** No free-text name. `5 or 6` → `A/B/C/D` → `1 or 2`. |
+| 2 | Group structure | **Grade + letter + group number, all mandatory.** No free-text name. `5 or 6` → `A`..`Z` → `1 or 2`. |
 | 3 | Teachers per group | **Exactly one.** |
 
 A school signs in with a single account (e.g. `chimboy45maktab`, role `administrator`)
@@ -35,7 +35,7 @@ model Class {
   id          Int      @id @default(autoincrement())
   schoolId    Int
   grade       String   // '5' | '6' — same domain as User.grade
-  letter      String   // 'A' | 'B' | 'C' | 'D'
+  letter      String   // 'A'..'Z'
   groupNumber Int      // 1 | 2, within (schoolId, grade, letter)
   teacherId   Int
   createdAt   DateTime @default(now())
@@ -113,7 +113,7 @@ Writes keep the existing `REGISTRATION_RATE_LIMIT`.
 | `DELETE` | `/groups/:id` | **409 if the group still has members.** |
 | `GET` | `/groups/:id/roster` | Unchanged shape (reuses `rosterQuery.ts`). |
 
-Validation: `grade ∈ {'5','6'}`, `letter ∈ {'A','B','C','D'}`, `groupNumber ∈ {1,2}`,
+Validation: `grade ∈ {'5','6'}`, `letter ∈ {'A'..'Z'}`, `groupNumber ∈ {1,2}`,
 teacher must exist, have role `teacher`, and belong to the admin's school. A duplicate
 `(grade, letter, groupNumber)` is a **409 `GROUP_EXISTS`**, not a 500.
 
@@ -188,8 +188,9 @@ order the owner gave them:
 1. **Statistika** — KPI cards, the 30-day sparkline, and a per-group table (group,
    teacher, students, avg XP, active this week).
 2. **O'qituvchilar** — table + "add teacher" form + edit/delete per row.
-3. **Guruhlar** — table + create form. Create is three selects (grade → letter → group
-   number) plus a teacher select; the resulting name is previewed live before submit.
+3. **Guruhlar** — table + create form. Create is grade and group-number chips, a letter
+   select (the set is the whole alphabet — 26 chips would dwarf the row) and a teacher
+   select; the resulting name is previewed live before submit.
 4. **O'quvchilar** — the main working surface: search, filter by group, single-add form,
    **bulk-add** (paste one student per line), move-between-groups, edit, delete.
 5. **Sozlash** — the admin's own name/password; school identity shown read-only.

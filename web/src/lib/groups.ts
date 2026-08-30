@@ -7,7 +7,10 @@ import type { GroupIdentity } from '../types/api';
 export const GRADES = ['5', '6'] as const;
 export type Grade = (typeof GRADES)[number];
 
-export const LETTERS = ['A', 'B', 'C', 'D'] as const;
+// A-Z, mirroring server/src/lib/groupIdentity.ts. Rendered as a select, not
+// a chip row: 26 chips is a wall, and the teacher field beside it is already
+// a select, so the create form reads as one consistent set of choices.
+export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] as const;
 export type Letter = (typeof LETTERS)[number];
 
 export const GROUP_NUMBERS = [1, 2] as const;

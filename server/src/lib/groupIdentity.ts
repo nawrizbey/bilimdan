@@ -11,7 +11,11 @@ import { badRequest } from './errors';
 
 /** Same two grades User.grade uses — the content this platform has is Grade 5/6 only. */
 export const GRADES = ['5', '6'] as const;
-export const LETTERS = ['A', 'B', 'C', 'D'] as const;
+/** The whole Latin alphabet, not a short list: a school names its classes
+ * however its enrolment ran, and a school with a 5-J has no way to say so if
+ * the set stops at D. Nothing downstream cares how many there are — the
+ * letter is only ever one third of a group's identity. */
+export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] as const;
 /** Not "how many groups exist" but "which half of the class this is": a
  * (grade, letter) class is split into at most two English groups. */
 export const GROUP_NUMBERS = [1, 2] as const;
