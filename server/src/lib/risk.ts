@@ -93,8 +93,17 @@ export function computeClassRisk(members: MemberActivity[], now: Date = new Date
     accuracyByUser.set(m.userId, correct / sample.length);
   }
   const accuracySorted = [...accuracyByUser.values()].sort((a, b) => a - b);
-  // Need a real spread to talk about a "bottom quartile" at all.
-  const accuracyThreshold = accuracySorted.length >= 4 ? quartile25(accuracySorted) : null;
+  // Need a real spread to talk about a "bottom quartile" at all — and that
+  // means checking the spread, not just the sample count. When enough
+  // students tie at the top, the 25th percentile lands ON the maximum, and
+  // since the comparison below is `<=` ("at or below"), every single student
+  // then matches: a class where all four are at 100% accuracy would have all
+  // four reported to their teacher as struggling. Requiring the threshold to
+  // sit strictly below the best score is what makes "bottom" mean something;
+  // with no spread there is no bottom, and the flag correctly stays silent.
+  const accuracyCandidate = accuracySorted.length >= 4 ? quartile25(accuracySorted) : null;
+  const accuracyMax = accuracySorted[accuracySorted.length - 1];
+  const accuracyThreshold = accuracyCandidate !== null && accuracyCandidate < accuracyMax ? accuracyCandidate : null;
 
   const result = new Map<number, StudentRisk>();
   for (const m of members) {
