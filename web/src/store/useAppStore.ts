@@ -12,7 +12,8 @@ import {
 } from '../lib/learnApi';
 import { getTodayQuests } from '../lib/questsApi';
 import { gradeOffline } from '../lib/offlineGrade';
-import { enqueueOfflineAnswer } from '../lib/offlineQueue';
+import { clearOfflineQueue, enqueueOfflineAnswer } from '../lib/offlineQueue';
+import { clearPerUserApiCaches } from '../lib/apiCache';
 import { joinClass as apiJoinClass } from '../lib/classesApi';
 import type {
   ApiBadge,
@@ -445,6 +446,12 @@ export const useAppStore = create<AppState>((set, get) => {
 
   logout: () => {
     setToken(null);
+    // Clearing the token is not enough on a shared device: the service worker
+    // still holds this student's cached /auth/me and learn path, and the
+    // offline queue still holds their unsent answers. Both outlive the token
+    // and would otherwise surface under the next account to sign in.
+    clearPerUserApiCaches();
+    clearOfflineQueue();
     set({
       authStatus: 'unauthenticated',
       userId: null,

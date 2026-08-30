@@ -1,13 +1,27 @@
 import { Router, Request, Response, NextFunction } from 'express';
+import { timingSafeEqual } from 'node:crypto';
 import { prisma } from '../db';
 import { badRequest, notFound } from '../lib/errors';
 import { computeAdminMetrics, resolveRange } from '../lib/metrics';
+import { rateLimitByIp } from '../middleware/rateLimit';
 
 export const adminRouter = Router();
 
 // ---------------------------------------------------------------------------
 // Admin auth middleware
 // ---------------------------------------------------------------------------
+
+/** Constant-time compare of two secrets. A plain `!==` leaks the length of the
+ * matching prefix through timing, which — behind the rate limit below — is the
+ * only remaining way to learn anything about ADMIN_SECRET from the outside.
+ * `timingSafeEqual` requires equal-length buffers, so the length check is done
+ * first and deliberately short-circuits: the length of the secret is not the
+ * part worth protecting. */
+function secretMatches(provided: string, expected: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 function requireAdmin(req: Request, res: Response, next: NextFunction): void {
   const secret = process.env.ADMIN_SECRET;
@@ -16,13 +30,22 @@ function requireAdmin(req: Request, res: Response, next: NextFunction): void {
     return;
   }
   const auth = req.headers.authorization ?? '';
-  if (auth !== `Bearer ${secret}`) {
+  const prefix = 'Bearer ';
+  if (!auth.startsWith(prefix) || !secretMatches(auth.slice(prefix.length), secret)) {
     res.status(401).json({ error: 'Unauthorized' });
     return;
   }
   next();
 }
 
+// This whole router sits behind ONE shared static secret with no per-actor
+// identity, expiry or audit trail, and it fronts privilege escalation
+// (PATCH /users/:id/role) plus a full user dump. Until that design is
+// revisited (TASK.md, "Reliability & security"), an IP rate limit is what
+// stops the secret from being brute-forceable at request speed. Keyed by IP
+// rather than by user because there is no authenticated user here yet, and
+// deliberately ahead of requireAdmin so failed guesses are what gets counted.
+adminRouter.use(rateLimitByIp(30, 60_000));
 adminRouter.use(requireAdmin);
 
 // ---------------------------------------------------------------------------

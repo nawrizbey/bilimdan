@@ -57,6 +57,14 @@ function createOfflineQueue<T>(storageKey: string, replayOne: (entry: T) => Prom
     }
   }
 
+  function clear() {
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      // Same degradation as `write` — nothing to do if storage is unavailable.
+    }
+  }
+
   let flushing = false;
 
   return {
@@ -99,6 +107,8 @@ function createOfflineQueue<T>(storageKey: string, replayOne: (entry: T) => Prom
         flushing = false;
       }
     },
+
+    clear,
   };
 }
 
@@ -116,3 +126,8 @@ const learnQueue = createOfflineQueue<QueuedAnswer>('bilimdon_offline_answer_que
 export const enqueueOfflineAnswer = learnQueue.enqueue;
 export const hasQueuedAnswers = learnQueue.hasQueued;
 export const flushOfflineQueue = learnQueue.flush;
+/** Called on logout. Queued attempts belong to the session of the user who
+ * made them, so replaying them under the next account on a shared device is
+ * never right — the server rejects them as a foreign session anyway, this
+ * just stops one student's pending work from following another's login. */
+export const clearOfflineQueue = learnQueue.clear;
