@@ -14,5 +14,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "//exclude": "Tests are run straight from source by `npm test` (node --import tsx), so they never need compiling — and shipping them in dist/ would put test-only code on the production server.",
+  "exclude": ["src/**/*.test.ts"]
 }

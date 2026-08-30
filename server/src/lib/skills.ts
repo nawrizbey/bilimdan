@@ -14,7 +14,7 @@ export type SkillKey = 'listening' | 'reading' | 'writing' | 'speaking';
 // choosing/judging pre-written English is reading evidence. Key names are
 // disjoint from the Learn set above, so both modules share this one table
 // without collision.
-const EXERCISE_TO_SKILL: Partial<Record<string, SkillKey>> = {
+export const EXERCISE_TO_SKILL: Partial<Record<string, SkillKey>> = {
   listen_pick: 'listening',
   mcq_en2kaa: 'reading',
   type_en: 'writing',

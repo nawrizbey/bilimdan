@@ -22,10 +22,20 @@ function isYesterday(a: Date, b: Date): boolean {
   return isSameDay(a, new Date(b.getTime() - 24 * 60 * 60 * 1000));
 }
 
-/** Computes the streak/goalDoneToday baseline for "now", rolling over if the last
- * activity was not today (continuing the streak if it was yesterday, resetting otherwise). */
-function rolloverBaseline(lastActiveDate: Date | null, streak: number, goalDoneToday: number) {
-  const now = new Date();
+/** Computes the streak/goalDoneToday baseline for `now`, rolling over if the last
+ * activity was not today (continuing the streak if it was yesterday, resetting
+ * otherwise).
+ *
+ * `now` is a parameter rather than an internal `new Date()` so the calendar
+ * rules can be exercised at a fixed instant — the UZ midnight boundary and the
+ * year/month rollovers are exactly the cases that never come up naturally in a
+ * manual click-through. Callers pass the same `now` they already computed. */
+export function rolloverBaseline(
+  lastActiveDate: Date | null,
+  streak: number,
+  goalDoneToday: number,
+  now: Date = new Date(),
+) {
   if (!lastActiveDate) return { streak: 1, goalDoneToday: 0 };
   if (isSameDay(lastActiveDate, now)) return { streak, goalDoneToday };
   if (isYesterday(lastActiveDate, now)) return { streak: streak + 1, goalDoneToday: 0 };
@@ -38,8 +48,8 @@ function rolloverBaseline(lastActiveDate: Date | null, streak: number, goalDoneT
  * e.g. a battle-match XP award, still rolls the streak but leaves
  * `goalDoneToday` at 0, so callers must not use `goalDoneToday > 0` as a
  * proxy for this). */
-export function streakActiveToday(lastActiveDate: Date | null): boolean {
-  return lastActiveDate != null && isSameDay(lastActiveDate, new Date());
+export function streakActiveToday(lastActiveDate: Date | null, now: Date = new Date()): boolean {
+  return lastActiveDate != null && isSameDay(lastActiveDate, now);
 }
 
 const userInclude = { region: true, district: true, school: true } as const;
@@ -63,10 +73,14 @@ export async function awardProgress(
   userId: number,
   { minutes = 0, xpGain = 0, extra = {} }: { minutes?: number; xpGain?: number; extra?: Record<string, { increment: number }> },
 ) {
+  // One instant for both the rollover decision and the stamp — reading the
+  // clock twice could straddle UZ midnight and stamp a day the baseline was
+  // not computed against.
+  const now = new Date();
   const updated = await prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
     const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
-    const baseline = rolloverBaseline(user.lastActiveDate, user.streak, user.goalDoneToday);
+    const baseline = rolloverBaseline(user.lastActiveDate, user.streak, user.goalDoneToday, now);
 
     return tx.user.update({
       where: { id: userId },
@@ -74,7 +88,7 @@ export async function awardProgress(
         xp: { increment: xpGain },
         streak: baseline.streak,
         goalDoneToday: Math.min(baseline.goalDoneToday + minutes, 300),
-        lastActiveDate: new Date(),
+        lastActiveDate: now,
         ...extra,
       },
       include: userInclude,

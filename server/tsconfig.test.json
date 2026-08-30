@@ -1,0 +1,10 @@
+{
+  "//": "Type-checks the test files, which tsconfig.json deliberately excludes so they never land in dist/. `npm test` runs them through tsx, which strips types without checking them — so without this config a broken test would only ever fail at runtime, and only if that line happened to execute.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": []
+}

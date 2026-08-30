@@ -1,0 +1,66 @@
+name: CI
+
+# Nothing ran on push before this file existed: `tsc` and `eslint` were only
+# ever invoked by hand, and the test suite is new. Both packages are checked
+# independently so a red frontend doesn't hide a green backend, or vice versa.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A second push to the same branch makes the first run's result irrelevant.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: server — typecheck, test, content
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      # Prisma Client is generated into node_modules, so every type that
+      # touches the DB layer fails to resolve without this — it must come
+      # before the typecheck, and it needs no database to run.
+      - run: npx prisma generate
+      - name: Typecheck (build, tests, scripts)
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      # The same gate `npm run seed` runs as its pre-hook: catches answer keys
+      # that don't match their own data, and battle questions referencing
+      # vocabulary that no longer exists.
+      - name: Content check
+        run: npm run check:content
+
+  web:
+    name: web — typecheck, lint, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc -b --noEmit
+      # Blocking. The backlog this used to tolerate is cleared — lint is at
+      # zero errors and zero warnings, so any new one is genuinely new.
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
