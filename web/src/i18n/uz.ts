@@ -345,7 +345,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
     hardDue: "{{count}} qiyin so'z — mashq qiling",
     hardStart: 'Mashq qilish',
     lessonLabel: '{{n}}-dars',
-    lockedToast: 'Avval oldingi darsni tugating',
+    lockedToast: "Avval oldingi temaning barcha so'zlarini yodlang",
     blockIntro: "So'zlar bilan tanishish",
     blockListen: 'Eshitib topish',
     blockTranslate: 'Tarjima',
@@ -354,6 +354,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
     blockWrite: "Yozib ko'rish",
     blockFinish: 'Natija',
     unitComplete: 'Tugallandi',
+    unitWordsKnown: "{{known}}/{{total}} so'z yodlandi",
     continue: 'Davom etish →',
     gotIt: 'Tushundim →',
     // TASK.md D1 — AI example sentences, hides itself with no server key.

@@ -200,10 +200,20 @@ export function LearnScreen() {
                 >
                   {unit.title}
                 </span>
-                {unit.complete && (
+                {unit.complete ? (
                   <span className="text-[11px] font-extrabold text-white bg-primary py-[3px] px-[9px] rounded-[20px]">
                     ✓ {t('learn.unitComplete')}
                   </span>
+                ) : (
+                  // The next unit stays shut until every word here is learned,
+                  // so say how far along that is — otherwise a student who has
+                  // finished all six blocks sees a lock with no explanation.
+                  !unit.locked &&
+                  unit.wordsCount > 0 && (
+                    <span className="text-[11px] font-extrabold text-text-softer bg-border-3 py-[3px] px-[9px] rounded-[20px]">
+                      {t('learn.unitWordsKnown', { known: unit.knownCount, total: unit.wordsCount })}
+                    </span>
+                  )
                 )}
               </div>
 

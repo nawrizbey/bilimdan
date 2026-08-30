@@ -25,13 +25,13 @@ import {
   type ProgressLite,
   type QueueItem,
   type UnitInput,
+  KNOWN_AT_LEVEL,
 } from '../lib/learnQueue';
 
 export const learnRouter = Router();
 
 const REVIEW_BATCH_SIZE = 15;
 const SESSION_MINUTES_CAP = 20;
-const KNOWN_AT_LEVEL = 3;
 
 const XP_TABLE: Record<string, number> = {
   intro: 0,

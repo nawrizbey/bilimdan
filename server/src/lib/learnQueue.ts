@@ -22,6 +22,11 @@ export function isBlockKey(value: unknown): value is BlockKey {
   return typeof value === 'string' && (BLOCK_ORDER as string[]).includes(value);
 }
 
+/** The level at which a word counts as learned. Same value routes/learn.ts
+ * uses to flip `UserWordProgress.known` and bump `User.wordsKnownCount` —
+ * deliberately not a second, competing definition of "knows this word". */
+export const KNOWN_AT_LEVEL = 3;
+
 export interface ProgressLite {
   level: number;
   state: number;
@@ -69,6 +74,9 @@ export interface LearnBlockStatus {
 export interface LessonStatus {
   index: number;
   wordsCount: number;
+  /** Words in this lesson already at KNOWN_AT_LEVEL. Shown next to the lesson
+   * so a student can see what is still holding the next unit shut. */
+  knownCount: number;
   complete: boolean;
   blocks: LearnBlockStatus[];
 }
@@ -79,6 +87,8 @@ export interface UnitStatus {
   emoji: string;
   order: number;
   wordsCount: number;
+  /** Words in this unit already at KNOWN_AT_LEVEL, out of `wordsCount`. */
+  knownCount: number;
   lessons: LessonStatus[];
   complete: boolean;
   locked: boolean;
@@ -135,13 +145,20 @@ export function computeUnitsStatus(
     const lessons: LessonStatus[] = lessonChunks.map((ids, index) => {
       const doneBlocks = blockProgressMap.get(blockProgressMapKey(unit.id, index)) ?? new Set<BlockKey>();
       const blocks = computeLessonBlocks(ids, doneBlocks, progressMap);
+      const knownCount = ids.filter((id) => (progressMap.get(id)?.level ?? 0) >= KNOWN_AT_LEVEL).length;
       return {
         index,
         wordsCount: ids.length,
-        complete: blocks.every((b) => b.done),
+        knownCount,
+        // Working through every block is necessary but no longer sufficient:
+        // the words have to have been RETAINED. A block can be cleared in one
+        // sitting; reaching KNOWN_AT_LEVEL takes repeated successful recall
+        // across FSRS reviews, which is the thing actually being taught.
+        complete: blocks.every((b) => b.done) && knownCount === ids.length,
         blocks,
       };
     });
+    const knownCount = lessons.reduce((sum, l) => sum + l.knownCount, 0);
     const complete = unit.wordIds.length === 0 || lessons.every((l) => l.complete);
     const locked = !previousComplete;
 
@@ -151,6 +168,7 @@ export function computeUnitsStatus(
       emoji: unit.emoji,
       order: unit.order,
       wordsCount: unit.wordIds.length,
+      knownCount,
       lessons,
       complete,
       locked,

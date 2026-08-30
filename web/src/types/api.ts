@@ -119,6 +119,10 @@ export interface LearnBlockStatus {
 export interface LearnLessonStatus {
   index: number;
   wordsCount: number;
+  /** How many of this lesson's words are already learned (level >= 3). A
+   * lesson is only complete when this reaches `wordsCount` — see
+   * server/src/lib/learnQueue.ts. */
+  knownCount: number;
   complete: boolean;
   blocks: LearnBlockStatus[];
 }
@@ -129,6 +133,9 @@ export interface LearnUnitStatus {
   emoji: string;
   order: number;
   wordsCount: number;
+  /** Learned words in this unit, out of `wordsCount`. The next unit stays
+   * locked until these match. */
+  knownCount: number;
   lessons: LearnLessonStatus[];
   complete: boolean;
   locked: boolean;

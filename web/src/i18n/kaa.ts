@@ -339,7 +339,7 @@ export const kaa = {
     hardDue: '{{count}} qıyın sóz — mashqlanıń',
     hardStart: 'Mashqlanıw',
     lessonLabel: '{{n}}-sabaq',
-    lockedToast: 'Aldın aldıńǵı sabaqtı tamamlań',
+    lockedToast: 'Aldın aldıńǵı temanıń barlıq sózlerin yadlań',
     blockIntro: 'Sózler menen tanısıw',
     blockListen: 'Esitip tabıw',
     blockTranslate: 'Awdarma',
@@ -348,6 +348,7 @@ export const kaa = {
     blockWrite: 'Jazıp kóriw',
     blockFinish: 'Nátiyje',
     unitComplete: 'Tamamlandı',
+    unitWordsKnown: '{{known}}/{{total}} sóz yadlandı',
     continue: 'Dawam etiw →',
     gotIt: 'Túsindim →',
     // TASK.md D1 — AI example sentences, hides itself with no server key.
