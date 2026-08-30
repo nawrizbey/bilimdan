@@ -319,17 +319,6 @@ model DailyQuestProgress {
   @@unique([userId, dateKey])
 }
 
-model BattleQuestion {
-  id           Int      @id @default(autoincrement())
-  question     String
-  options      String[]
-  correctIndex Int
-  order        Int
-  lang         String   @default("kaa") // TASK.md B2 — 'kaa' | 'uz'.
-
-  @@index([lang])
-}
-
 enum BadgeCriteriaType {
   STREAK_GTE
   WORDS_KNOWN_GTE

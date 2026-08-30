@@ -5,7 +5,6 @@ import { APP_NAME } from '../../lib/brand';
 import { AdminStats } from './AdminStats';
 import { AdminMetrics } from './AdminMetrics';
 import { AdminUnits } from './AdminUnits';
-import { AdminQuestions } from './AdminQuestions';
 import { AdminUsers } from './AdminUsers';
 
 function useIsLoggedIn() {
@@ -17,7 +16,6 @@ const NAV = [
   { to: '/admin/stats', label: 'Stats' },
   { to: '/admin/metrics', label: 'Metrics' },
   { to: '/admin/units', label: 'Units & Words' },
-  { to: '/admin/questions', label: 'Questions' },
   { to: '/admin/users', label: 'Users' },
 ];
 
@@ -64,7 +62,6 @@ function AdminLayout({ onLogout }: { onLogout: () => void }) {
           <Route path="stats" element={<AdminStats />} />
           <Route path="metrics" element={<AdminMetrics />} />
           <Route path="units" element={<AdminUnits />} />
-          <Route path="questions" element={<AdminQuestions />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="*" element={<Navigate to="stats" replace />} />
         </Routes>

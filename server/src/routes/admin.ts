@@ -54,18 +54,12 @@ adminRouter.use(requireAdmin);
 
 adminRouter.get('/stats', async (_req, res, next) => {
   try {
-    const [userCount, wordCount, unitCount, battleCount] = await Promise.all([
+    const [userCount, wordCount, unitCount] = await Promise.all([
       prisma.user.count(),
       prisma.word.count(),
       prisma.unit.count(),
-      prisma.battleQuestion.count(),
     ]);
-    res.json({
-      userCount,
-      wordCount,
-      unitCount,
-      questionCount: { battle: battleCount },
-    });
+    res.json({ userCount, wordCount, unitCount });
   } catch (err) {
     next(err);
   }
@@ -237,41 +231,6 @@ adminRouter.delete('/words/:id', async (req, res, next) => {
 });
 
 // ---------------------------------------------------------------------------
-// Battle questions
-// ---------------------------------------------------------------------------
-
-adminRouter.get('/questions/battle', async (_req, res, next) => {
-  try {
-    const questions = await prisma.battleQuestion.findMany({ orderBy: { order: 'asc' } });
-    res.json({ questions });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.post('/questions/battle', async (req, res, next) => {
-  try {
-    const { question, options, correctIndex } = req.body ?? {};
-    const agg = await prisma.battleQuestion.aggregate({ _max: { order: true } });
-    const nextOrder = (agg._max.order ?? 0) + 1;
-    const created = await prisma.battleQuestion.create({
-      data: { question, options, correctIndex: Number(correctIndex), order: nextOrder },
-    });
-    res.json({ question: created });
-  } catch (err) {
-    next(err);
-  }
-});
-
-adminRouter.delete('/questions/battle/:id', async (req, res, next) => {
-  try {
-    await prisma.battleQuestion.delete({ where: { id: Number(req.params.id) } });
-    res.json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
-});
-
 // ---------------------------------------------------------------------------
 // Users
 // ---------------------------------------------------------------------------

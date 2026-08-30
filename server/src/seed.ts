@@ -28,11 +28,6 @@ interface UnitContent {
   source?: { book: string; unit: number; page: number };
   words?: { en: string; ipa: string; kaa: string; uz?: string | null; ru?: string | null; example: string; emoji: string }[];
 }
-interface McqQuestion {
-  question: string;
-  options: string[];
-  correctIndex: number;
-}
 interface BattleTopicContent {
   key: string;
   title: string;
@@ -231,13 +226,6 @@ const REGIONS: Record<string, Record<string, string[]>> = {
 
 const UNITS = loadContent<UnitContent[]>('units.json');
 
-// battle-uz.json (TASK.md B2) is a structural mirror of battle.json — same
-// target word, same distractor set, same correctIndex, options/question
-// substituted through each word's `uz` translation — so the two languages
-// stay pedagogically equivalent.
-const BATTLE_QUESTIONS_KAA = loadContent<McqQuestion[]>('battle.json');
-const BATTLE_QUESTIONS_UZ = loadContent<McqQuestion[]>('battle-uz.json');
-
 const BATTLE_TOPICS = loadContent<BattleTopicContent[]>('battle-topics.json');
 
 const BADGES: { key: string; title: string; desc: string; emoji: string; criteriaType: 'STREAK_GTE' | 'WORDS_KNOWN_GTE' | 'BATTLE_WINS_GTE' | 'SPEAK_ATTEMPTS_GTE'; criteriaValue: number }[] = [
@@ -361,18 +349,6 @@ async function main() {
       `Skipping units/words (${existingUnitCount} units already present; set SEED_REPLACE_CONTENT=1 to replace) — existing content left untouched.`,
     );
   }
-
-  // No stable unique key on question text, and nothing references these rows by
-  // id elsewhere — refreshing on every seed run (instead of only-if-empty) is
-  // the simplest way to keep translated content in sync.
-  console.log('Seeding battle questions...');
-  await prisma.battleQuestion.deleteMany({});
-  await prisma.battleQuestion.createMany({
-    data: [
-      ...BATTLE_QUESTIONS_KAA.map((q, i) => ({ ...q, order: i, lang: 'kaa' })),
-      ...BATTLE_QUESTIONS_UZ.map((q, i) => ({ ...q, order: i, lang: 'uz' })),
-    ],
-  });
 
   // Upserted by `key` (not delete+recreate like the battle questions above) —
   // BattleMatch.topicId is a real FK into this table, so re-seeding must not

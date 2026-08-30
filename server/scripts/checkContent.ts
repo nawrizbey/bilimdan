@@ -41,12 +41,6 @@ interface UnitEntry {
   source?: { book: string; unit: number; page: number };
   words?: WordEntry[];
 }
-interface McqQuestion {
-  question: string;
-  options: string[];
-  correctIndex: number;
-}
-
 /** Mirrors the runtime shapes in server/src/lib/topics.ts, but deliberately
  * loose (`data`/`answer` as records): this script's whole job is to catch
  * files that DON'T match the typed contract, so it must be able to inspect a
@@ -126,51 +120,6 @@ const enToUz = new Map(allWords.map((w) => [w.en, w.uz ?? w.kaa]));
 const kaaToEn = new Map(allWords.map((w) => [w.kaa, w.en]));
 const uzToEn = new Map(allWords.map((w) => [w.uz ?? w.kaa, w.en]));
 const validEn = new Set(allWords.map((w) => w.en));
-
-function checkQuestionBank(name: string, questions: McqQuestion[], translationDir: 'kaa' | 'uz') {
-  const enToTranslation = translationDir === 'kaa' ? enToKaa : enToUz;
-  const translationToEn = translationDir === 'kaa' ? kaaToEn : uzToEn;
-
-  for (const [i, q] of questions.entries()) {
-    const quoted = /"([^"]+)"/.exec(q.question)?.[1];
-    if (!quoted) {
-      problems.push(`${name}[${i}]: question has no quoted term — "${q.question}"`);
-      continue;
-    }
-    const correct = q.options[q.correctIndex];
-    if (correct === undefined) {
-      problems.push(`${name}[${i}]: correctIndex ${q.correctIndex} is out of range for ${q.options.length} options.`);
-      continue;
-    }
-
-    if (q.question.includes('awdarması qaysı')) {
-      // en -> translation direction
-      if (!validEn.has(quoted)) {
-        problems.push(`${name}[${i}]: target word "${quoted}" no longer exists in units.json.`);
-        continue;
-      }
-      const expected = enToTranslation.get(quoted);
-      if (expected !== correct) {
-        problems.push(`${name}[${i}]: correct option "${correct}" doesn't match "${quoted}"'s current ${translationDir} translation "${expected}".`);
-      }
-    } else if (q.question.includes('inglizshede qalay aytıladı')) {
-      // translation -> en direction
-      const en = translationToEn.get(quoted);
-      if (!en) {
-        problems.push(`${name}[${i}]: quoted term "${quoted}" doesn't match any current word's ${translationDir} translation.`);
-        continue;
-      }
-      if (correct !== en) {
-        problems.push(`${name}[${i}]: correct option "${correct}" doesn't match "${quoted}"'s current English word "${en}".`);
-      }
-    } else {
-      warnings.push(`${name}[${i}]: unrecognized question phrasing, skipped — "${q.question}"`);
-    }
-  }
-}
-
-checkQuestionBank('battle.json', load<McqQuestion[]>('battle.json'), 'kaa');
-checkQuestionBank('battle-uz.json', load<McqQuestion[]>('battle-uz.json'), 'uz');
 
 // --- 5. Topic content ("Taza tema úyreniw") --------------------------------
 // docs/new-topic-spec.md is the authoritative contract. Unlike words and

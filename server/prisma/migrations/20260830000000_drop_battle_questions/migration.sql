@@ -1,0 +1,14 @@
+-- Live Battle stopped being an MCQ trivia duel on 2026-08-28 (`dcbd501`) and
+-- became a shared-topic word race drawing from `BattleTopic`. Nothing has read
+-- `BattleQuestion` since: server/src/ws/battle.ts never imported it, and the
+-- only remaining consumers were the admin CRUD screen and the seed step, both
+-- removed alongside this migration.
+--
+-- The content itself is not lost by dropping the table — it lived in
+-- server/content/battle.json and battle-uz.json, which are in git history and
+-- can be restored from there if the trivia format is ever revived.
+--
+-- No foreign keys point at this table, so the drop needs no ordering care.
+-- It is still a destructive change: pg_dump before applying it anywhere with
+-- real data.
+DROP TABLE "BattleQuestion";
