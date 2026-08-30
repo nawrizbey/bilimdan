@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { adminFetch } from './adminApi';
 
-type AdminRole = 'student' | 'teacher' | 'director';
+// Must stay in step with UserRole in server/prisma/schema.prisma — the role
+// was renamed director -> administrator on 2026-08-26 and the server rejects
+// anything else (PATCH /api/admin/users/:id/role).
+type AdminRole = 'student' | 'teacher' | 'administrator';
 
 interface AdminUser {
   id: number;
@@ -18,7 +21,7 @@ interface AdminUser {
 
 const ROLE_BADGE_CLASS: Record<AdminRole, string> = {
   teacher: 'bg-violet-100 text-violet-700',
-  director: 'bg-sky-100 text-sky-700',
+  administrator: 'bg-sky-100 text-sky-700',
   student: 'bg-slate-100 text-slate-600',
 };
 
@@ -27,15 +30,24 @@ export function AdminUsers() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
 
-  async function load() {
-    setLoading(true);
-    const data = await adminFetch('/users?limit=100');
-    if (data) setUsers(data.users);
-    setLoading(false);
-  }
-
+  // Inlined rather than kept as a `load()` helper: this is the only caller,
+  // and state written from inside the promise callbacks (never synchronously
+  // in the effect body) is what keeps the extra render pass away. `loading`
+  // already starts true.
   useEffect(() => {
-    load();
+    let cancelled = false;
+    adminFetch('/users?limit=100')
+      .then((data) => {
+        if (cancelled) return;
+        if (data) setUsers(data.users);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function setRole(user: AdminUser, nextRole: AdminRole) {
@@ -85,7 +97,7 @@ export function AdminUsers() {
                   >
                     <option value="student">student</option>
                     <option value="teacher">teacher</option>
-                    <option value="director">director</option>
+                    <option value="administrator">administrator</option>
                   </select>
                 </td>
               </tr>
