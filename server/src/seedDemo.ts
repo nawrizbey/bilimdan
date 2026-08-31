@@ -182,6 +182,21 @@ function buildPlans(): StudentPlan[] {
       });
     }
   });
+  // A plain `demo_student` beside demo_teacher and demo_admin: a visitor
+  // handed one of the three should be able to guess the others, and
+  // `demo_student07` is not guessable. Mid-range on purpose — a demo account
+  // with a perfect record teaches the visitor nothing about the product.
+  plans.push({
+    username: 'demo_student',
+    fullName: 'Nurgeldi Sarsenbaev',
+    grade: '5',
+    tier: 'average',
+    lessonsFullyDone: 10,
+    frontierBlocks: 3,
+    accuracy: 0.82,
+    activeDayOffsets: range(9),
+  });
+
   return plans;
 }
 
@@ -516,7 +531,7 @@ async function ensureDemoUser(
   username: string,
   fullName: string,
   grade: string,
-  role: 'student' | 'teacher',
+  role: 'student' | 'teacher' | 'administrator',
   schoolId: number,
   regionId: number,
   districtId: number,
@@ -542,14 +557,31 @@ async function main() {
   console.log('Seeding demo dataset (TASK.md A3)...');
 
   const region = await prisma.region.findUniqueOrThrow({ where: { name: "Qoraqalpog'iston Respublikasi" } });
-  const district = await prisma.district.findFirstOrThrow({ where: { regionId: region.id, name: 'Nukus shahri' } });
-  const school = await prisma.school.findFirstOrThrow({ where: { districtId: district.id, name: '5-son maktab' } });
+  const district = await prisma.district.findFirstOrThrow({ where: { regionId: region.id, name: 'Chimboy tumani' } });
+
+  // Its own school rather than one of the numbered real ones: a visitor
+  // exploring the demo must never be looking at a name that belongs to an
+  // actual school, and the unnumbered name says plainly what it is.
+  const school = await prisma.school.upsert({
+    where: { districtId_name: { districtId: district.id, name: 'Demo maktab' } },
+    update: {},
+    create: { districtId: district.id, name: 'Demo maktab' },
+  });
 
   console.log(`Demo school: ${region.name} / ${district.name} / ${school.name}`);
 
-  const teacherId = await ensureDemoUser('demo_muǵallim', 'Aysulıw Bekmuratova', '—', 'teacher', school.id, region.id, district.id);
+  // Usernames a visitor can type. The teacher account used to be
+  // `demo_muǵallim`, which is unreachable on a keyboard that has no ǵ — the
+  // one thing a demo login must never be.
+  const teacherId = await ensureDemoUser('demo_teacher', 'Aysulıw Bekmuratova', '—', 'teacher', school.id, region.id, district.id);
   // In case this account pre-existed from a partial run with the wrong role.
   await prisma.user.update({ where: { id: teacherId }, data: { role: 'teacher' } });
+
+  // The administration panel is the layer schools pay for, and until now no
+  // demo account could open it: a visitor saw the student app and concluded
+  // the rest did not exist.
+  const adminId = await ensureDemoUser('demo_admin', 'Guljahan Reymova', '—', 'administrator', school.id, region.id, district.id);
+  await prisma.user.update({ where: { id: adminId }, data: { role: 'administrator' } });
 
   // The demo group's identity, in the (grade, letter, groupNumber) shape a
   // group has had since docs/admin-panel-spec.md §2 — "5-A klass" as a stored
@@ -614,8 +646,14 @@ async function main() {
 
   console.log(`
 Demo dataset ready.
-  Teacher login:  demo_muǵallim / ${DEMO_PASSWORD}
-  Student logins: demo_student01..25 / ${DEMO_PASSWORD}  (or the existing demo / demo1234)
+  Student:        demo_student  / ${DEMO_PASSWORD}
+  Teacher:        demo_teacher  / ${DEMO_PASSWORD}
+  Administrator:  demo_admin    / ${DEMO_PASSWORD}
+
+  Also present:   demo_student01..25 and the legacy demo account, same
+                  password, so the teacher and administration dashboards show a
+                  real cohort rather than a single row.
+  School:         Chimboy tumani / Demo maktab
   Group:          5-A, guruh 1
 
 Run "npm run backfill:activity" next so GET /api/admin/metrics reflects this
