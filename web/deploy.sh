@@ -30,7 +30,11 @@ echo "→ syncing dist/ to $HOST:$REMOTE"
 # --delete so a renamed hashed asset does not linger; index.html last is not
 # worth arranging here because nginx serves from a single directory and the
 # window is milliseconds.
-rsync -az --delete -e "ssh -i $KEY -o BatchMode=yes" "$HERE/dist/" "$HOST:$REMOTE/"
+#
+# media/ is excluded from the delete: the introduction videos live on the
+# server and are uploaded, not built, so without this every deploy would erase
+# them and /video would go dark until someone re-uploaded.
+rsync -az --delete --exclude 'media/' -e "ssh -i $KEY -o BatchMode=yes" "$HERE/dist/" "$HOST:$REMOTE/"
 
 echo "→ checking what the site serves"
 curl -fsS -o /dev/null -w '  https://bilimdan.uz  %{http_code}\n' https://bilimdan.uz/

@@ -603,6 +603,16 @@ export const en: DeepStringRecord<typeof kaa> = {
   // chosen UI language — this section and the per-game ones below it are
   // that content pulled into i18n. `common` holds the handful of strings
   // identical across all 8 files (verified by grep before extracting).
+  video: {
+    eyebrow: 'About the project',
+    title: 'How Bilimdan works',
+    subtitle: 'A short video, in Karakalpak, Uzbek and English.',
+    chooseLang: 'Choose the video language',
+    notReady: 'The video in this language has not been uploaded yet.',
+    notReadyHint: 'Try one of the other languages.',
+    ctaTry: 'Try the platform',
+    ctaHome: 'Home',
+  },
   games: {
     common: {
       skip: 'Skip',

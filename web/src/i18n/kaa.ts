@@ -616,6 +616,16 @@ export const kaa = {
     footerRights: 'Barlıq huqıqlar qorǵalǵan.',
   },
 
+  video: {
+    eyebrow: 'Loyxa haqqında',
+    title: 'Bilimdan qalay isleydi',
+    subtitle: 'Qısqa video. Qaraqalpaqsha, ózbekshe hám inglis tilinde.',
+    chooseLang: 'Video tilin saylań',
+    notReady: 'Bul tildegi video ele juklengen joq.',
+    notReadyHint: 'Basqa tildi saylap kóriń.',
+    ctaTry: 'Platformanı sınap kóriw',
+    ctaHome: 'Bas bet',
+  },
   games: {
     common: {
       skip: "O'tkazib yuborish",

@@ -623,6 +623,16 @@ export const uz: DeepStringRecord<typeof kaa> = {
     footerRights: "Barcha huquqlar himoyalangan.",
   },
 
+  video: {
+    eyebrow: 'Loyiha haqida',
+    title: 'Bilimdan qanday ishlaydi',
+    subtitle: "Qisqa video. Qoraqalpoq, o'zbek va ingliz tillarida.",
+    chooseLang: 'Video tilini tanlang',
+    notReady: 'Bu tildagi video hali yuklanmagan.',
+    notReadyHint: "Boshqa tilni tanlab ko'ring.",
+    ctaTry: "Platformani sinab ko'rish",
+    ctaHome: 'Bosh sahifa',
+  },
   games: {
     common: {
       skip: "O'tkazib yuborish",
