@@ -1,2 +1,18 @@
 .claude/
+
+# Textbook scans — third-party copyright, reference only.
 books/
+
+# Internal planning and business material. The application package and the
+# pitch deck are not open-source artefacts and were once published here by
+# accident; keep them out.
+TASK.md
+docs/pitch/
+*.docx
+*.dc.html
+
+# Local environment. server/.env holds the database password, the JWT secret
+# and the API key, and must never be committed — .env.example is the template.
+.env
+.env.local
+server/.env

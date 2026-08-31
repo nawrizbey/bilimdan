@@ -8,7 +8,9 @@
 set -euo pipefail
 
 KEY="${BILIMDON_VPS_KEY:-$HOME/.ssh/bilimdon_vps_key}"
-HOST="${BILIMDON_VPS_HOST:-root@111.88.132.156}"
+# No default: the deploy target is infrastructure, not source. Set
+# BILIMDON_VPS_HOST (and BILIMDON_VPS_KEY) in your shell.
+HOST="${BILIMDON_VPS_HOST:?set BILIMDON_VPS_HOST, e.g. root@203.0.113.10}"
 REMOTE=/var/www/bilimdan.uz
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
