@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
-import { NAV_ITEMS } from '../lib/navItems';
+import { visibleNavItems } from '../lib/navItems';
 
 interface TopbarProps {
   onMenuClick: () => void;
@@ -33,13 +33,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
 
   const q = query.trim().toLowerCase();
   const navMatches = q
-    ? NAV_ITEMS.filter(
-        (item) =>
-          (!item.teacherOnly || role === 'teacher') &&
-          (!item.administratorOnly || role === 'administrator') &&
-          (!item.hiddenForAdministrator || role !== 'administrator') &&
-          t(item.labelKey).toLowerCase().includes(q),
-      )
+    ? visibleNavItems(role).filter((item) => t(item.labelKey).toLowerCase().includes(q))
     : [];
   const unitMatches = q ? (units ?? []).filter((u) => u.title.toLowerCase().includes(q)) : [];
   const hasResults = navMatches.length > 0 || unitMatches.length > 0;

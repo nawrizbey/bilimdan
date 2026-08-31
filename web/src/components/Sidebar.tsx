@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogoMark } from './LogoMark';
 import { useAppStore } from '../store/useAppStore';
-import { NAV_ITEMS } from '../lib/navItems';
+import { visibleNavItems } from '../lib/navItems';
 
 interface SidebarProps {
   open: boolean;
@@ -18,12 +18,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const skills = useAppStore((s) => s.skills);
   const goalPct = Math.min(100, Math.round((goalDone / goalMin) * 100));
   const location = useLocation();
-  const navItems = NAV_ITEMS.filter(
-    (item) =>
-      (!item.teacherOnly || role === 'teacher') &&
-      (!item.administratorOnly || role === 'administrator') &&
-      (!item.hiddenForAdministrator || role !== 'administrator'),
-  );
+  const navItems = visibleNavItems(role);
 
   useEffect(() => {
     onClose();

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
 import { computeLevel } from '../lib/level';
 import { ContentLoader } from '../components/ContentLoader';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 
 export function ProfileScreen() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const studentName = useAppStore((s) => s.studentName);
   const region = useAppStore((s) => s.region);
   const district = useAppStore((s) => s.district);
@@ -16,6 +19,7 @@ export function ProfileScreen() {
   const battleWins = useAppStore((s) => s.battleWins);
   const badges = useAppStore((s) => s.badges);
   const loadBadges = useAppStore((s) => s.loadBadges);
+  const logout = useAppStore((s) => s.logout);
   const initial = studentName.charAt(0).toUpperCase();
 
   const [badgesError, setBadgesError] = useState(false);
@@ -129,6 +133,28 @@ export function ProfileScreen() {
         ))}
       </div>
       )}
+
+      {/* Language and sign-out live here rather than in Settings because
+          Settings is learner-only, and every role needs a way out. */}
+      <div
+        className="bg-white border border-border-2 rounded-[22px] p-[22px] mt-[18px] mb-[18px]"
+        style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}
+      >
+        <div className="text-[11px] font-extrabold text-text-softer tracking-[.06em] mb-[14px]">
+          {t('settings.languageSection')}
+        </div>
+        <LanguageSwitcher variant="full" />
+      </div>
+
+      <button
+        onClick={() => {
+          logout();
+          navigate('/login');
+        }}
+        className="w-full bg-danger-light text-danger-dark border-[1.5px] border-[#FECACA] rounded-[15px] p-[15px] font-display font-extrabold text-[16px] cursor-pointer"
+      >
+        {t('settings.logout')}
+      </button>
     </div>
   );
 }

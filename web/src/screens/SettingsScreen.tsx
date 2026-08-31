@@ -1,7 +1,5 @@
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/useAppStore';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
 
 const TOGGLES: { key: 'mic' | 'head' | 'sfx' | 'notify'; emoji: string; titleKey: string; descKey: string }[] = [
   { key: 'mic', emoji: '🎙️', titleKey: 'settings.micTitle', descKey: 'settings.micDesc' },
@@ -14,12 +12,10 @@ const GOAL_OPTIONS = [15, 20, 30, 45];
 
 export function SettingsScreen() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const settings = useAppStore((s) => s.settings);
   const toggleSetting = useAppStore((s) => s.toggleSetting);
   const goalMin = useAppStore((s) => s.goalMin);
   const setGoalMin = useAppStore((s) => s.setGoalMin);
-  const logout = useAppStore((s) => s.logout);
 
   return (
     <div className="animate-pop max-w-[680px] mx-auto">
@@ -85,20 +81,6 @@ export function SettingsScreen() {
         </div>
       </div>
 
-      <div className="bg-white border border-border-2 rounded-[22px] p-[22px] mb-[18px]" style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}>
-        <div className="text-[11px] font-extrabold text-text-softer tracking-[.06em] mb-[14px]">{t('settings.languageSection')}</div>
-        <LanguageSwitcher variant="full" />
-      </div>
-
-      <button
-        onClick={() => {
-          logout();
-          navigate('/login');
-        }}
-        className="w-full bg-danger-light text-danger-dark border-[1.5px] border-[#FECACA] rounded-[15px] p-[15px] font-display font-extrabold text-[16px] cursor-pointer"
-      >
-        {t('settings.logout')}
-      </button>
     </div>
   );
 }
