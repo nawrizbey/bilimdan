@@ -34,15 +34,37 @@ export function VideoScreen() {
     ? (i18n.language as SupportedLang)
     : 'en';
 
-  // One flag per language: switching away from a missing video and back should
-  // not re-show the player, and finding one language missing says nothing
-  // about the others.
-  const [failed, setFailed] = useState<Partial<Record<SupportedLang, boolean>>>({});
   useEffect(() => {
     document.title = `${t('video.title')} · ${APP_NAME}`;
   }, [t]);
 
   const src = `/media/bilimdan-${lang}.mp4`;
+
+  // Ask the server whether the file is there, rather than waiting for the
+  // <video> element to report failure. A media `error` event does not bubble,
+  // and the browser can raise it while loading the src attribute before React
+  // has attached its handler — so onError alone silently leaves a dead black
+  // player on screen. This was observed in production with no video uploaded.
+  //
+  // Keyed by url rather than held as one status: an unlisted key IS the
+  // "checking" state, so switching language needs no synchronous reset, and a
+  // language already checked renders instantly when the visitor switches back.
+  const [available, setAvailable] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    let cancelled = false;
+    fetch(src, { method: 'HEAD' })
+      .then((res) => {
+        if (!cancelled) setAvailable((prev) => ({ ...prev, [src]: res.ok }));
+      })
+      .catch(() => {
+        if (!cancelled) setAvailable((prev) => ({ ...prev, [src]: false }));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  const state = !(src in available) ? 'checking' : available[src] ? 'ready' : 'missing';
 
   return (
     <div className="min-h-screen bg-app-bg">
@@ -90,7 +112,11 @@ export function VideoScreen() {
           </div>
         </div>
 
-        {failed[lang] ? (
+        {state === 'checking' && (
+          <div className="w-full rounded-[20px] bg-border-3" style={{ aspectRatio: '16 / 9' }} />
+        )}
+
+        {state === 'missing' && (
           <div
             className="bg-white border border-border-2 rounded-[20px] p-8 text-center"
             style={{ boxShadow: '0 2px 10px rgba(15,23,42,.04)' }}
@@ -98,18 +124,18 @@ export function VideoScreen() {
             <div className="font-display font-extrabold text-[17px] text-text mb-2">{t('video.notReady')}</div>
             <p className="text-[13.5px] font-bold text-text-soft m-0">{t('video.notReadyHint')}</p>
           </div>
-        ) : (
+        )}
+
+        {state === 'ready' && (
           <video
             // `key` forces a fresh element per language: reusing one and only
-            // swapping src leaves the previous video's error state and buffered
-            // data in place.
+            // swapping src leaves the previous video's buffered data in place.
             key={lang}
             src={src}
             controls
             playsInline
             preload="metadata"
             poster={`/media/bilimdan-${lang}.jpg`}
-            onError={() => setFailed((prev) => ({ ...prev, [lang]: true }))}
             className="w-full rounded-[20px] bg-black block"
             style={{ aspectRatio: '16 / 9', boxShadow: '0 2px 10px rgba(15,23,42,.06)' }}
           />
