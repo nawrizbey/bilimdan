@@ -20,6 +20,10 @@ unitsRouter.get('/', requireAuth, async (req, res, next) => {
     });
     const knownWordIds = new Set(knownProgress.map((p) => p.wordId));
 
+    // `u.words` is already gated to reviewed rows by the client extension, so
+    // a unit whose whole corpus is still awaiting review counts zero here and
+    // drops out below — the same rule /learn/path applies. An imported unit
+    // becomes visible one review at a time, never as an empty shell.
     const result = units.map((u) => {
       const wordIds = u.words.map((w) => w.id);
       const wordsCount = wordIds.length;
@@ -28,7 +32,7 @@ unitsRouter.get('/', requireAuth, async (req, res, next) => {
       return { id: u.id, title: resolveUnitTitle(u, uiLang), order: u.order, emoji: u.emoji, wordsCount, pct };
     });
 
-    res.json({ units: result });
+    res.json({ units: result.filter((u) => u.wordsCount > 0) });
   } catch (err) {
     next(err);
   }
