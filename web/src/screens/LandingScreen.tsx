@@ -152,7 +152,11 @@ export function LandingScreen() {
     setDemoError(null);
     setDemoLoading(true);
     try {
-      await login('demo', 'demo1234');
+      // demo_student, not the older `demo`: it belongs to the demo school
+      // in Chimboy alongside demo_teacher and demo_admin, so a visitor who
+      // clicks here and a visitor handed the teacher login are looking at
+      // the same school rather than two unrelated ones.
+      await login('demo_student', 'demo1234');
       navigate('/app/dashboard');
     } catch (err) {
       setDemoError(err instanceof ApiError ? getErrorMessage(t, err) : t('landing.ctaDemoError'));

@@ -627,6 +627,14 @@ async function main() {
   // (~unit 4) progress on top of whatever it already has. ---
   const demoUser = await prisma.user.findUnique({ where: { username: 'demo' } });
   if (demoUser) {
+    // It predates the demo school and still carried whichever real school it
+    // was registered under, so it sat in the demo group while its profile
+    // named a different school. Move it, so nothing in the demo contradicts
+    // anything else in the demo.
+    await prisma.user.update({
+      where: { id: demoUser.id },
+      data: { schoolId: school.id, districtId: district.id, regionId: region.id },
+    });
     const demoPlan: StudentPlan = {
       username: 'demo',
       fullName: demoUser.fullName,
