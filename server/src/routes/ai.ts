@@ -24,7 +24,7 @@ aiRouter.post('/example', requireAuth, rateLimit(20, 60_000), async (req, res, n
     const wordIdNum = Number(wordId);
     if (!wordIdNum) throw badRequest('Sóz identifikatorı qáte');
 
-    const word = await prisma.word.findUnique({ where: { id: wordIdNum } });
+    const word = await prisma.word.findFirst({ where: { id: wordIdNum } });
     if (!word) throw notFound('Sóz tabılmadı');
 
     const user = await prisma.user.findUnique({ where: { id: userId }, select: { uiLang: true } });

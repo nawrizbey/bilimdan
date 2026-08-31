@@ -193,6 +193,18 @@ model Word {
   example  String
   emoji    String
   order    Int
+  // Translation review gate. The 179 hand-authored words are `true`; anything
+  // imported from a graded wordlist and machine-translated starts `false` and
+  // stays invisible to students until a person has checked it.
+  //
+  // This is not caution for its own sake: TASK.md B2 established that a bad
+  // Karakalpak/Uzbek translation is WORSE than none, because the two are close
+  // enough that a plausible-looking wrong word teaches the wrong thing and
+  // nobody notices. Scaling the corpus is only safe with a gate in front of it.
+  //
+  // Every student-facing query filters on this; the admin panel is where the
+  // flag gets flipped, in batches, by topic.
+  reviewed Boolean            @default(true)
   unit     Unit               @relation(fields: [unitId], references: [id])
   progress UserWordProgress[]
   examples WordExample[]

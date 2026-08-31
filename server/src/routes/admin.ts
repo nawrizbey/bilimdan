@@ -1,6 +1,9 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { timingSafeEqual } from 'node:crypto';
-import { prisma } from '../db';
+// The platform admin edits content whatever review state it is in — including
+// words a school has not approved yet — so this route uses the unfiltered
+// client. Every student-facing route uses the filtered `prisma`.
+import { prismaUnfiltered as prisma } from '../db';
 import { badRequest, notFound } from '../lib/errors';
 import { computeAdminMetrics, resolveRange } from '../lib/metrics';
 import { rateLimitByIp } from '../middleware/rateLimit';

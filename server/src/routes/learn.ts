@@ -351,14 +351,14 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
       correct = answerIndexNum === storedItem.correctIndex;
     } else if (TYPO_TOLERANT_EXERCISES.has(exercise)) {
       if (typeof answerText !== 'string') throw badRequest('Juwap maǵlıwmatları qáte');
-      const word = await prisma.word.findUnique({ where: { id: wordIdNum }, select: { en: true } });
+      const word = await prisma.word.findFirst({ where: { id: wordIdNum }, select: { en: true } });
       if (!word) throw notFound('Sóz tabılmadı');
       const graded = gradeTypedAnswer(answerText, word.en);
       correct = graded.correct;
       almost = graded.almost;
     } else if (EXACT_TYPING_EXERCISES.has(exercise)) {
       if (typeof answerText !== 'string') throw badRequest('Juwap maǵlıwmatları qáte');
-      const word = await prisma.word.findUnique({ where: { id: wordIdNum }, select: { en: true } });
+      const word = await prisma.word.findFirst({ where: { id: wordIdNum }, select: { en: true } });
       if (!word) throw notFound('Sóz tabılmadı');
       correct = answerText.trim().toLowerCase() === word.en.trim().toLowerCase();
     } else if (exercise === 'speak') {
