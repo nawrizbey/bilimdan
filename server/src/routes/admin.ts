@@ -153,10 +153,15 @@ adminRouter.delete('/units/:id', async (req, res, next) => {
 adminRouter.get('/units/:id/words', async (req, res, next) => {
   try {
     const unitId = Number(req.params.id);
+    // `state` narrows to one side of the review gate. The review screen asks
+    // for `pending` and would otherwise page through thousands of finished
+    // words to find the handful still waiting.
+    const state = req.query.state;
+    const reviewed = state === 'pending' ? false : state === 'reviewed' ? true : undefined;
     const words = await prisma.word.findMany({
-      where: { unitId },
+      where: { unitId, ...(reviewed === undefined ? {} : { reviewed }) },
       orderBy: { order: 'asc' },
-      select: { id: true, en: true, ipa: true, kaa: true, uz: true, ru: true, example: true, emoji: true, order: true },
+      select: { id: true, en: true, ipa: true, kaa: true, uz: true, ru: true, example: true, emoji: true, order: true, reviewed: true },
     });
     res.json({ words });
   } catch (err) {
@@ -214,6 +219,77 @@ adminRouter.post('/units/:id/words/bulk', async (req, res, next) => {
     );
 
     res.json({ words: created });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Translation review
+//
+// Imported vocabulary lands with `reviewed: false` and empty translations, and
+// stays invisible to students until a person fills them in and approves. These
+// two routes are that person's tools.
+// ---------------------------------------------------------------------------
+
+/** Units that still have unapproved words, worst first, so a reviewer opens
+ * the panel and sees where the work is instead of hunting for it. */
+adminRouter.get('/review/units', async (_req, res, next) => {
+  try {
+    const [units, pending, approved] = await Promise.all([
+      prisma.unit.findMany({ orderBy: { order: 'asc' }, select: { id: true, title: true, titleEn: true, titleUz: true, emoji: true, order: true } }),
+      prisma.word.groupBy({ by: ['unitId'], where: { reviewed: false }, _count: { _all: true } }),
+      prisma.word.groupBy({ by: ['unitId'], where: { reviewed: true }, _count: { _all: true } }),
+    ]);
+    const pendingBy = new Map(pending.map((r) => [r.unitId, r._count._all]));
+    const approvedBy = new Map(approved.map((r) => [r.unitId, r._count._all]));
+
+    res.json({
+      units: units.map((u) => ({
+        ...u,
+        pending: pendingBy.get(u.id) ?? 0,
+        reviewed: approvedBy.get(u.id) ?? 0,
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/** Edits one word's translation fields, and optionally flips the review flag.
+ *
+ * Approving with an empty Karakalpak gloss is refused. That is the one field
+ * the gate exists to protect — a blank one would put a card in front of a
+ * student with nothing on the back, and an approval nobody can distinguish
+ * from a real one. Everything else may be filled in later. */
+adminRouter.patch('/words/:id', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const current = await prisma.word.findUnique({ where: { id } });
+    if (!current) throw notFound('Sóz tabılmadı');
+
+    const body = req.body ?? {};
+    const text = (key: 'ipa' | 'kaa' | 'example' | 'emoji') =>
+      typeof body[key] === 'string' ? body[key].trim() : undefined;
+
+    const data: {
+      ipa?: string; kaa?: string; uz?: string | null; example?: string; emoji?: string; reviewed?: boolean;
+    } = {
+      ipa: text('ipa'),
+      kaa: text('kaa'),
+      example: text('example'),
+      emoji: text('emoji'),
+    };
+    if (typeof body.uz === 'string') data.uz = body.uz.trim() || null;
+    if (typeof body.reviewed === 'boolean') data.reviewed = body.reviewed;
+
+    const kaaAfter = data.kaa ?? current.kaa;
+    if (data.reviewed === true && kaaAfter.trim() === '') {
+      throw badRequest('Qaraqalpaqsha awdarma bos bolsa tastıyıqlaw múmkin emes', 'TRANSLATION_REQUIRED');
+    }
+
+    const word = await prisma.word.update({ where: { id }, data });
+    res.json({ word });
   } catch (err) {
     next(err);
   }
