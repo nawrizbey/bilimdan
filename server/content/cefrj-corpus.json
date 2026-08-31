@@ -1,0 +1,6022 @@
+[
+ {
+  "key": "freetime_a1",
+  "level": "A1",
+  "title": "Bos waqıt · A1",
+  "titleEn": "Free time, entertainment · A1",
+  "titleUz": "Bo'sh vaqt · A1",
+  "emoji": "🎬",
+  "order": 1,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "activity",
+    "pos": "noun"
+   },
+   {
+    "en": "art",
+    "pos": "noun"
+   },
+   {
+    "en": "article",
+    "pos": "noun"
+   },
+   {
+    "en": "ball",
+    "pos": "noun"
+   },
+   {
+    "en": "baseball",
+    "pos": "noun"
+   },
+   {
+    "en": "basketball",
+    "pos": "noun"
+   },
+   {
+    "en": "bat",
+    "pos": "noun"
+   },
+   {
+    "en": "bicycle",
+    "pos": "noun"
+   },
+   {
+    "en": "book",
+    "pos": "noun"
+   },
+   {
+    "en": "camp",
+    "pos": "noun"
+   },
+   {
+    "en": "cartoon",
+    "pos": "noun"
+   },
+   {
+    "en": "CD",
+    "pos": "noun"
+   },
+   {
+    "en": "cinema",
+    "pos": "noun"
+   },
+   {
+    "en": "concert",
+    "pos": "noun"
+   },
+   {
+    "en": "culture",
+    "pos": "noun"
+   },
+   {
+    "en": "dance",
+    "pos": "noun"
+   },
+   {
+    "en": "dancing",
+    "pos": "noun"
+   },
+   {
+    "en": "design",
+    "pos": "noun"
+   },
+   {
+    "en": "doll",
+    "pos": "noun"
+   },
+   {
+    "en": "drama",
+    "pos": "noun"
+   },
+   {
+    "en": "drum",
+    "pos": "noun"
+   },
+   {
+    "en": "DVD",
+    "pos": "noun"
+   },
+   {
+    "en": "event",
+    "pos": "noun"
+   },
+   {
+    "en": "festival",
+    "pos": "noun"
+   },
+   {
+    "en": "fishing",
+    "pos": "noun"
+   },
+   {
+    "en": "football",
+    "pos": "noun"
+   },
+   {
+    "en": "game",
+    "pos": "noun"
+   },
+   {
+    "en": "goal",
+    "pos": "noun"
+   },
+   {
+    "en": "ground",
+    "pos": "noun"
+   },
+   {
+    "en": "guitar",
+    "pos": "noun"
+   },
+   {
+    "en": "hobby",
+    "pos": "noun"
+   },
+   {
+    "en": "holiday",
+    "pos": "noun"
+   },
+   {
+    "en": "Internet",
+    "pos": "noun"
+   },
+   {
+    "en": "island",
+    "pos": "noun"
+   },
+   {
+    "en": "kite",
+    "pos": "noun"
+   },
+   {
+    "en": "library",
+    "pos": "noun"
+   },
+   {
+    "en": "magazine",
+    "pos": "noun"
+   },
+   {
+    "en": "movie",
+    "pos": "noun"
+   },
+   {
+    "en": "music",
+    "pos": "noun"
+   },
+   {
+    "en": "news",
+    "pos": "noun"
+   },
+   {
+    "en": "newspaper",
+    "pos": "noun"
+   },
+   {
+    "en": "Olympics",
+    "pos": "noun"
+   },
+   {
+    "en": "opera",
+    "pos": "noun"
+   },
+   {
+    "en": "page",
+    "pos": "noun"
+   },
+   {
+    "en": "painting",
+    "pos": "noun"
+   },
+   {
+    "en": "paper",
+    "pos": "noun"
+   },
+   {
+    "en": "party",
+    "pos": "noun"
+   },
+   {
+    "en": "photo",
+    "pos": "noun"
+   },
+   {
+    "en": "piano",
+    "pos": "noun"
+   },
+   {
+    "en": "picnic",
+    "pos": "noun"
+   },
+   {
+    "en": "picture",
+    "pos": "noun"
+   },
+   {
+    "en": "play",
+    "pos": "noun"
+   },
+   {
+    "en": "pocket",
+    "pos": "noun"
+   },
+   {
+    "en": "pool",
+    "pos": "noun"
+   },
+   {
+    "en": "pop",
+    "pos": "noun"
+   },
+   {
+    "en": "poster",
+    "pos": "noun"
+   },
+   {
+    "en": "program",
+    "pos": "noun"
+   },
+   {
+    "en": "radio",
+    "pos": "noun"
+   },
+   {
+    "en": "reader",
+    "pos": "noun"
+   },
+   {
+    "en": "reading",
+    "pos": "noun"
+   },
+   {
+    "en": "run",
+    "pos": "noun"
+   },
+   {
+    "en": "seat",
+    "pos": "noun"
+   },
+   {
+    "en": "shelf",
+    "pos": "noun"
+   },
+   {
+    "en": "size",
+    "pos": "noun"
+   },
+   {
+    "en": "smoking",
+    "pos": "noun"
+   },
+   {
+    "en": "soccer",
+    "pos": "noun"
+   },
+   {
+    "en": "song",
+    "pos": "noun"
+   },
+   {
+    "en": "sport",
+    "pos": "noun"
+   },
+   {
+    "en": "stage",
+    "pos": "noun"
+   },
+   {
+    "en": "star",
+    "pos": "noun"
+   },
+   {
+    "en": "story",
+    "pos": "noun"
+   },
+   {
+    "en": "surf",
+    "pos": "noun"
+   },
+   {
+    "en": "swim",
+    "pos": "noun"
+   },
+   {
+    "en": "swimming",
+    "pos": "noun"
+   },
+   {
+    "en": "swimming pool",
+    "pos": "noun"
+   },
+   {
+    "en": "team",
+    "pos": "noun"
+   },
+   {
+    "en": "television",
+    "pos": "noun"
+   },
+   {
+    "en": "tennis",
+    "pos": "noun"
+   },
+   {
+    "en": "theater",
+    "pos": "noun"
+   },
+   {
+    "en": "ticket",
+    "pos": "noun"
+   },
+   {
+    "en": "toy",
+    "pos": "noun"
+   },
+   {
+    "en": "vacation",
+    "pos": "noun"
+   },
+   {
+    "en": "video",
+    "pos": "noun"
+   },
+   {
+    "en": "volleyball",
+    "pos": "noun"
+   },
+   {
+    "en": "walk",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "personal_a1",
+  "level": "A1",
+  "title": "Jeke maǵlıwmat · A1",
+  "titleEn": "Personal identification · A1",
+  "titleUz": "Shaxsiy ma'lumot · A1",
+  "emoji": "🪪",
+  "order": 2,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "actor",
+    "pos": "noun"
+   },
+   {
+    "en": "address",
+    "pos": "noun"
+   },
+   {
+    "en": "age",
+    "pos": "noun"
+   },
+   {
+    "en": "aunt",
+    "pos": "noun"
+   },
+   {
+    "en": "baby",
+    "pos": "noun"
+   },
+   {
+    "en": "birthday",
+    "pos": "noun"
+   },
+   {
+    "en": "boy",
+    "pos": "noun"
+   },
+   {
+    "en": "boyfriend",
+    "pos": "noun"
+   },
+   {
+    "en": "brother",
+    "pos": "noun"
+   },
+   {
+    "en": "character",
+    "pos": "noun"
+   },
+   {
+    "en": "child",
+    "pos": "noun"
+   },
+   {
+    "en": "coach",
+    "pos": "noun"
+   },
+   {
+    "en": "cook",
+    "pos": "noun"
+   },
+   {
+    "en": "cop",
+    "pos": "noun"
+   },
+   {
+    "en": "cousin",
+    "pos": "noun"
+   },
+   {
+    "en": "dad",
+    "pos": "noun"
+   },
+   {
+    "en": "date",
+    "pos": "noun"
+   },
+   {
+    "en": "daughter",
+    "pos": "noun"
+   },
+   {
+    "en": "doctor",
+    "pos": "noun"
+   },
+   {
+    "en": "driver",
+    "pos": "noun"
+   },
+   {
+    "en": "engineer",
+    "pos": "noun"
+   },
+   {
+    "en": "family",
+    "pos": "noun"
+   },
+   {
+    "en": "fan",
+    "pos": "noun"
+   },
+   {
+    "en": "farmer",
+    "pos": "noun"
+   },
+   {
+    "en": "father",
+    "pos": "noun"
+   },
+   {
+    "en": "favorite",
+    "pos": "noun"
+   },
+   {
+    "en": "foreigner",
+    "pos": "noun"
+   },
+   {
+    "en": "girl",
+    "pos": "noun"
+   },
+   {
+    "en": "girlfriend",
+    "pos": "noun"
+   },
+   {
+    "en": "grandfather",
+    "pos": "noun"
+   },
+   {
+    "en": "grandma",
+    "pos": "noun"
+   },
+   {
+    "en": "grandmother",
+    "pos": "noun"
+   },
+   {
+    "en": "grandpa",
+    "pos": "noun"
+   },
+   {
+    "en": "grandparent",
+    "pos": "noun"
+   },
+   {
+    "en": "guy",
+    "pos": "noun"
+   },
+   {
+    "en": "habit",
+    "pos": "noun"
+   },
+   {
+    "en": "hometown",
+    "pos": "noun"
+   },
+   {
+    "en": "husband",
+    "pos": "noun"
+   },
+   {
+    "en": "interviewer",
+    "pos": "noun"
+   },
+   {
+    "en": "job",
+    "pos": "noun"
+   },
+   {
+    "en": "kid",
+    "pos": "noun"
+   },
+   {
+    "en": "lady",
+    "pos": "noun"
+   },
+   {
+    "en": "man",
+    "pos": "noun"
+   },
+   {
+    "en": "Miss",
+    "pos": "noun"
+   },
+   {
+    "en": "mom",
+    "pos": "noun"
+   },
+   {
+    "en": "mother",
+    "pos": "noun"
+   },
+   {
+    "en": "Mr.",
+    "pos": "noun"
+   },
+   {
+    "en": "Mrs.",
+    "pos": "noun"
+   },
+   {
+    "en": "mum",
+    "pos": "noun"
+   },
+   {
+    "en": "musician",
+    "pos": "noun"
+   },
+   {
+    "en": "name",
+    "pos": "noun"
+   },
+   {
+    "en": "nationality",
+    "pos": "noun"
+   },
+   {
+    "en": "number",
+    "pos": "noun"
+   },
+   {
+    "en": "nurse",
+    "pos": "noun"
+   },
+   {
+    "en": "officer",
+    "pos": "noun"
+   },
+   {
+    "en": "owner",
+    "pos": "noun"
+   },
+   {
+    "en": "parent",
+    "pos": "noun"
+   },
+   {
+    "en": "partner",
+    "pos": "noun"
+   },
+   {
+    "en": "person",
+    "pos": "noun"
+   },
+   {
+    "en": "player",
+    "pos": "noun"
+   },
+   {
+    "en": "reporter",
+    "pos": "noun"
+   },
+   {
+    "en": "sailor",
+    "pos": "noun"
+   },
+   {
+    "en": "scientist",
+    "pos": "noun"
+   },
+   {
+    "en": "sign",
+    "pos": "noun"
+   },
+   {
+    "en": "singer",
+    "pos": "noun"
+   },
+   {
+    "en": "sir",
+    "pos": "noun"
+   },
+   {
+    "en": "sister",
+    "pos": "noun"
+   },
+   {
+    "en": "smith",
+    "pos": "noun"
+   },
+   {
+    "en": "son",
+    "pos": "noun"
+   },
+   {
+    "en": "spy",
+    "pos": "noun"
+   },
+   {
+    "en": "temple",
+    "pos": "noun"
+   },
+   {
+    "en": "uncle",
+    "pos": "noun"
+   },
+   {
+    "en": "waitress",
+    "pos": "noun"
+   },
+   {
+    "en": "wife",
+    "pos": "noun"
+   },
+   {
+    "en": "woman",
+    "pos": "noun"
+   },
+   {
+    "en": "worker",
+    "pos": "noun"
+   },
+   {
+    "en": "writer",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "home_a1",
+  "level": "A1",
+  "title": "Úy hám átirap · A1",
+  "titleEn": "House and home, environment · A1",
+  "titleUz": "Uy va atrof-muhit · A1",
+  "emoji": "🏠",
+  "order": 3,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "bath",
+    "pos": "noun"
+   },
+   {
+    "en": "bathroom",
+    "pos": "noun"
+   },
+   {
+    "en": "beach",
+    "pos": "noun"
+   },
+   {
+    "en": "bed",
+    "pos": "noun"
+   },
+   {
+    "en": "bedroom",
+    "pos": "noun"
+   },
+   {
+    "en": "block",
+    "pos": "noun"
+   },
+   {
+    "en": "board",
+    "pos": "noun"
+   },
+   {
+    "en": "bridge",
+    "pos": "noun"
+   },
+   {
+    "en": "building",
+    "pos": "noun"
+   },
+   {
+    "en": "CD player",
+    "pos": "noun"
+   },
+   {
+    "en": "chair",
+    "pos": "noun"
+   },
+   {
+    "en": "church",
+    "pos": "noun"
+   },
+   {
+    "en": "city",
+    "pos": "noun"
+   },
+   {
+    "en": "clock",
+    "pos": "noun"
+   },
+   {
+    "en": "computer",
+    "pos": "noun"
+   },
+   {
+    "en": "corner",
+    "pos": "noun"
+   },
+   {
+    "en": "couch",
+    "pos": "noun"
+   },
+   {
+    "en": "desk",
+    "pos": "noun"
+   },
+   {
+    "en": "dining room",
+    "pos": "noun"
+   },
+   {
+    "en": "door",
+    "pos": "noun"
+   },
+   {
+    "en": "factory",
+    "pos": "noun"
+   },
+   {
+    "en": "farm",
+    "pos": "noun"
+   },
+   {
+    "en": "field",
+    "pos": "noun"
+   },
+   {
+    "en": "flat",
+    "pos": "noun"
+   },
+   {
+    "en": "floor",
+    "pos": "noun"
+   },
+   {
+    "en": "garbage",
+    "pos": "noun"
+   },
+   {
+    "en": "garden",
+    "pos": "noun"
+   },
+   {
+    "en": "glasses",
+    "pos": "noun"
+   },
+   {
+    "en": "grass",
+    "pos": "noun"
+   },
+   {
+    "en": "hall",
+    "pos": "noun"
+   },
+   {
+    "en": "hill",
+    "pos": "noun"
+   },
+   {
+    "en": "hole",
+    "pos": "noun"
+   },
+   {
+    "en": "house",
+    "pos": "noun"
+   },
+   {
+    "en": "key",
+    "pos": "noun"
+   },
+   {
+    "en": "kitchen",
+    "pos": "noun"
+   },
+   {
+    "en": "light",
+    "pos": "noun"
+   },
+   {
+    "en": "living room",
+    "pos": "noun"
+   },
+   {
+    "en": "mobile",
+    "pos": "noun"
+   },
+   {
+    "en": "mobile phone",
+    "pos": "noun"
+   },
+   {
+    "en": "mountain",
+    "pos": "noun"
+   },
+   {
+    "en": "palace",
+    "pos": "noun"
+   },
+   {
+    "en": "park",
+    "pos": "noun"
+   },
+   {
+    "en": "pollution",
+    "pos": "noun"
+   },
+   {
+    "en": "river",
+    "pos": "noun"
+   },
+   {
+    "en": "room",
+    "pos": "noun"
+   },
+   {
+    "en": "sea",
+    "pos": "noun"
+   },
+   {
+    "en": "shower",
+    "pos": "noun"
+   },
+   {
+    "en": "sky",
+    "pos": "noun"
+   },
+   {
+    "en": "sofa",
+    "pos": "noun"
+   },
+   {
+    "en": "street",
+    "pos": "noun"
+   },
+   {
+    "en": "table",
+    "pos": "noun"
+   },
+   {
+    "en": "toilet",
+    "pos": "noun"
+   },
+   {
+    "en": "tower",
+    "pos": "noun"
+   },
+   {
+    "en": "town",
+    "pos": "noun"
+   },
+   {
+    "en": "tree",
+    "pos": "noun"
+   },
+   {
+    "en": "TV",
+    "pos": "noun"
+   },
+   {
+    "en": "wall",
+    "pos": "noun"
+   },
+   {
+    "en": "watch",
+    "pos": "noun"
+   },
+   {
+    "en": "window",
+    "pos": "noun"
+   },
+   {
+    "en": "world",
+    "pos": "noun"
+   },
+   {
+    "en": "yard",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "food_a1",
+  "level": "A1",
+  "title": "Awqat hám ishimlik · A1",
+  "titleEn": "Food and drink · A1",
+  "titleUz": "Ovqat va ichimlik · A1",
+  "emoji": "🍎",
+  "order": 4,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "apple",
+    "pos": "noun"
+   },
+   {
+    "en": "banana",
+    "pos": "noun"
+   },
+   {
+    "en": "bar",
+    "pos": "noun"
+   },
+   {
+    "en": "bean",
+    "pos": "noun"
+   },
+   {
+    "en": "beef",
+    "pos": "noun"
+   },
+   {
+    "en": "biscuit",
+    "pos": "noun"
+   },
+   {
+    "en": "bread",
+    "pos": "noun"
+   },
+   {
+    "en": "breakfast",
+    "pos": "noun"
+   },
+   {
+    "en": "burger",
+    "pos": "noun"
+   },
+   {
+    "en": "butter",
+    "pos": "noun"
+   },
+   {
+    "en": "cafe",
+    "pos": "noun"
+   },
+   {
+    "en": "cake",
+    "pos": "noun"
+   },
+   {
+    "en": "candy",
+    "pos": "noun"
+   },
+   {
+    "en": "cheese",
+    "pos": "noun"
+   },
+   {
+    "en": "chicken",
+    "pos": "noun"
+   },
+   {
+    "en": "chocolate",
+    "pos": "noun"
+   },
+   {
+    "en": "coffee",
+    "pos": "noun"
+   },
+   {
+    "en": "coke",
+    "pos": "noun"
+   },
+   {
+    "en": "cookie",
+    "pos": "noun"
+   },
+   {
+    "en": "corn",
+    "pos": "noun"
+   },
+   {
+    "en": "cream",
+    "pos": "noun"
+   },
+   {
+    "en": "dinner",
+    "pos": "noun"
+   },
+   {
+    "en": "drink",
+    "pos": "noun"
+   },
+   {
+    "en": "egg",
+    "pos": "noun"
+   },
+   {
+    "en": "feed",
+    "pos": "noun"
+   },
+   {
+    "en": "fish",
+    "pos": "noun"
+   },
+   {
+    "en": "food",
+    "pos": "noun"
+   },
+   {
+    "en": "fruit",
+    "pos": "noun"
+   },
+   {
+    "en": "grape",
+    "pos": "noun"
+   },
+   {
+    "en": "hamburger",
+    "pos": "noun"
+   },
+   {
+    "en": "ice",
+    "pos": "noun"
+   },
+   {
+    "en": "ice cream",
+    "pos": "noun"
+   },
+   {
+    "en": "juice",
+    "pos": "noun"
+   },
+   {
+    "en": "lunch",
+    "pos": "noun"
+   },
+   {
+    "en": "meal",
+    "pos": "noun"
+   },
+   {
+    "en": "meat",
+    "pos": "noun"
+   },
+   {
+    "en": "milk",
+    "pos": "noun"
+   },
+   {
+    "en": "orange",
+    "pos": "noun"
+   },
+   {
+    "en": "pizza",
+    "pos": "noun"
+   },
+   {
+    "en": "potato",
+    "pos": "noun"
+   },
+   {
+    "en": "restaurant",
+    "pos": "noun"
+   },
+   {
+    "en": "rice",
+    "pos": "noun"
+   },
+   {
+    "en": "salad",
+    "pos": "noun"
+   },
+   {
+    "en": "sandwich",
+    "pos": "noun"
+   },
+   {
+    "en": "smell",
+    "pos": "noun"
+   },
+   {
+    "en": "smoke",
+    "pos": "noun"
+   },
+   {
+    "en": "soup",
+    "pos": "noun"
+   },
+   {
+    "en": "sugar",
+    "pos": "noun"
+   },
+   {
+    "en": "tea",
+    "pos": "noun"
+   },
+   {
+    "en": "tomato",
+    "pos": "noun"
+   },
+   {
+    "en": "turkey",
+    "pos": "noun"
+   },
+   {
+    "en": "vegetable",
+    "pos": "noun"
+   },
+   {
+    "en": "waiter",
+    "pos": "noun"
+   },
+   {
+    "en": "water",
+    "pos": "noun"
+   },
+   {
+    "en": "yogurt",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "shopping_a1",
+  "level": "A1",
+  "title": "Sawda · A1",
+  "titleEn": "Shopping · A1",
+  "titleUz": "Xarid · A1",
+  "emoji": "🛒",
+  "order": 5,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "apron",
+    "pos": "noun"
+   },
+   {
+    "en": "bag",
+    "pos": "noun"
+   },
+   {
+    "en": "band",
+    "pos": "noun"
+   },
+   {
+    "en": "bell",
+    "pos": "noun"
+   },
+   {
+    "en": "bookstore",
+    "pos": "noun"
+   },
+   {
+    "en": "bottle",
+    "pos": "noun"
+   },
+   {
+    "en": "bowl",
+    "pos": "noun"
+   },
+   {
+    "en": "box",
+    "pos": "noun"
+   },
+   {
+    "en": "brush",
+    "pos": "noun"
+   },
+   {
+    "en": "bucket",
+    "pos": "noun"
+   },
+   {
+    "en": "button",
+    "pos": "noun"
+   },
+   {
+    "en": "cap",
+    "pos": "noun"
+   },
+   {
+    "en": "card",
+    "pos": "noun"
+   },
+   {
+    "en": "cloth",
+    "pos": "noun"
+   },
+   {
+    "en": "coat",
+    "pos": "noun"
+   },
+   {
+    "en": "cover",
+    "pos": "noun"
+   },
+   {
+    "en": "credit card",
+    "pos": "noun"
+   },
+   {
+    "en": "cup",
+    "pos": "noun"
+   },
+   {
+    "en": "dish",
+    "pos": "noun"
+   },
+   {
+    "en": "dollar",
+    "pos": "noun"
+   },
+   {
+    "en": "dress",
+    "pos": "noun"
+   },
+   {
+    "en": "gift",
+    "pos": "noun"
+   },
+   {
+    "en": "glass",
+    "pos": "noun"
+   },
+   {
+    "en": "hat",
+    "pos": "noun"
+   },
+   {
+    "en": "jacket",
+    "pos": "noun"
+   },
+   {
+    "en": "jeans",
+    "pos": "noun"
+   },
+   {
+    "en": "jewelry",
+    "pos": "noun"
+   },
+   {
+    "en": "knife",
+    "pos": "noun"
+   },
+   {
+    "en": "match",
+    "pos": "noun"
+   },
+   {
+    "en": "money",
+    "pos": "noun"
+   },
+   {
+    "en": "note",
+    "pos": "noun"
+   },
+   {
+    "en": "notebook",
+    "pos": "noun"
+   },
+   {
+    "en": "order",
+    "pos": "noun"
+   },
+   {
+    "en": "paint",
+    "pos": "noun"
+   },
+   {
+    "en": "pants",
+    "pos": "noun"
+   },
+   {
+    "en": "pay",
+    "pos": "noun"
+   },
+   {
+    "en": "pen",
+    "pos": "noun"
+   },
+   {
+    "en": "pencil",
+    "pos": "noun"
+   },
+   {
+    "en": "present",
+    "pos": "noun"
+   },
+   {
+    "en": "price",
+    "pos": "noun"
+   },
+   {
+    "en": "ruler",
+    "pos": "noun"
+   },
+   {
+    "en": "sale",
+    "pos": "noun"
+   },
+   {
+    "en": "shirt",
+    "pos": "noun"
+   },
+   {
+    "en": "shoe",
+    "pos": "noun"
+   },
+   {
+    "en": "shopping",
+    "pos": "noun"
+   },
+   {
+    "en": "skirt",
+    "pos": "noun"
+   },
+   {
+    "en": "supermarket",
+    "pos": "noun"
+   },
+   {
+    "en": "T-shirt",
+    "pos": "noun"
+   },
+   {
+    "en": "towel",
+    "pos": "noun"
+   },
+   {
+    "en": "trousers",
+    "pos": "noun"
+   },
+   {
+    "en": "umbrella",
+    "pos": "noun"
+   },
+   {
+    "en": "vase",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "health_a1",
+  "level": "A1",
+  "title": "Densawlıq hám dene · A1",
+  "titleEn": "Health and body care · A1",
+  "titleUz": "Salomatlik va tana · A1",
+  "emoji": "🩺",
+  "order": 6,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "arm",
+    "pos": "noun"
+   },
+   {
+    "en": "back",
+    "pos": "noun"
+   },
+   {
+    "en": "body",
+    "pos": "noun"
+   },
+   {
+    "en": "brain",
+    "pos": "noun"
+   },
+   {
+    "en": "care",
+    "pos": "noun"
+   },
+   {
+    "en": "ear",
+    "pos": "noun"
+   },
+   {
+    "en": "eye",
+    "pos": "noun"
+   },
+   {
+    "en": "face",
+    "pos": "noun"
+   },
+   {
+    "en": "fever",
+    "pos": "noun"
+   },
+   {
+    "en": "hair",
+    "pos": "noun"
+   },
+   {
+    "en": "hand",
+    "pos": "noun"
+   },
+   {
+    "en": "head",
+    "pos": "noun"
+   },
+   {
+    "en": "headache",
+    "pos": "noun"
+   },
+   {
+    "en": "health",
+    "pos": "noun"
+   },
+   {
+    "en": "heart",
+    "pos": "noun"
+   },
+   {
+    "en": "hospital",
+    "pos": "noun"
+   },
+   {
+    "en": "knee",
+    "pos": "noun"
+   },
+   {
+    "en": "leg",
+    "pos": "noun"
+   },
+   {
+    "en": "medicine",
+    "pos": "noun"
+   },
+   {
+    "en": "mouth",
+    "pos": "noun"
+   },
+   {
+    "en": "neck",
+    "pos": "noun"
+   },
+   {
+    "en": "nose",
+    "pos": "noun"
+   },
+   {
+    "en": "shoulder",
+    "pos": "noun"
+   },
+   {
+    "en": "tooth",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "travel_a1",
+  "level": "A1",
+  "title": "Sayaxat · A1",
+  "titleEn": "Travel · A1",
+  "titleUz": "Sayohat · A1",
+  "emoji": "✈️",
+  "order": 7,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "airplane",
+    "pos": "noun"
+   },
+   {
+    "en": "airport",
+    "pos": "noun"
+   },
+   {
+    "en": "bike",
+    "pos": "noun"
+   },
+   {
+    "en": "boat",
+    "pos": "noun"
+   },
+   {
+    "en": "bus",
+    "pos": "noun"
+   },
+   {
+    "en": "camera",
+    "pos": "noun"
+   },
+   {
+    "en": "car",
+    "pos": "noun"
+   },
+   {
+    "en": "drive",
+    "pos": "noun"
+   },
+   {
+    "en": "hotel",
+    "pos": "noun"
+   },
+   {
+    "en": "jet",
+    "pos": "noun"
+   },
+   {
+    "en": "map",
+    "pos": "noun"
+   },
+   {
+    "en": "plane",
+    "pos": "noun"
+   },
+   {
+    "en": "ride",
+    "pos": "noun"
+   },
+   {
+    "en": "row",
+    "pos": "noun"
+   },
+   {
+    "en": "ship",
+    "pos": "noun"
+   },
+   {
+    "en": "station",
+    "pos": "noun"
+   },
+   {
+    "en": "subway",
+    "pos": "noun"
+   },
+   {
+    "en": "taxi",
+    "pos": "noun"
+   },
+   {
+    "en": "train",
+    "pos": "noun"
+   },
+   {
+    "en": "trip",
+    "pos": "noun"
+   },
+   {
+    "en": "truck",
+    "pos": "noun"
+   },
+   {
+    "en": "way",
+    "pos": "noun"
+   },
+   {
+    "en": "wheel",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "education_a1",
+  "level": "A1",
+  "title": "Bilimlendiriw · A1",
+  "titleEn": "Education · A1",
+  "titleUz": "Ta'lim · A1",
+  "emoji": "🎓",
+  "order": 8,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "class",
+    "pos": "noun"
+   },
+   {
+    "en": "classroom",
+    "pos": "noun"
+   },
+   {
+    "en": "college",
+    "pos": "noun"
+   },
+   {
+    "en": "course",
+    "pos": "noun"
+   },
+   {
+    "en": "dictionary",
+    "pos": "noun"
+   },
+   {
+    "en": "grade",
+    "pos": "noun"
+   },
+   {
+    "en": "grammar",
+    "pos": "noun"
+   },
+   {
+    "en": "history",
+    "pos": "noun"
+   },
+   {
+    "en": "homework",
+    "pos": "noun"
+   },
+   {
+    "en": "lesson",
+    "pos": "noun"
+   },
+   {
+    "en": "math",
+    "pos": "noun"
+   },
+   {
+    "en": "paragraph",
+    "pos": "noun"
+   },
+   {
+    "en": "poem",
+    "pos": "noun"
+   },
+   {
+    "en": "science",
+    "pos": "noun"
+   },
+   {
+    "en": "sentence",
+    "pos": "noun"
+   },
+   {
+    "en": "student",
+    "pos": "noun"
+   },
+   {
+    "en": "subject",
+    "pos": "noun"
+   },
+   {
+    "en": "teacher",
+    "pos": "noun"
+   },
+   {
+    "en": "test",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "services_a1",
+  "level": "A1",
+  "title": "Xızmetler · A1",
+  "titleEn": "Services · A1",
+  "titleUz": "Xizmatlar · A1",
+  "emoji": "🏦",
+  "order": 9,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "bank",
+    "pos": "noun"
+   },
+   {
+    "en": "call",
+    "pos": "noun"
+   },
+   {
+    "en": "check",
+    "pos": "noun"
+   },
+   {
+    "en": "copy",
+    "pos": "noun"
+   },
+   {
+    "en": "email",
+    "pos": "noun"
+   },
+   {
+    "en": "haircut",
+    "pos": "noun"
+   },
+   {
+    "en": "information",
+    "pos": "noun"
+   },
+   {
+    "en": "letter",
+    "pos": "noun"
+   },
+   {
+    "en": "mail",
+    "pos": "noun"
+   },
+   {
+    "en": "message",
+    "pos": "noun"
+   },
+   {
+    "en": "office",
+    "pos": "noun"
+   },
+   {
+    "en": "phone",
+    "pos": "noun"
+   },
+   {
+    "en": "post",
+    "pos": "noun"
+   },
+   {
+    "en": "telephone",
+    "pos": "noun"
+   },
+   {
+    "en": "word",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "relations_a1",
+  "level": "A1",
+  "title": "Adamlar menen qatnas · A1",
+  "titleEn": "Relations with other people · A1",
+  "titleUz": "Odamlar bilan munosabat · A1",
+  "emoji": "🤝",
+  "order": 10,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A1"
+  },
+  "words": [
+   {
+    "en": "classmate",
+    "pos": "noun"
+   },
+   {
+    "en": "club",
+    "pos": "noun"
+   },
+   {
+    "en": "fight",
+    "pos": "noun"
+   },
+   {
+    "en": "friend",
+    "pos": "noun"
+   },
+   {
+    "en": "group",
+    "pos": "noun"
+   },
+   {
+    "en": "guest",
+    "pos": "noun"
+   },
+   {
+    "en": "interview",
+    "pos": "noun"
+   },
+   {
+    "en": "king",
+    "pos": "noun"
+   },
+   {
+    "en": "leader",
+    "pos": "noun"
+   },
+   {
+    "en": "meeting",
+    "pos": "noun"
+   },
+   {
+    "en": "neighbor",
+    "pos": "noun"
+   },
+   {
+    "en": "prince",
+    "pos": "noun"
+   },
+   {
+    "en": "princess",
+    "pos": "noun"
+   },
+   {
+    "en": "problem",
+    "pos": "noun"
+   },
+   {
+    "en": "war",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "freetime_a2",
+  "level": "A2",
+  "title": "Bos waqıt · A2",
+  "titleEn": "Free time, entertainment · A2",
+  "titleUz": "Bo'sh vaqt · A2",
+  "emoji": "🎬",
+  "order": 11,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "act",
+    "pos": "noun"
+   },
+   {
+    "en": "adventure",
+    "pos": "noun"
+   },
+   {
+    "en": "amusement",
+    "pos": "noun"
+   },
+   {
+    "en": "angel",
+    "pos": "noun"
+   },
+   {
+    "en": "audience",
+    "pos": "noun"
+   },
+   {
+    "en": "author",
+    "pos": "noun"
+   },
+   {
+    "en": "award",
+    "pos": "noun"
+   },
+   {
+    "en": "badminton",
+    "pos": "noun"
+   },
+   {
+    "en": "barbecue",
+    "pos": "noun"
+   },
+   {
+    "en": "beauty",
+    "pos": "noun"
+   },
+   {
+    "en": "board game",
+    "pos": "noun"
+   },
+   {
+    "en": "camping",
+    "pos": "noun"
+   },
+   {
+    "en": "cassette",
+    "pos": "noun"
+   },
+   {
+    "en": "chapter",
+    "pos": "noun"
+   },
+   {
+    "en": "chess",
+    "pos": "noun"
+   },
+   {
+    "en": "cigarette",
+    "pos": "noun"
+   },
+   {
+    "en": "climbing",
+    "pos": "noun"
+   },
+   {
+    "en": "comic",
+    "pos": "noun"
+   },
+   {
+    "en": "cricket",
+    "pos": "noun"
+   },
+   {
+    "en": "curse",
+    "pos": "noun"
+   },
+   {
+    "en": "cycling",
+    "pos": "noun"
+   },
+   {
+    "en": "digital camera",
+    "pos": "noun"
+   },
+   {
+    "en": "disco",
+    "pos": "noun"
+   },
+   {
+    "en": "drawing",
+    "pos": "noun"
+   },
+   {
+    "en": "entertainment",
+    "pos": "noun"
+   },
+   {
+    "en": "episode",
+    "pos": "noun"
+   },
+   {
+    "en": "exercise",
+    "pos": "noun"
+   },
+   {
+    "en": "exhibition",
+    "pos": "noun"
+   },
+   {
+    "en": "fiction",
+    "pos": "noun"
+   },
+   {
+    "en": "film",
+    "pos": "noun"
+   },
+   {
+    "en": "golf",
+    "pos": "noun"
+   },
+   {
+    "en": "headphone",
+    "pos": "noun"
+   },
+   {
+    "en": "hip hop",
+    "pos": "noun"
+   },
+   {
+    "en": "hockey",
+    "pos": "noun"
+   },
+   {
+    "en": "instrument",
+    "pos": "noun"
+   },
+   {
+    "en": "leisure",
+    "pos": "noun"
+   },
+   {
+    "en": "MP3 player",
+    "pos": "noun"
+   },
+   {
+    "en": "passage",
+    "pos": "noun"
+   },
+   {
+    "en": "PC",
+    "pos": "noun"
+   },
+   {
+    "en": "photograph",
+    "pos": "noun"
+   },
+   {
+    "en": "photography",
+    "pos": "noun"
+   },
+   {
+    "en": "portrait",
+    "pos": "noun"
+   },
+   {
+    "en": "printer",
+    "pos": "noun"
+   },
+   {
+    "en": "racket",
+    "pos": "noun"
+   },
+   {
+    "en": "rap",
+    "pos": "noun"
+   },
+   {
+    "en": "rhythm",
+    "pos": "noun"
+   },
+   {
+    "en": "rugby",
+    "pos": "noun"
+   },
+   {
+    "en": "running",
+    "pos": "noun"
+   },
+   {
+    "en": "sailing",
+    "pos": "noun"
+   },
+   {
+    "en": "scene",
+    "pos": "noun"
+   },
+   {
+    "en": "screen",
+    "pos": "noun"
+   },
+   {
+    "en": "show",
+    "pos": "noun"
+   },
+   {
+    "en": "sightseeing",
+    "pos": "noun"
+   },
+   {
+    "en": "singing",
+    "pos": "noun"
+   },
+   {
+    "en": "skate",
+    "pos": "noun"
+   },
+   {
+    "en": "skateboarding",
+    "pos": "noun"
+   },
+   {
+    "en": "skating",
+    "pos": "noun"
+   },
+   {
+    "en": "ski",
+    "pos": "noun"
+   },
+   {
+    "en": "skiing",
+    "pos": "noun"
+   },
+   {
+    "en": "snowboarding",
+    "pos": "noun"
+   },
+   {
+    "en": "software",
+    "pos": "noun"
+   },
+   {
+    "en": "surfing",
+    "pos": "noun"
+   },
+   {
+    "en": "symphony",
+    "pos": "noun"
+   },
+   {
+    "en": "table tennis",
+    "pos": "noun"
+   },
+   {
+    "en": "title",
+    "pos": "noun"
+   },
+   {
+    "en": "travel",
+    "pos": "noun"
+   },
+   {
+    "en": "tune",
+    "pos": "noun"
+   },
+   {
+    "en": "video game",
+    "pos": "noun"
+   },
+   {
+    "en": "violin",
+    "pos": "noun"
+   },
+   {
+    "en": "walking",
+    "pos": "noun"
+   },
+   {
+    "en": "web",
+    "pos": "noun"
+   },
+   {
+    "en": "web page",
+    "pos": "noun"
+   },
+   {
+    "en": "website",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "personal_a2",
+  "level": "A2",
+  "title": "Jeke maǵlıwmat · A2",
+  "titleEn": "Personal identification · A2",
+  "titleUz": "Shaxsiy ma'lumot · A2",
+  "emoji": "🪪",
+  "order": 12,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "adult",
+    "pos": "noun"
+   },
+   {
+    "en": "astronaut",
+    "pos": "noun"
+   },
+   {
+    "en": "athlete",
+    "pos": "noun"
+   },
+   {
+    "en": "beginner",
+    "pos": "noun"
+   },
+   {
+    "en": "boss",
+    "pos": "noun"
+   },
+   {
+    "en": "bride",
+    "pos": "noun"
+   },
+   {
+    "en": "businessman",
+    "pos": "noun"
+   },
+   {
+    "en": "businesswoman",
+    "pos": "noun"
+   },
+   {
+    "en": "captain",
+    "pos": "noun"
+   },
+   {
+    "en": "chef",
+    "pos": "noun"
+   },
+   {
+    "en": "clerk",
+    "pos": "noun"
+   },
+   {
+    "en": "clue",
+    "pos": "noun"
+   },
+   {
+    "en": "composer",
+    "pos": "noun"
+   },
+   {
+    "en": "couple",
+    "pos": "noun"
+   },
+   {
+    "en": "dancer",
+    "pos": "noun"
+   },
+   {
+    "en": "dentist",
+    "pos": "noun"
+   },
+   {
+    "en": "director",
+    "pos": "noun"
+   },
+   {
+    "en": "dislike",
+    "pos": "noun"
+   },
+   {
+    "en": "editor",
+    "pos": "noun"
+   },
+   {
+    "en": "expert",
+    "pos": "noun"
+   },
+   {
+    "en": "fighter",
+    "pos": "noun"
+   },
+   {
+    "en": "first name",
+    "pos": "noun"
+   },
+   {
+    "en": "fisherman",
+    "pos": "noun"
+   },
+   {
+    "en": "footballer",
+    "pos": "noun"
+   },
+   {
+    "en": "gender",
+    "pos": "noun"
+   },
+   {
+    "en": "grandchild",
+    "pos": "noun"
+   },
+   {
+    "en": "granddad",
+    "pos": "noun"
+   },
+   {
+    "en": "granddaughter",
+    "pos": "noun"
+   },
+   {
+    "en": "grandson",
+    "pos": "noun"
+   },
+   {
+    "en": "guard",
+    "pos": "noun"
+   },
+   {
+    "en": "headteacher",
+    "pos": "noun"
+   },
+   {
+    "en": "hunter",
+    "pos": "noun"
+   },
+   {
+    "en": "intelligence",
+    "pos": "noun"
+   },
+   {
+    "en": "interest",
+    "pos": "noun"
+   },
+   {
+    "en": "labor",
+    "pos": "noun"
+   },
+   {
+    "en": "lawyer",
+    "pos": "noun"
+   },
+   {
+    "en": "lover",
+    "pos": "noun"
+   },
+   {
+    "en": "maker",
+    "pos": "noun"
+   },
+   {
+    "en": "male",
+    "pos": "noun"
+   },
+   {
+    "en": "manager",
+    "pos": "noun"
+   },
+   {
+    "en": "Ms.",
+    "pos": "noun"
+   },
+   {
+    "en": "occupation",
+    "pos": "noun"
+   },
+   {
+    "en": "orphan",
+    "pos": "noun"
+   },
+   {
+    "en": "painter",
+    "pos": "noun"
+   },
+   {
+    "en": "personality",
+    "pos": "noun"
+   },
+   {
+    "en": "photographer",
+    "pos": "noun"
+   },
+   {
+    "en": "pilot",
+    "pos": "noun"
+   },
+   {
+    "en": "psychologist",
+    "pos": "noun"
+   },
+   {
+    "en": "receptionist",
+    "pos": "noun"
+   },
+   {
+    "en": "runner",
+    "pos": "noun"
+   },
+   {
+    "en": "secretary",
+    "pos": "noun"
+   },
+   {
+    "en": "shop assistant",
+    "pos": "noun"
+   },
+   {
+    "en": "speaker",
+    "pos": "noun"
+   },
+   {
+    "en": "staff",
+    "pos": "noun"
+   },
+   {
+    "en": "surname",
+    "pos": "noun"
+   },
+   {
+    "en": "teenager",
+    "pos": "noun"
+   },
+   {
+    "en": "tour guide",
+    "pos": "noun"
+   },
+   {
+    "en": "visitor",
+    "pos": "noun"
+   },
+   {
+    "en": "winner",
+    "pos": "noun"
+   },
+   {
+    "en": "wisdom",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "shopping_a2",
+  "level": "A2",
+  "title": "Sawda · A2",
+  "titleEn": "Shopping · A2",
+  "titleUz": "Xarid · A2",
+  "emoji": "🛒",
+  "order": 13,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "bargain",
+    "pos": "noun"
+   },
+   {
+    "en": "basket",
+    "pos": "noun"
+   },
+   {
+    "en": "belt",
+    "pos": "noun"
+   },
+   {
+    "en": "bill",
+    "pos": "noun"
+   },
+   {
+    "en": "blanket",
+    "pos": "noun"
+   },
+   {
+    "en": "bookcase",
+    "pos": "noun"
+   },
+   {
+    "en": "bookshop",
+    "pos": "noun"
+   },
+   {
+    "en": "bra",
+    "pos": "noun"
+   },
+   {
+    "en": "brand",
+    "pos": "noun"
+   },
+   {
+    "en": "can",
+    "pos": "noun"
+   },
+   {
+    "en": "carrot",
+    "pos": "noun"
+   },
+   {
+    "en": "coin",
+    "pos": "noun"
+   },
+   {
+    "en": "comb",
+    "pos": "noun"
+   },
+   {
+    "en": "department store",
+    "pos": "noun"
+   },
+   {
+    "en": "diamond",
+    "pos": "noun"
+   },
+   {
+    "en": "diary",
+    "pos": "noun"
+   },
+   {
+    "en": "drug",
+    "pos": "noun"
+   },
+   {
+    "en": "drugstore",
+    "pos": "noun"
+   },
+   {
+    "en": "earring",
+    "pos": "noun"
+   },
+   {
+    "en": "fashion",
+    "pos": "noun"
+   },
+   {
+    "en": "fork",
+    "pos": "noun"
+   },
+   {
+    "en": "glove",
+    "pos": "noun"
+   },
+   {
+    "en": "handbag",
+    "pos": "noun"
+   },
+   {
+    "en": "mall",
+    "pos": "noun"
+   },
+   {
+    "en": "market",
+    "pos": "noun"
+   },
+   {
+    "en": "mirror",
+    "pos": "noun"
+   },
+   {
+    "en": "mug",
+    "pos": "noun"
+   },
+   {
+    "en": "pack",
+    "pos": "noun"
+   },
+   {
+    "en": "pan",
+    "pos": "noun"
+   },
+   {
+    "en": "pence",
+    "pos": "noun"
+   },
+   {
+    "en": "perfume",
+    "pos": "noun"
+   },
+   {
+    "en": "raincoat",
+    "pos": "noun"
+   },
+   {
+    "en": "receipt",
+    "pos": "noun"
+   },
+   {
+    "en": "ring",
+    "pos": "noun"
+   },
+   {
+    "en": "rope",
+    "pos": "noun"
+   },
+   {
+    "en": "scarf",
+    "pos": "noun"
+   },
+   {
+    "en": "scissors",
+    "pos": "noun"
+   },
+   {
+    "en": "shampoo",
+    "pos": "noun"
+   },
+   {
+    "en": "soap",
+    "pos": "noun"
+   },
+   {
+    "en": "sock",
+    "pos": "noun"
+   },
+   {
+    "en": "spoon",
+    "pos": "noun"
+   },
+   {
+    "en": "suit",
+    "pos": "noun"
+   },
+   {
+    "en": "sunglasses",
+    "pos": "noun"
+   },
+   {
+    "en": "sweater",
+    "pos": "noun"
+   },
+   {
+    "en": "swimming costume",
+    "pos": "noun"
+   },
+   {
+    "en": "swimsuit",
+    "pos": "noun"
+   },
+   {
+    "en": "tape",
+    "pos": "noun"
+   },
+   {
+    "en": "tie",
+    "pos": "noun"
+   },
+   {
+    "en": "tights",
+    "pos": "noun"
+   },
+   {
+    "en": "toothbrush",
+    "pos": "noun"
+   },
+   {
+    "en": "uniform",
+    "pos": "noun"
+   },
+   {
+    "en": "wallet",
+    "pos": "noun"
+   },
+   {
+    "en": "wool",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "home_a2",
+  "level": "A2",
+  "title": "Úy hám átirap · A2",
+  "titleEn": "House and home, environment · A2",
+  "titleUz": "Uy va atrof-muhit · A2",
+  "emoji": "🏠",
+  "order": 14,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "alarm clock",
+    "pos": "noun"
+   },
+   {
+    "en": "architecture",
+    "pos": "noun"
+   },
+   {
+    "en": "armchair",
+    "pos": "noun"
+   },
+   {
+    "en": "balcony",
+    "pos": "noun"
+   },
+   {
+    "en": "bay",
+    "pos": "noun"
+   },
+   {
+    "en": "bench",
+    "pos": "noun"
+   },
+   {
+    "en": "bookshelf",
+    "pos": "noun"
+   },
+   {
+    "en": "calendar",
+    "pos": "noun"
+   },
+   {
+    "en": "castle",
+    "pos": "noun"
+   },
+   {
+    "en": "cleaner",
+    "pos": "noun"
+   },
+   {
+    "en": "coast",
+    "pos": "noun"
+   },
+   {
+    "en": "container",
+    "pos": "noun"
+   },
+   {
+    "en": "cooker",
+    "pos": "noun"
+   },
+   {
+    "en": "cupboard",
+    "pos": "noun"
+   },
+   {
+    "en": "desert",
+    "pos": "noun"
+   },
+   {
+    "en": "dessert",
+    "pos": "noun"
+   },
+   {
+    "en": "drawer",
+    "pos": "noun"
+   },
+   {
+    "en": "elevator",
+    "pos": "noun"
+   },
+   {
+    "en": "entrance",
+    "pos": "noun"
+   },
+   {
+    "en": "escalator",
+    "pos": "noun"
+   },
+   {
+    "en": "fence",
+    "pos": "noun"
+   },
+   {
+    "en": "forest",
+    "pos": "noun"
+   },
+   {
+    "en": "fridge",
+    "pos": "noun"
+   },
+   {
+    "en": "furniture",
+    "pos": "noun"
+   },
+   {
+    "en": "garage",
+    "pos": "noun"
+   },
+   {
+    "en": "gate",
+    "pos": "noun"
+   },
+   {
+    "en": "heating",
+    "pos": "noun"
+   },
+   {
+    "en": "lake",
+    "pos": "noun"
+   },
+   {
+    "en": "lamp",
+    "pos": "noun"
+   },
+   {
+    "en": "lock",
+    "pos": "noun"
+   },
+   {
+    "en": "mosque",
+    "pos": "noun"
+   },
+   {
+    "en": "nature",
+    "pos": "noun"
+   },
+   {
+    "en": "oven",
+    "pos": "noun"
+   },
+   {
+    "en": "petrol",
+    "pos": "noun"
+   },
+   {
+    "en": "petrol station",
+    "pos": "noun"
+   },
+   {
+    "en": "playground",
+    "pos": "noun"
+   },
+   {
+    "en": "refrigerator",
+    "pos": "noun"
+   },
+   {
+    "en": "roof",
+    "pos": "noun"
+   },
+   {
+    "en": "sink",
+    "pos": "noun"
+   },
+   {
+    "en": "sitting room",
+    "pos": "noun"
+   },
+   {
+    "en": "sports center",
+    "pos": "noun"
+   },
+   {
+    "en": "stadium",
+    "pos": "noun"
+   },
+   {
+    "en": "stair",
+    "pos": "noun"
+   },
+   {
+    "en": "stove",
+    "pos": "noun"
+   },
+   {
+    "en": "tap",
+    "pos": "noun"
+   },
+   {
+    "en": "washing machine",
+    "pos": "noun"
+   },
+   {
+    "en": "wood",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "food_a2",
+  "level": "A2",
+  "title": "Awqat hám ishimlik · A2",
+  "titleEn": "Food and drink · A2",
+  "titleUz": "Ovqat va ichimlik · A2",
+  "emoji": "🍎",
+  "order": 15,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "beer",
+    "pos": "noun"
+   },
+   {
+    "en": "cafeteria",
+    "pos": "noun"
+   },
+   {
+    "en": "cereal",
+    "pos": "noun"
+   },
+   {
+    "en": "champagne",
+    "pos": "noun"
+   },
+   {
+    "en": "chili",
+    "pos": "noun"
+   },
+   {
+    "en": "cola",
+    "pos": "noun"
+   },
+   {
+    "en": "curry",
+    "pos": "noun"
+   },
+   {
+    "en": "diet",
+    "pos": "noun"
+   },
+   {
+    "en": "fast food",
+    "pos": "noun"
+   },
+   {
+    "en": "flour",
+    "pos": "noun"
+   },
+   {
+    "en": "garlic",
+    "pos": "noun"
+   },
+   {
+    "en": "ham",
+    "pos": "noun"
+   },
+   {
+    "en": "honey",
+    "pos": "noun"
+   },
+   {
+    "en": "jam",
+    "pos": "noun"
+   },
+   {
+    "en": "lemon",
+    "pos": "noun"
+   },
+   {
+    "en": "lemonade",
+    "pos": "noun"
+   },
+   {
+    "en": "lunchtime",
+    "pos": "noun"
+   },
+   {
+    "en": "melon",
+    "pos": "noun"
+   },
+   {
+    "en": "menu",
+    "pos": "noun"
+   },
+   {
+    "en": "mineral water",
+    "pos": "noun"
+   },
+   {
+    "en": "mushroom",
+    "pos": "noun"
+   },
+   {
+    "en": "omelet",
+    "pos": "noun"
+   },
+   {
+    "en": "onion",
+    "pos": "noun"
+   },
+   {
+    "en": "pasta",
+    "pos": "noun"
+   },
+   {
+    "en": "pea",
+    "pos": "noun"
+   },
+   {
+    "en": "pear",
+    "pos": "noun"
+   },
+   {
+    "en": "pepper",
+    "pos": "noun"
+   },
+   {
+    "en": "plate",
+    "pos": "noun"
+   },
+   {
+    "en": "salt",
+    "pos": "noun"
+   },
+   {
+    "en": "sauce",
+    "pos": "noun"
+   },
+   {
+    "en": "sausage",
+    "pos": "noun"
+   },
+   {
+    "en": "seafood",
+    "pos": "noun"
+   },
+   {
+    "en": "slice",
+    "pos": "noun"
+   },
+   {
+    "en": "snack",
+    "pos": "noun"
+   },
+   {
+    "en": "soda",
+    "pos": "noun"
+   },
+   {
+    "en": "soft drink",
+    "pos": "noun"
+   },
+   {
+    "en": "spaghetti",
+    "pos": "noun"
+   },
+   {
+    "en": "steak",
+    "pos": "noun"
+   },
+   {
+    "en": "supper",
+    "pos": "noun"
+   },
+   {
+    "en": "toast",
+    "pos": "noun"
+   },
+   {
+    "en": "wine",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "travel_a2",
+  "level": "A2",
+  "title": "Sayaxat · A2",
+  "titleEn": "Travel · A2",
+  "titleUz": "Sayohat · A2",
+  "emoji": "✈️",
+  "order": 16,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "agency",
+    "pos": "noun"
+   },
+   {
+    "en": "aisle",
+    "pos": "noun"
+   },
+   {
+    "en": "bus station",
+    "pos": "noun"
+   },
+   {
+    "en": "bus stop",
+    "pos": "noun"
+   },
+   {
+    "en": "cab",
+    "pos": "noun"
+   },
+   {
+    "en": "car park",
+    "pos": "noun"
+   },
+   {
+    "en": "crowd",
+    "pos": "noun"
+   },
+   {
+    "en": "cruise",
+    "pos": "noun"
+   },
+   {
+    "en": "danger",
+    "pos": "noun"
+   },
+   {
+    "en": "driver's license",
+    "pos": "noun"
+   },
+   {
+    "en": "fare",
+    "pos": "noun"
+   },
+   {
+    "en": "fee",
+    "pos": "noun"
+   },
+   {
+    "en": "flight",
+    "pos": "noun"
+   },
+   {
+    "en": "float",
+    "pos": "noun"
+   },
+   {
+    "en": "highway",
+    "pos": "noun"
+   },
+   {
+    "en": "hike",
+    "pos": "noun"
+   },
+   {
+    "en": "journey",
+    "pos": "noun"
+   },
+   {
+    "en": "lane",
+    "pos": "noun"
+   },
+   {
+    "en": "motorway",
+    "pos": "noun"
+   },
+   {
+    "en": "passenger",
+    "pos": "noun"
+   },
+   {
+    "en": "roundabout",
+    "pos": "noun"
+   },
+   {
+    "en": "spaceship",
+    "pos": "noun"
+   },
+   {
+    "en": "suitcase",
+    "pos": "noun"
+   },
+   {
+    "en": "tour",
+    "pos": "noun"
+   },
+   {
+    "en": "tourist",
+    "pos": "noun"
+   },
+   {
+    "en": "traffic light",
+    "pos": "noun"
+   },
+   {
+    "en": "tram",
+    "pos": "noun"
+   },
+   {
+    "en": "traveler",
+    "pos": "noun"
+   },
+   {
+    "en": "wheelchair",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "relations_a2",
+  "level": "A2",
+  "title": "Adamlar menen qatnas · A2",
+  "titleEn": "Relations with other people · A2",
+  "titleUz": "Odamlar bilan munosabat · A2",
+  "emoji": "🤝",
+  "order": 17,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "ancestor",
+    "pos": "noun"
+   },
+   {
+    "en": "association",
+    "pos": "noun"
+   },
+   {
+    "en": "attack",
+    "pos": "noun"
+   },
+   {
+    "en": "court",
+    "pos": "noun"
+   },
+   {
+    "en": "crime",
+    "pos": "noun"
+   },
+   {
+    "en": "envy",
+    "pos": "noun"
+   },
+   {
+    "en": "friendship",
+    "pos": "noun"
+   },
+   {
+    "en": "government",
+    "pos": "noun"
+   },
+   {
+    "en": "killer",
+    "pos": "noun"
+   },
+   {
+    "en": "law",
+    "pos": "noun"
+   },
+   {
+    "en": "member",
+    "pos": "noun"
+   },
+   {
+    "en": "murder",
+    "pos": "noun"
+   },
+   {
+    "en": "pal",
+    "pos": "noun"
+   },
+   {
+    "en": "penfriend",
+    "pos": "noun"
+   },
+   {
+    "en": "police",
+    "pos": "noun"
+   },
+   {
+    "en": "police officer",
+    "pos": "noun"
+   },
+   {
+    "en": "policeman",
+    "pos": "noun"
+   },
+   {
+    "en": "policewoman",
+    "pos": "noun"
+   },
+   {
+    "en": "queen",
+    "pos": "noun"
+   },
+   {
+    "en": "robbery",
+    "pos": "noun"
+   },
+   {
+    "en": "slave",
+    "pos": "noun"
+   },
+   {
+    "en": "soldier",
+    "pos": "noun"
+   },
+   {
+    "en": "stamp",
+    "pos": "noun"
+   },
+   {
+    "en": "superstar",
+    "pos": "noun"
+   },
+   {
+    "en": "thief",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "places_a2",
+  "level": "A2",
+  "title": "Orınlar · A2",
+  "titleEn": "Places · A2",
+  "titleUz": "Joylar · A2",
+  "emoji": "📍",
+  "order": 18,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "apartment",
+    "pos": "noun"
+   },
+   {
+    "en": "bush",
+    "pos": "noun"
+   },
+   {
+    "en": "capital",
+    "pos": "noun"
+   },
+   {
+    "en": "continent",
+    "pos": "noun"
+   },
+   {
+    "en": "country",
+    "pos": "noun"
+   },
+   {
+    "en": "countryside",
+    "pos": "noun"
+   },
+   {
+    "en": "custom",
+    "pos": "noun"
+   },
+   {
+    "en": "dam",
+    "pos": "noun"
+   },
+   {
+    "en": "earth",
+    "pos": "noun"
+   },
+   {
+    "en": "empire",
+    "pos": "noun"
+   },
+   {
+    "en": "fountain",
+    "pos": "noun"
+   },
+   {
+    "en": "kingdom",
+    "pos": "noun"
+   },
+   {
+    "en": "museum",
+    "pos": "noun"
+   },
+   {
+    "en": "nation",
+    "pos": "noun"
+   },
+   {
+    "en": "path",
+    "pos": "noun"
+   },
+   {
+    "en": "place",
+    "pos": "noun"
+   },
+   {
+    "en": "planet",
+    "pos": "noun"
+   },
+   {
+    "en": "road",
+    "pos": "noun"
+   },
+   {
+    "en": "seaside",
+    "pos": "noun"
+   },
+   {
+    "en": "society",
+    "pos": "noun"
+   },
+   {
+    "en": "stall",
+    "pos": "noun"
+   },
+   {
+    "en": "studio",
+    "pos": "noun"
+   },
+   {
+    "en": "village",
+    "pos": "noun"
+   },
+   {
+    "en": "zone",
+    "pos": "noun"
+   },
+   {
+    "en": "zoo",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "language_a2",
+  "level": "A2",
+  "title": "Til · A2",
+  "titleEn": "Language · A2",
+  "titleUz": "Til · A2",
+  "emoji": "🗣️",
+  "order": 19,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "addition",
+    "pos": "noun"
+   },
+   {
+    "en": "adjective",
+    "pos": "noun"
+   },
+   {
+    "en": "alphabet",
+    "pos": "noun"
+   },
+   {
+    "en": "batch",
+    "pos": "noun"
+   },
+   {
+    "en": "being",
+    "pos": "noun"
+   },
+   {
+    "en": "bit",
+    "pos": "noun"
+   },
+   {
+    "en": "capital letter",
+    "pos": "noun"
+   },
+   {
+    "en": "context",
+    "pos": "noun"
+   },
+   {
+    "en": "deal",
+    "pos": "noun"
+   },
+   {
+    "en": "instance",
+    "pos": "noun"
+   },
+   {
+    "en": "language",
+    "pos": "noun"
+   },
+   {
+    "en": "noun",
+    "pos": "noun"
+   },
+   {
+    "en": "pile",
+    "pos": "noun"
+   },
+   {
+    "en": "plenty",
+    "pos": "noun"
+   },
+   {
+    "en": "plural",
+    "pos": "noun"
+   },
+   {
+    "en": "pronunciation",
+    "pos": "noun"
+   },
+   {
+    "en": "proverb",
+    "pos": "noun"
+   },
+   {
+    "en": "punctuation",
+    "pos": "noun"
+   },
+   {
+    "en": "question",
+    "pos": "noun"
+   },
+   {
+    "en": "singular",
+    "pos": "noun"
+   },
+   {
+    "en": "text",
+    "pos": "noun"
+   },
+   {
+    "en": "text message",
+    "pos": "noun"
+   },
+   {
+    "en": "verb",
+    "pos": "noun"
+   },
+   {
+    "en": "vocabulary",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "services_a2",
+  "level": "A2",
+  "title": "Xızmetler · A2",
+  "titleEn": "Services · A2",
+  "titleUz": "Xizmatlar · A2",
+  "emoji": "🏦",
+  "order": 20,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "account",
+    "pos": "noun"
+   },
+   {
+    "en": "advertisement",
+    "pos": "noun"
+   },
+   {
+    "en": "advertising",
+    "pos": "noun"
+   },
+   {
+    "en": "agent",
+    "pos": "noun"
+   },
+   {
+    "en": "banking",
+    "pos": "noun"
+   },
+   {
+    "en": "barber",
+    "pos": "noun"
+   },
+   {
+    "en": "bonus",
+    "pos": "noun"
+   },
+   {
+    "en": "branch",
+    "pos": "noun"
+   },
+   {
+    "en": "budget",
+    "pos": "noun"
+   },
+   {
+    "en": "cash",
+    "pos": "noun"
+   },
+   {
+    "en": "cheque",
+    "pos": "noun"
+   },
+   {
+    "en": "credit",
+    "pos": "noun"
+   },
+   {
+    "en": "customer",
+    "pos": "noun"
+   },
+   {
+    "en": "gallery",
+    "pos": "noun"
+   },
+   {
+    "en": "gas",
+    "pos": "noun"
+   },
+   {
+    "en": "ID card",
+    "pos": "noun"
+   },
+   {
+    "en": "oil",
+    "pos": "noun"
+   },
+   {
+    "en": "police station",
+    "pos": "noun"
+   },
+   {
+    "en": "post office",
+    "pos": "noun"
+   },
+   {
+    "en": "rent",
+    "pos": "noun"
+   },
+   {
+    "en": "sample",
+    "pos": "noun"
+   },
+   {
+    "en": "traffic",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "education_a2",
+  "level": "A2",
+  "title": "Bilimlendiriw · A2",
+  "titleEn": "Education · A2",
+  "titleUz": "Ta'lim · A2",
+  "emoji": "🎓",
+  "order": 21,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "blackboard",
+    "pos": "noun"
+   },
+   {
+    "en": "campus",
+    "pos": "noun"
+   },
+   {
+    "en": "chart",
+    "pos": "noun"
+   },
+   {
+    "en": "debate",
+    "pos": "noun"
+   },
+   {
+    "en": "drill",
+    "pos": "noun"
+   },
+   {
+    "en": "education",
+    "pos": "noun"
+   },
+   {
+    "en": "essay",
+    "pos": "noun"
+   },
+   {
+    "en": "knowledge",
+    "pos": "noun"
+   },
+   {
+    "en": "learner",
+    "pos": "noun"
+   },
+   {
+    "en": "novel",
+    "pos": "noun"
+   },
+   {
+    "en": "quiz",
+    "pos": "noun"
+   },
+   {
+    "en": "research",
+    "pos": "noun"
+   },
+   {
+    "en": "schoolchild",
+    "pos": "noun"
+   },
+   {
+    "en": "schoolwork",
+    "pos": "noun"
+   },
+   {
+    "en": "semester",
+    "pos": "noun"
+   },
+   {
+    "en": "study",
+    "pos": "noun"
+   },
+   {
+    "en": "summary",
+    "pos": "noun"
+   },
+   {
+    "en": "textbook",
+    "pos": "noun"
+   },
+   {
+    "en": "university",
+    "pos": "noun"
+   },
+   {
+    "en": "writing",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "health_a2",
+  "level": "A2",
+  "title": "Densawlıq hám dene · A2",
+  "titleEn": "Health and body care · A2",
+  "titleUz": "Salomatlik va tana · A2",
+  "emoji": "🩺",
+  "order": 22,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "A2"
+  },
+  "words": [
+   {
+    "en": "accident",
+    "pos": "noun"
+   },
+   {
+    "en": "ankle",
+    "pos": "noun"
+   },
+   {
+    "en": "cheek",
+    "pos": "noun"
+   },
+   {
+    "en": "chest",
+    "pos": "noun"
+   },
+   {
+    "en": "chin",
+    "pos": "noun"
+   },
+   {
+    "en": "lip",
+    "pos": "noun"
+   },
+   {
+    "en": "panic",
+    "pos": "noun"
+   },
+   {
+    "en": "patient",
+    "pos": "noun"
+   },
+   {
+    "en": "pill",
+    "pos": "noun"
+   },
+   {
+    "en": "stomach",
+    "pos": "noun"
+   },
+   {
+    "en": "stomachache",
+    "pos": "noun"
+   },
+   {
+    "en": "toe",
+    "pos": "noun"
+   },
+   {
+    "en": "toothache",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "personal_b1",
+  "level": "B1",
+  "title": "Jeke maǵlıwmat · B1",
+  "titleEn": "Personal identification · B1",
+  "titleUz": "Shaxsiy ma'lumot · B1",
+  "emoji": "🪪",
+  "order": 23,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "accountant",
+    "pos": "noun"
+   },
+   {
+    "en": "actress",
+    "pos": "noun"
+   },
+   {
+    "en": "adviser",
+    "pos": "noun"
+   },
+   {
+    "en": "air force",
+    "pos": "noun"
+   },
+   {
+    "en": "architect",
+    "pos": "noun"
+   },
+   {
+    "en": "artist",
+    "pos": "noun"
+   },
+   {
+    "en": "assistant",
+    "pos": "noun"
+   },
+   {
+    "en": "astronomer",
+    "pos": "noun"
+   },
+   {
+    "en": "babysitter",
+    "pos": "noun"
+   },
+   {
+    "en": "baker",
+    "pos": "noun"
+   },
+   {
+    "en": "barman",
+    "pos": "noun"
+   },
+   {
+    "en": "bishop",
+    "pos": "noun"
+   },
+   {
+    "en": "builder",
+    "pos": "noun"
+   },
+   {
+    "en": "butcher",
+    "pos": "noun"
+   },
+   {
+    "en": "buyer",
+    "pos": "noun"
+   },
+   {
+    "en": "celebrity",
+    "pos": "noun"
+   },
+   {
+    "en": "chemist",
+    "pos": "noun"
+   },
+   {
+    "en": "climber",
+    "pos": "noun"
+   },
+   {
+    "en": "columnist",
+    "pos": "noun"
+   },
+   {
+    "en": "comedian",
+    "pos": "noun"
+   },
+   {
+    "en": "consumer",
+    "pos": "noun"
+   },
+   {
+    "en": "creator",
+    "pos": "noun"
+   },
+   {
+    "en": "CV",
+    "pos": "noun"
+   },
+   {
+    "en": "dealer",
+    "pos": "noun"
+   },
+   {
+    "en": "designer",
+    "pos": "noun"
+   },
+   {
+    "en": "detective",
+    "pos": "noun"
+   },
+   {
+    "en": "disc jockey",
+    "pos": "noun"
+   },
+   {
+    "en": "DJ",
+    "pos": "noun"
+   },
+   {
+    "en": "employment",
+    "pos": "noun"
+   },
+   {
+    "en": "Englishman",
+    "pos": "noun"
+   },
+   {
+    "en": "entertainer",
+    "pos": "noun"
+   },
+   {
+    "en": "environmentalist",
+    "pos": "noun"
+   },
+   {
+    "en": "examiner",
+    "pos": "noun"
+   },
+   {
+    "en": "excitement",
+    "pos": "noun"
+   },
+   {
+    "en": "film-maker",
+    "pos": "noun"
+   },
+   {
+    "en": "freshman",
+    "pos": "noun"
+   },
+   {
+    "en": "gentleman",
+    "pos": "noun"
+   },
+   {
+    "en": "goalkeeper",
+    "pos": "noun"
+   },
+   {
+    "en": "golfer",
+    "pos": "noun"
+   },
+   {
+    "en": "governor",
+    "pos": "noun"
+   },
+   {
+    "en": "guide",
+    "pos": "noun"
+   },
+   {
+    "en": "guitarist",
+    "pos": "noun"
+   },
+   {
+    "en": "hairdresser",
+    "pos": "noun"
+   },
+   {
+    "en": "inhabitant",
+    "pos": "noun"
+   },
+   {
+    "en": "instruction",
+    "pos": "noun"
+   },
+   {
+    "en": "journalist",
+    "pos": "noun"
+   },
+   {
+    "en": "judge",
+    "pos": "noun"
+   },
+   {
+    "en": "jumper",
+    "pos": "noun"
+   },
+   {
+    "en": "liar",
+    "pos": "noun"
+   },
+   {
+    "en": "librarian",
+    "pos": "noun"
+   },
+   {
+    "en": "lifeguard",
+    "pos": "noun"
+   },
+   {
+    "en": "loudspeaker",
+    "pos": "noun"
+   },
+   {
+    "en": "magician",
+    "pos": "noun"
+   },
+   {
+    "en": "mankind",
+    "pos": "noun"
+   },
+   {
+    "en": "mathematician",
+    "pos": "noun"
+   },
+   {
+    "en": "mayor",
+    "pos": "noun"
+   },
+   {
+    "en": "mechanic",
+    "pos": "noun"
+   },
+   {
+    "en": "monk",
+    "pos": "noun"
+   },
+   {
+    "en": "motherland",
+    "pos": "noun"
+   },
+   {
+    "en": "nephew",
+    "pos": "noun"
+   },
+   {
+    "en": "nickname",
+    "pos": "noun"
+   },
+   {
+    "en": "niece",
+    "pos": "noun"
+   },
+   {
+    "en": "novelist",
+    "pos": "noun"
+   },
+   {
+    "en": "origin",
+    "pos": "noun"
+   },
+   {
+    "en": "performer",
+    "pos": "noun"
+   },
+   {
+    "en": "philosopher",
+    "pos": "noun"
+   },
+   {
+    "en": "poet",
+    "pos": "noun"
+   },
+   {
+    "en": "politician",
+    "pos": "noun"
+   },
+   {
+    "en": "postman",
+    "pos": "noun"
+   },
+   {
+    "en": "prayer",
+    "pos": "noun"
+   },
+   {
+    "en": "preference",
+    "pos": "noun"
+   },
+   {
+    "en": "president",
+    "pos": "noun"
+   },
+   {
+    "en": "priest",
+    "pos": "noun"
+   },
+   {
+    "en": "producer",
+    "pos": "noun"
+   },
+   {
+    "en": "profession",
+    "pos": "noun"
+   },
+   {
+    "en": "professor",
+    "pos": "noun"
+   },
+   {
+    "en": "publisher",
+    "pos": "noun"
+   },
+   {
+    "en": "relative",
+    "pos": "noun"
+   },
+   {
+    "en": "religion",
+    "pos": "noun"
+   },
+   {
+    "en": "researcher",
+    "pos": "noun"
+   },
+   {
+    "en": "salesman",
+    "pos": "noun"
+   },
+   {
+    "en": "schoolteacher",
+    "pos": "noun"
+   },
+   {
+    "en": "sheriff",
+    "pos": "noun"
+   },
+   {
+    "en": "single",
+    "pos": "noun"
+   },
+   {
+    "en": "smoker",
+    "pos": "noun"
+   },
+   {
+    "en": "specialist",
+    "pos": "noun"
+   },
+   {
+    "en": "sponsor",
+    "pos": "noun"
+   },
+   {
+    "en": "storyteller",
+    "pos": "noun"
+   },
+   {
+    "en": "survivor",
+    "pos": "noun"
+   },
+   {
+    "en": "swimmer",
+    "pos": "noun"
+   },
+   {
+    "en": "teen",
+    "pos": "noun"
+   },
+   {
+    "en": "teller",
+    "pos": "noun"
+   },
+   {
+    "en": "terrorist",
+    "pos": "noun"
+   },
+   {
+    "en": "theft",
+    "pos": "noun"
+   },
+   {
+    "en": "twin",
+    "pos": "noun"
+   },
+   {
+    "en": "vegetarian",
+    "pos": "noun"
+   },
+   {
+    "en": "vet",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "shopping_b1",
+  "level": "B1",
+  "title": "Sawda · B1",
+  "titleEn": "Shopping · B1",
+  "titleUz": "Xarid · B1",
+  "emoji": "🛒",
+  "order": 24,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "accessory",
+    "pos": "noun"
+   },
+   {
+    "en": "antique",
+    "pos": "noun"
+   },
+   {
+    "en": "backpack",
+    "pos": "noun"
+   },
+   {
+    "en": "bakery",
+    "pos": "noun"
+   },
+   {
+    "en": "basin",
+    "pos": "noun"
+   },
+   {
+    "en": "boot",
+    "pos": "noun"
+   },
+   {
+    "en": "bracelet",
+    "pos": "noun"
+   },
+   {
+    "en": "calculator",
+    "pos": "noun"
+   },
+   {
+    "en": "candle",
+    "pos": "noun"
+   },
+   {
+    "en": "charge",
+    "pos": "noun"
+   },
+   {
+    "en": "collar",
+    "pos": "noun"
+   },
+   {
+    "en": "cotton",
+    "pos": "noun"
+   },
+   {
+    "en": "currency",
+    "pos": "noun"
+   },
+   {
+    "en": "cushion",
+    "pos": "noun"
+   },
+   {
+    "en": "debt",
+    "pos": "noun"
+   },
+   {
+    "en": "discount",
+    "pos": "noun"
+   },
+   {
+    "en": "expense",
+    "pos": "noun"
+   },
+   {
+    "en": "frying pan",
+    "pos": "noun"
+   },
+   {
+    "en": "fur",
+    "pos": "noun"
+   },
+   {
+    "en": "goods",
+    "pos": "noun"
+   },
+   {
+    "en": "gown",
+    "pos": "noun"
+   },
+   {
+    "en": "grill",
+    "pos": "noun"
+   },
+   {
+    "en": "hairdryer",
+    "pos": "noun"
+   },
+   {
+    "en": "hammer",
+    "pos": "noun"
+   },
+   {
+    "en": "handkerchief",
+    "pos": "noun"
+   },
+   {
+    "en": "heel",
+    "pos": "noun"
+   },
+   {
+    "en": "helmet",
+    "pos": "noun"
+   },
+   {
+    "en": "ink",
+    "pos": "noun"
+   },
+   {
+    "en": "iron",
+    "pos": "noun"
+   },
+   {
+    "en": "jade",
+    "pos": "noun"
+   },
+   {
+    "en": "jar",
+    "pos": "noun"
+   },
+   {
+    "en": "jewel",
+    "pos": "noun"
+   },
+   {
+    "en": "jug",
+    "pos": "noun"
+   },
+   {
+    "en": "kettle",
+    "pos": "noun"
+   },
+   {
+    "en": "lighter",
+    "pos": "noun"
+   },
+   {
+    "en": "necklace",
+    "pos": "noun"
+   },
+   {
+    "en": "needle",
+    "pos": "noun"
+   },
+   {
+    "en": "net",
+    "pos": "noun"
+   },
+   {
+    "en": "package",
+    "pos": "noun"
+   },
+   {
+    "en": "pillow",
+    "pos": "noun"
+   },
+   {
+    "en": "pocket money",
+    "pos": "noun"
+   },
+   {
+    "en": "pot",
+    "pos": "noun"
+   },
+   {
+    "en": "pottery",
+    "pos": "noun"
+   },
+   {
+    "en": "powder",
+    "pos": "noun"
+   },
+   {
+    "en": "purse",
+    "pos": "noun"
+   },
+   {
+    "en": "sandal",
+    "pos": "noun"
+   },
+   {
+    "en": "saucepan",
+    "pos": "noun"
+   },
+   {
+    "en": "saucer",
+    "pos": "noun"
+   },
+   {
+    "en": "shopper",
+    "pos": "noun"
+   },
+   {
+    "en": "silk",
+    "pos": "noun"
+   },
+   {
+    "en": "sleeve",
+    "pos": "noun"
+   },
+   {
+    "en": "sweatshirt",
+    "pos": "noun"
+   },
+   {
+    "en": "tablet",
+    "pos": "noun"
+   },
+   {
+    "en": "tax",
+    "pos": "noun"
+   },
+   {
+    "en": "tissue",
+    "pos": "noun"
+   },
+   {
+    "en": "toothpaste",
+    "pos": "noun"
+   },
+   {
+    "en": "underpants",
+    "pos": "noun"
+   },
+   {
+    "en": "wardrobe",
+    "pos": "noun"
+   },
+   {
+    "en": "wrap",
+    "pos": "noun"
+   },
+   {
+    "en": "wristwatch",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "freetime_b1",
+  "level": "B1",
+  "title": "Bos waqıt · B1",
+  "titleEn": "Free time, entertainment · B1",
+  "titleUz": "Bo'sh vaqt · B1",
+  "emoji": "🎬",
+  "order": 25,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "aerobics",
+    "pos": "noun"
+   },
+   {
+    "en": "animation",
+    "pos": "noun"
+   },
+   {
+    "en": "arrow",
+    "pos": "noun"
+   },
+   {
+    "en": "blog",
+    "pos": "noun"
+   },
+   {
+    "en": "blogger",
+    "pos": "noun"
+   },
+   {
+    "en": "boxing",
+    "pos": "noun"
+   },
+   {
+    "en": "broadcast",
+    "pos": "noun"
+   },
+   {
+    "en": "campsite",
+    "pos": "noun"
+   },
+   {
+    "en": "CD-ROM",
+    "pos": "noun"
+   },
+   {
+    "en": "channel",
+    "pos": "noun"
+   },
+   {
+    "en": "chat",
+    "pos": "noun"
+   },
+   {
+    "en": "chat show",
+    "pos": "noun"
+   },
+   {
+    "en": "circus",
+    "pos": "noun"
+   },
+   {
+    "en": "comedy",
+    "pos": "noun"
+   },
+   {
+    "en": "disk",
+    "pos": "noun"
+   },
+   {
+    "en": "diver",
+    "pos": "noun"
+   },
+   {
+    "en": "diving",
+    "pos": "noun"
+   },
+   {
+    "en": "documentary",
+    "pos": "noun"
+   },
+   {
+    "en": "fantasy",
+    "pos": "noun"
+   },
+   {
+    "en": "firm",
+    "pos": "noun"
+   },
+   {
+    "en": "fitness",
+    "pos": "noun"
+   },
+   {
+    "en": "gardening",
+    "pos": "noun"
+   },
+   {
+    "en": "gossip",
+    "pos": "noun"
+   },
+   {
+    "en": "gym",
+    "pos": "noun"
+   },
+   {
+    "en": "handball",
+    "pos": "noun"
+   },
+   {
+    "en": "headline",
+    "pos": "noun"
+   },
+   {
+    "en": "hunt",
+    "pos": "noun"
+   },
+   {
+    "en": "ice hockey",
+    "pos": "noun"
+   },
+   {
+    "en": "ice skating",
+    "pos": "noun"
+   },
+   {
+    "en": "jazz",
+    "pos": "noun"
+   },
+   {
+    "en": "jogging",
+    "pos": "noun"
+   },
+   {
+    "en": "journal",
+    "pos": "noun"
+   },
+   {
+    "en": "league",
+    "pos": "noun"
+   },
+   {
+    "en": "literature",
+    "pos": "noun"
+   },
+   {
+    "en": "medium",
+    "pos": "noun"
+   },
+   {
+    "en": "myth",
+    "pos": "noun"
+   },
+   {
+    "en": "orchestra",
+    "pos": "noun"
+   },
+   {
+    "en": "poetry",
+    "pos": "noun"
+   },
+   {
+    "en": "puzzle",
+    "pos": "noun"
+   },
+   {
+    "en": "race",
+    "pos": "noun"
+   },
+   {
+    "en": "recording",
+    "pos": "noun"
+   },
+   {
+    "en": "rest",
+    "pos": "noun"
+   },
+   {
+    "en": "safari",
+    "pos": "noun"
+   },
+   {
+    "en": "science fiction",
+    "pos": "noun"
+   },
+   {
+    "en": "sculpture",
+    "pos": "noun"
+   },
+   {
+    "en": "snowboard",
+    "pos": "noun"
+   },
+   {
+    "en": "soap opera",
+    "pos": "noun"
+   },
+   {
+    "en": "social networking",
+    "pos": "noun"
+   },
+   {
+    "en": "sportsmanship",
+    "pos": "noun"
+   },
+   {
+    "en": "tale",
+    "pos": "noun"
+   },
+   {
+    "en": "thriller",
+    "pos": "noun"
+   },
+   {
+    "en": "tragedy",
+    "pos": "noun"
+   },
+   {
+    "en": "video clip",
+    "pos": "noun"
+   },
+   {
+    "en": "webcam",
+    "pos": "noun"
+   },
+   {
+    "en": "windscreen",
+    "pos": "noun"
+   },
+   {
+    "en": "windsurfing",
+    "pos": "noun"
+   },
+   {
+    "en": "yoga",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "travel_b1",
+  "level": "B1",
+  "title": "Sayaxat · B1",
+  "titleEn": "Travel · B1",
+  "titleUz": "Sayohat · B1",
+  "emoji": "✈️",
+  "order": 26,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "access",
+    "pos": "noun"
+   },
+   {
+    "en": "airline",
+    "pos": "noun"
+   },
+   {
+    "en": "ambulance",
+    "pos": "noun"
+   },
+   {
+    "en": "arrival",
+    "pos": "noun"
+   },
+   {
+    "en": "backpacker",
+    "pos": "noun"
+   },
+   {
+    "en": "backpacking",
+    "pos": "noun"
+   },
+   {
+    "en": "baggage",
+    "pos": "noun"
+   },
+   {
+    "en": "bank account",
+    "pos": "noun"
+   },
+   {
+    "en": "booking",
+    "pos": "noun"
+   },
+   {
+    "en": "cabin",
+    "pos": "noun"
+   },
+   {
+    "en": "carriage",
+    "pos": "noun"
+   },
+   {
+    "en": "crash",
+    "pos": "noun"
+   },
+   {
+    "en": "crossing",
+    "pos": "noun"
+   },
+   {
+    "en": "crush",
+    "pos": "noun"
+   },
+   {
+    "en": "customs",
+    "pos": "noun"
+   },
+   {
+    "en": "cut",
+    "pos": "noun"
+   },
+   {
+    "en": "cycle",
+    "pos": "noun"
+   },
+   {
+    "en": "distance",
+    "pos": "noun"
+   },
+   {
+    "en": "engine",
+    "pos": "noun"
+   },
+   {
+    "en": "ferry",
+    "pos": "noun"
+   },
+   {
+    "en": "honeymoon",
+    "pos": "noun"
+   },
+   {
+    "en": "hostel",
+    "pos": "noun"
+   },
+   {
+    "en": "lift",
+    "pos": "noun"
+   },
+   {
+    "en": "luggage",
+    "pos": "noun"
+   },
+   {
+    "en": "motor",
+    "pos": "noun"
+   },
+   {
+    "en": "motorcycle",
+    "pos": "noun"
+   },
+   {
+    "en": "paddle",
+    "pos": "noun"
+   },
+   {
+    "en": "parking",
+    "pos": "noun"
+   },
+   {
+    "en": "passport",
+    "pos": "noun"
+   },
+   {
+    "en": "platform",
+    "pos": "noun"
+   },
+   {
+    "en": "port",
+    "pos": "noun"
+   },
+   {
+    "en": "public transport",
+    "pos": "noun"
+   },
+   {
+    "en": "rail",
+    "pos": "noun"
+   },
+   {
+    "en": "railway",
+    "pos": "noun"
+   },
+   {
+    "en": "reservation",
+    "pos": "noun"
+   },
+   {
+    "en": "resort",
+    "pos": "noun"
+   },
+   {
+    "en": "runway",
+    "pos": "noun"
+   },
+   {
+    "en": "souvenir",
+    "pos": "noun"
+   },
+   {
+    "en": "stay",
+    "pos": "noun"
+   },
+   {
+    "en": "takeoff",
+    "pos": "noun"
+   },
+   {
+    "en": "tent",
+    "pos": "noun"
+   },
+   {
+    "en": "tourism",
+    "pos": "noun"
+   },
+   {
+    "en": "traffic jam",
+    "pos": "noun"
+   },
+   {
+    "en": "transport",
+    "pos": "noun"
+   },
+   {
+    "en": "transportation",
+    "pos": "noun"
+   },
+   {
+    "en": "van",
+    "pos": "noun"
+   },
+   {
+    "en": "vehicle",
+    "pos": "noun"
+   },
+   {
+    "en": "visa",
+    "pos": "noun"
+   },
+   {
+    "en": "voyage",
+    "pos": "noun"
+   },
+   {
+    "en": "wagon",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "home_b1",
+  "level": "B1",
+  "title": "Úy hám átirap · B1",
+  "titleEn": "House and home, environment · B1",
+  "titleUz": "Uy va atrof-muhit · B1",
+  "emoji": "🏠",
+  "order": 27,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "air conditioning",
+    "pos": "noun"
+   },
+   {
+    "en": "avenue",
+    "pos": "noun"
+   },
+   {
+    "en": "basement",
+    "pos": "noun"
+   },
+   {
+    "en": "bin",
+    "pos": "noun"
+   },
+   {
+    "en": "canal",
+    "pos": "noun"
+   },
+   {
+    "en": "carpet",
+    "pos": "noun"
+   },
+   {
+    "en": "cave",
+    "pos": "noun"
+   },
+   {
+    "en": "central heating",
+    "pos": "noun"
+   },
+   {
+    "en": "chest of drawers",
+    "pos": "noun"
+   },
+   {
+    "en": "curtain",
+    "pos": "noun"
+   },
+   {
+    "en": "dishwasher",
+    "pos": "noun"
+   },
+   {
+    "en": "district",
+    "pos": "noun"
+   },
+   {
+    "en": "dustbin",
+    "pos": "noun"
+   },
+   {
+    "en": "duvet",
+    "pos": "noun"
+   },
+   {
+    "en": "exit",
+    "pos": "noun"
+   },
+   {
+    "en": "first floor",
+    "pos": "noun"
+   },
+   {
+    "en": "freezer",
+    "pos": "noun"
+   },
+   {
+    "en": "grave",
+    "pos": "noun"
+   },
+   {
+    "en": "greenhouse",
+    "pos": "noun"
+   },
+   {
+    "en": "ground floor",
+    "pos": "noun"
+   },
+   {
+    "en": "harbor",
+    "pos": "noun"
+   },
+   {
+    "en": "haunt",
+    "pos": "noun"
+   },
+   {
+    "en": "haven",
+    "pos": "noun"
+   },
+   {
+    "en": "heater",
+    "pos": "noun"
+   },
+   {
+    "en": "hut",
+    "pos": "noun"
+   },
+   {
+    "en": "isle",
+    "pos": "noun"
+   },
+   {
+    "en": "jail",
+    "pos": "noun"
+   },
+   {
+    "en": "lab",
+    "pos": "noun"
+   },
+   {
+    "en": "laboratory",
+    "pos": "noun"
+   },
+   {
+    "en": "land",
+    "pos": "noun"
+   },
+   {
+    "en": "lodge",
+    "pos": "noun"
+   },
+   {
+    "en": "ocean",
+    "pos": "noun"
+   },
+   {
+    "en": "pond",
+    "pos": "noun"
+   },
+   {
+    "en": "prison",
+    "pos": "noun"
+   },
+   {
+    "en": "rainforest",
+    "pos": "noun"
+   },
+   {
+    "en": "region",
+    "pos": "noun"
+   },
+   {
+    "en": "roadside",
+    "pos": "noun"
+   },
+   {
+    "en": "ruin",
+    "pos": "noun"
+   },
+   {
+    "en": "runaway",
+    "pos": "noun"
+   },
+   {
+    "en": "shelter",
+    "pos": "noun"
+   },
+   {
+    "en": "skyscraper",
+    "pos": "noun"
+   },
+   {
+    "en": "slope",
+    "pos": "noun"
+   },
+   {
+    "en": "upstairs",
+    "pos": "noun"
+   },
+   {
+    "en": "vessel",
+    "pos": "noun"
+   },
+   {
+    "en": "volcano",
+    "pos": "noun"
+   },
+   {
+    "en": "washbowl",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "education_b1",
+  "level": "B1",
+  "title": "Bilimlendiriw · B1",
+  "titleEn": "Education · B1",
+  "titleUz": "Ta'lim · B1",
+  "emoji": "🎓",
+  "order": 28,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "accent",
+    "pos": "noun"
+   },
+   {
+    "en": "adverb",
+    "pos": "noun"
+   },
+   {
+    "en": "biochemistry",
+    "pos": "noun"
+   },
+   {
+    "en": "biology",
+    "pos": "noun"
+   },
+   {
+    "en": "calculation",
+    "pos": "noun"
+   },
+   {
+    "en": "chemistry",
+    "pos": "noun"
+   },
+   {
+    "en": "curriculum",
+    "pos": "noun"
+   },
+   {
+    "en": "examination",
+    "pos": "noun"
+   },
+   {
+    "en": "genetics",
+    "pos": "noun"
+   },
+   {
+    "en": "geography",
+    "pos": "noun"
+   },
+   {
+    "en": "geology",
+    "pos": "noun"
+   },
+   {
+    "en": "graduate",
+    "pos": "noun"
+   },
+   {
+    "en": "graduation",
+    "pos": "noun"
+   },
+   {
+    "en": "gymnastics",
+    "pos": "noun"
+   },
+   {
+    "en": "handwriting",
+    "pos": "noun"
+   },
+   {
+    "en": "historian",
+    "pos": "noun"
+   },
+   {
+    "en": "idiom",
+    "pos": "noun"
+   },
+   {
+    "en": "institute",
+    "pos": "noun"
+   },
+   {
+    "en": "lecture",
+    "pos": "noun"
+   },
+   {
+    "en": "logic",
+    "pos": "noun"
+   },
+   {
+    "en": "mathematics",
+    "pos": "noun"
+   },
+   {
+    "en": "merchant",
+    "pos": "noun"
+   },
+   {
+    "en": "philosophy",
+    "pos": "noun"
+   },
+   {
+    "en": "phrase",
+    "pos": "noun"
+   },
+   {
+    "en": "physics",
+    "pos": "noun"
+   },
+   {
+    "en": "politics",
+    "pos": "noun"
+   },
+   {
+    "en": "primary school",
+    "pos": "noun"
+   },
+   {
+    "en": "pupil",
+    "pos": "noun"
+   },
+   {
+    "en": "scholar",
+    "pos": "noun"
+   },
+   {
+    "en": "scholarship",
+    "pos": "noun"
+   },
+   {
+    "en": "secondary school",
+    "pos": "noun"
+   },
+   {
+    "en": "sophomore",
+    "pos": "noun"
+   },
+   {
+    "en": "spelling",
+    "pos": "noun"
+   },
+   {
+    "en": "teaching",
+    "pos": "noun"
+   },
+   {
+    "en": "technique",
+    "pos": "noun"
+   },
+   {
+    "en": "workshop",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "health_b1",
+  "level": "B1",
+  "title": "Densawlıq hám dene · B1",
+  "titleEn": "Health and body care · B1",
+  "titleUz": "Salomatlik va tana · B1",
+  "emoji": "🩺",
+  "order": 29,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "ache",
+    "pos": "noun"
+   },
+   {
+    "en": "beard",
+    "pos": "noun"
+   },
+   {
+    "en": "breast",
+    "pos": "noun"
+   },
+   {
+    "en": "breath",
+    "pos": "noun"
+   },
+   {
+    "en": "cancer",
+    "pos": "noun"
+   },
+   {
+    "en": "clinic",
+    "pos": "noun"
+   },
+   {
+    "en": "disease",
+    "pos": "noun"
+   },
+   {
+    "en": "finger",
+    "pos": "noun"
+   },
+   {
+    "en": "flu",
+    "pos": "noun"
+   },
+   {
+    "en": "foot",
+    "pos": "noun"
+   },
+   {
+    "en": "hip",
+    "pos": "noun"
+   },
+   {
+    "en": "HIV",
+    "pos": "noun"
+   },
+   {
+    "en": "illness",
+    "pos": "noun"
+   },
+   {
+    "en": "infection",
+    "pos": "noun"
+   },
+   {
+    "en": "injury",
+    "pos": "noun"
+   },
+   {
+    "en": "lung",
+    "pos": "noun"
+   },
+   {
+    "en": "muscle",
+    "pos": "noun"
+   },
+   {
+    "en": "nail",
+    "pos": "noun"
+   },
+   {
+    "en": "pain",
+    "pos": "noun"
+   },
+   {
+    "en": "palm",
+    "pos": "noun"
+   },
+   {
+    "en": "patience",
+    "pos": "noun"
+   },
+   {
+    "en": "pharmacy",
+    "pos": "noun"
+   },
+   {
+    "en": "poison",
+    "pos": "noun"
+   },
+   {
+    "en": "sickness",
+    "pos": "noun"
+   },
+   {
+    "en": "skeleton",
+    "pos": "noun"
+   },
+   {
+    "en": "skin",
+    "pos": "noun"
+   },
+   {
+    "en": "stress",
+    "pos": "noun"
+   },
+   {
+    "en": "sweat",
+    "pos": "noun"
+   },
+   {
+    "en": "syndrome",
+    "pos": "noun"
+   },
+   {
+    "en": "thumb",
+    "pos": "noun"
+   },
+   {
+    "en": "tongue",
+    "pos": "noun"
+   },
+   {
+    "en": "virus",
+    "pos": "noun"
+   },
+   {
+    "en": "wrist",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "relations_b1",
+  "level": "B1",
+  "title": "Adamlar menen qatnas · B1",
+  "titleEn": "Relations with other people · B1",
+  "titleUz": "Odamlar bilan munosabat · B1",
+  "emoji": "🤝",
+  "order": 30,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "army",
+    "pos": "noun"
+   },
+   {
+    "en": "arrest",
+    "pos": "noun"
+   },
+   {
+    "en": "battle",
+    "pos": "noun"
+   },
+   {
+    "en": "bomb",
+    "pos": "noun"
+   },
+   {
+    "en": "champion",
+    "pos": "noun"
+   },
+   {
+    "en": "criminal",
+    "pos": "noun"
+   },
+   {
+    "en": "election",
+    "pos": "noun"
+   },
+   {
+    "en": "emperor",
+    "pos": "noun"
+   },
+   {
+    "en": "enemy",
+    "pos": "noun"
+   },
+   {
+    "en": "friendliness",
+    "pos": "noun"
+   },
+   {
+    "en": "introduction",
+    "pos": "noun"
+   },
+   {
+    "en": "invitation",
+    "pos": "noun"
+   },
+   {
+    "en": "killing",
+    "pos": "noun"
+   },
+   {
+    "en": "marriage",
+    "pos": "noun"
+   },
+   {
+    "en": "membership",
+    "pos": "noun"
+   },
+   {
+    "en": "misunderstanding",
+    "pos": "noun"
+   },
+   {
+    "en": "murderer",
+    "pos": "noun"
+   },
+   {
+    "en": "neighborhood",
+    "pos": "noun"
+   },
+   {
+    "en": "postcard",
+    "pos": "noun"
+   },
+   {
+    "en": "prisoner",
+    "pos": "noun"
+   },
+   {
+    "en": "proposal",
+    "pos": "noun"
+   },
+   {
+    "en": "protest",
+    "pos": "noun"
+   },
+   {
+    "en": "punishment",
+    "pos": "noun"
+   },
+   {
+    "en": "relation",
+    "pos": "noun"
+   },
+   {
+    "en": "relationship",
+    "pos": "noun"
+   },
+   {
+    "en": "rescue",
+    "pos": "noun"
+   },
+   {
+    "en": "respect",
+    "pos": "noun"
+   },
+   {
+    "en": "schoolmate",
+    "pos": "noun"
+   },
+   {
+    "en": "slavery",
+    "pos": "noun"
+   },
+   {
+    "en": "victim",
+    "pos": "noun"
+   },
+   {
+    "en": "victory",
+    "pos": "noun"
+   },
+   {
+    "en": "violence",
+    "pos": "noun"
+   },
+   {
+    "en": "weapon",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "food_b1",
+  "level": "B1",
+  "title": "Awqat hám ishimlik · B1",
+  "titleEn": "Food and drink · B1",
+  "titleUz": "Ovqat va ichimlik · B1",
+  "emoji": "🍎",
+  "order": 31,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "alcohol",
+    "pos": "noun"
+   },
+   {
+    "en": "appetite",
+    "pos": "noun"
+   },
+   {
+    "en": "bacon",
+    "pos": "noun"
+   },
+   {
+    "en": "broccoli",
+    "pos": "noun"
+   },
+   {
+    "en": "cabbage",
+    "pos": "noun"
+   },
+   {
+    "en": "canteen",
+    "pos": "noun"
+   },
+   {
+    "en": "chewing gum",
+    "pos": "noun"
+   },
+   {
+    "en": "cod",
+    "pos": "noun"
+   },
+   {
+    "en": "courgette",
+    "pos": "noun"
+   },
+   {
+    "en": "crop",
+    "pos": "noun"
+   },
+   {
+    "en": "cucumber",
+    "pos": "noun"
+   },
+   {
+    "en": "filling",
+    "pos": "noun"
+   },
+   {
+    "en": "flavor",
+    "pos": "noun"
+   },
+   {
+    "en": "folk",
+    "pos": "noun"
+   },
+   {
+    "en": "ginger",
+    "pos": "noun"
+   },
+   {
+    "en": "ingredient",
+    "pos": "noun"
+   },
+   {
+    "en": "lettuce",
+    "pos": "noun"
+   },
+   {
+    "en": "nutrient",
+    "pos": "noun"
+   },
+   {
+    "en": "nutrition",
+    "pos": "noun"
+   },
+   {
+    "en": "peanut",
+    "pos": "noun"
+   },
+   {
+    "en": "pie",
+    "pos": "noun"
+   },
+   {
+    "en": "pineapple",
+    "pos": "noun"
+   },
+   {
+    "en": "pork",
+    "pos": "noun"
+   },
+   {
+    "en": "pub",
+    "pos": "noun"
+   },
+   {
+    "en": "refreshments",
+    "pos": "noun"
+   },
+   {
+    "en": "salmon",
+    "pos": "noun"
+   },
+   {
+    "en": "seaweed",
+    "pos": "noun"
+   },
+   {
+    "en": "spice",
+    "pos": "noun"
+   },
+   {
+    "en": "spinach",
+    "pos": "noun"
+   },
+   {
+    "en": "strawberry",
+    "pos": "noun"
+   },
+   {
+    "en": "taste",
+    "pos": "noun"
+   },
+   {
+    "en": "tuna",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "daily_b1",
+  "level": "B1",
+  "title": "Kúndelik turmıs · B1",
+  "titleEn": "Daily life · B1",
+  "titleUz": "Kundalik hayot · B1",
+  "emoji": "☀️",
+  "order": 32,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "album",
+    "pos": "noun"
+   },
+   {
+    "en": "anniversary",
+    "pos": "noun"
+   },
+   {
+    "en": "birth",
+    "pos": "noun"
+   },
+   {
+    "en": "business",
+    "pos": "noun"
+   },
+   {
+    "en": "career",
+    "pos": "noun"
+   },
+   {
+    "en": "celebration",
+    "pos": "noun"
+   },
+   {
+    "en": "ceremony",
+    "pos": "noun"
+   },
+   {
+    "en": "dirt",
+    "pos": "noun"
+   },
+   {
+    "en": "economy",
+    "pos": "noun"
+   },
+   {
+    "en": "engineering",
+    "pos": "noun"
+   },
+   {
+    "en": "funeral",
+    "pos": "noun"
+   },
+   {
+    "en": "home",
+    "pos": "noun"
+   },
+   {
+    "en": "household",
+    "pos": "noun"
+   },
+   {
+    "en": "housework",
+    "pos": "noun"
+   },
+   {
+    "en": "income",
+    "pos": "noun"
+   },
+   {
+    "en": "ironing",
+    "pos": "noun"
+   },
+   {
+    "en": "machine",
+    "pos": "noun"
+   },
+   {
+    "en": "nightlife",
+    "pos": "noun"
+   },
+   {
+    "en": "schedule",
+    "pos": "noun"
+   },
+   {
+    "en": "shop",
+    "pos": "noun"
+   },
+   {
+    "en": "unemployment",
+    "pos": "noun"
+   },
+   {
+    "en": "wash",
+    "pos": "noun"
+   },
+   {
+    "en": "wedding",
+    "pos": "noun"
+   },
+   {
+    "en": "work",
+    "pos": "noun"
+   },
+   {
+    "en": "workplace",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "weather_b1",
+  "level": "B1",
+  "title": "Hawa rayı · B1",
+  "titleEn": "Weather · B1",
+  "titleUz": "Ob-havo · B1",
+  "emoji": "🌦️",
+  "order": 33,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "breeze",
+    "pos": "noun"
+   },
+   {
+    "en": "climate",
+    "pos": "noun"
+   },
+   {
+    "en": "cloud",
+    "pos": "noun"
+   },
+   {
+    "en": "cold",
+    "pos": "noun"
+   },
+   {
+    "en": "earthquake",
+    "pos": "noun"
+   },
+   {
+    "en": "flood",
+    "pos": "noun"
+   },
+   {
+    "en": "fog",
+    "pos": "noun"
+   },
+   {
+    "en": "frost",
+    "pos": "noun"
+   },
+   {
+    "en": "rain",
+    "pos": "noun"
+   },
+   {
+    "en": "rainfall",
+    "pos": "noun"
+   },
+   {
+    "en": "snow",
+    "pos": "noun"
+   },
+   {
+    "en": "snowstorm",
+    "pos": "noun"
+   },
+   {
+    "en": "storm",
+    "pos": "noun"
+   },
+   {
+    "en": "sun",
+    "pos": "noun"
+   },
+   {
+    "en": "sunrise",
+    "pos": "noun"
+   },
+   {
+    "en": "sunset",
+    "pos": "noun"
+   },
+   {
+    "en": "sunshine",
+    "pos": "noun"
+   },
+   {
+    "en": "temperature",
+    "pos": "noun"
+   },
+   {
+    "en": "thunder",
+    "pos": "noun"
+   },
+   {
+    "en": "thunderstorm",
+    "pos": "noun"
+   },
+   {
+    "en": "tornado",
+    "pos": "noun"
+   },
+   {
+    "en": "warmth",
+    "pos": "noun"
+   },
+   {
+    "en": "weather",
+    "pos": "noun"
+   },
+   {
+    "en": "weather forecast",
+    "pos": "noun"
+   },
+   {
+    "en": "wind",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "key": "services_b1",
+  "level": "B1",
+  "title": "Xızmetler · B1",
+  "titleEn": "Services · B1",
+  "titleUz": "Xizmatlar · B1",
+  "emoji": "🏦",
+  "order": 34,
+  "source": {
+   "list": "CEFR-J Wordlist 1.6 (Tono, TUFS)",
+   "scheme": "Threshold Level (van Ek & Trim)",
+   "cefr": "B1"
+  },
+  "words": [
+   {
+    "en": "cashpoint",
+    "pos": "noun"
+   },
+   {
+    "en": "check-in counter",
+    "pos": "noun"
+   },
+   {
+    "en": "check-in desk",
+    "pos": "noun"
+   },
+   {
+    "en": "checkout",
+    "pos": "noun"
+   },
+   {
+    "en": "delivery",
+    "pos": "noun"
+   },
+   {
+    "en": "department",
+    "pos": "noun"
+   },
+   {
+    "en": "electricity",
+    "pos": "noun"
+   },
+   {
+    "en": "fire station",
+    "pos": "noun"
+   },
+   {
+    "en": "identity card",
+    "pos": "noun"
+   },
+   {
+    "en": "insurance",
+    "pos": "noun"
+   },
+   {
+    "en": "mailbox",
+    "pos": "noun"
+   },
+   {
+    "en": "management",
+    "pos": "noun"
+   },
+   {
+    "en": "security",
+    "pos": "noun"
+   },
+   {
+    "en": "service",
+    "pos": "noun"
+   },
+   {
+    "en": "telecommunications",
+    "pos": "noun"
+   },
+   {
+    "en": "telegram",
+    "pos": "noun"
+   },
+   {
+    "en": "travel agent",
+    "pos": "noun"
+   }
+  ]
+ }
+]

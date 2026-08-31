@@ -53,6 +53,11 @@ export interface CefrRow {
   headword: string;
   pos: string;
   cefr: string;
+  /** The Threshold Level category, or '' — the wordlist's primary scheme. */
+  threshold: string;
+  /** Threshold, falling back to the unrelated CoreInventory scheme. Use this
+   * only to decide whether a word needs classifying at all; anything that
+   * builds units off a single taxonomy must read `threshold`. */
   topic: string;
 }
 
@@ -89,6 +94,7 @@ export function readCefrRows(csvPath: string): CefrRow[] {
       headword: (f[iHead] ?? '').split('/')[0].trim(),
       pos: (f[iPos] ?? '').trim(),
       cefr: (f[iCefr] ?? '').trim(),
+      threshold: (f[iThr] ?? '').trim(),
       topic: ((f[iThr] ?? '').trim() || (f[iCore] ?? '').trim()),
     };
   }).filter((r) => r.headword);
