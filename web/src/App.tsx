@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { RequireAuth } from './components/RequireAuth';
-import { RequireAdministrator } from './components/RequireAdministrator';
-import { RequireTeacher } from './components/RequireTeacher';
+import { RequireRole } from './components/RequireRole';
+import { LEARNER } from './lib/navItems';
 import { RouteLoader } from './components/RouteLoader';
 import { UpdateToast } from './components/UpdateToast';
 import { useAppStore } from './store/useAppStore';
@@ -58,19 +58,40 @@ function App() {
           <Route path="learn" element={<LearnScreen />} />
           <Route path="learn/session" element={<LearnSessionScreen />} />
           <Route path="lessons" element={<Navigate to="/app/learn" replace />} />
-          <Route path="new-topic" element={<NewTopicScreen />} />
-          <Route path="new-topic/:unit" element={<TopicSessionScreen />} />
+          <Route
+            path="new-topic"
+            element={
+              <RequireRole roles={LEARNER}>
+                <NewTopicScreen />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="new-topic/:unit"
+            element={
+              <RequireRole roles={LEARNER}>
+                <TopicSessionScreen />
+              </RequireRole>
+            }
+          />
           <Route path="battle" element={<GamesHubScreen />} />
           <Route path="battle/live" element={<BattleScreen />} />
           <Route path="battle/:type" element={<GameSessionScreen />} />
-          <Route path="skill/:skill" element={<SkillScreen />} />
+          <Route
+            path="skill/:skill"
+            element={
+              <RequireRole roles={LEARNER}>
+                <SkillScreen />
+              </RequireRole>
+            }
+          />
           <Route path="leaders" element={<LeadersScreen />} />
           <Route
             path="teacher"
             element={
-              <RequireTeacher>
+              <RequireRole roles={['teacher']}>
                 <TeacherScreen />
-              </RequireTeacher>
+              </RequireRole>
             }
           />
           {/* Each section of the administration panel is its own route so it
@@ -80,9 +101,9 @@ function App() {
           <Route
             path="school"
             element={
-              <RequireAdministrator>
+              <RequireRole roles={['administrator']}>
                 <SchoolScreen />
-              </RequireAdministrator>
+              </RequireRole>
             }
           >
             <Route index element={<StatsSection />} />
@@ -92,7 +113,14 @@ function App() {
             <Route path="settings" element={<SettingsSection />} />
           </Route>
           <Route path="profile" element={<ProfileScreen />} />
-          <Route path="settings" element={<SettingsScreen />} />
+          <Route
+            path="settings"
+            element={
+              <RequireRole roles={LEARNER}>
+                <SettingsScreen />
+              </RequireRole>
+            }
+          />
         </Route>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="*" element={<Navigate to="/" replace />} />

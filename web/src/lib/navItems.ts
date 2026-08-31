@@ -6,8 +6,12 @@ const EVERYONE: readonly Role[] = ['student', 'teacher', 'administrator'];
 
 /** Learning surfaces. A teacher administers other people's learning and does
  * not do the exercises themselves, and a school administrator manages people
- * rather than learning at all — neither has a use for these. */
-const LEARNER: readonly Role[] = ['student'];
+ * rather than learning at all — neither has a use for these.
+ *
+ * Exported because the router guards the same screens this hides: one rule,
+ * one definition, so the sidebar and the URL can never disagree about who a
+ * screen is for. */
+export const LEARNER: readonly Role[] = ['student'];
 
 export interface NavItem {
   to: string;
