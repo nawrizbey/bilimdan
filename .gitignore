@@ -16,3 +16,9 @@ docs/pitch/
 .env
 .env.local
 server/.env
+
+# Local working folders and the status note — not part of the product.
+HOLAT.md
+ariza/
+video/
+words-for-images/
