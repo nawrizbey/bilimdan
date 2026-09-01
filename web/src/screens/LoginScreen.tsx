@@ -13,7 +13,12 @@ export function LoginScreen() {
   const login = useAppStore((s) => s.login);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
+  // Off by default. The common case for this product is a shared school
+  // computer used by five or six children in a row: a session that outlives
+  // the browser hands the next child the previous one's account, and a
+  // ten-year-old will not think to untick a box to prevent that. Someone on
+  // their own phone ticks it once.
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [showForgotMessage, setShowForgotMessage] = useState(false);

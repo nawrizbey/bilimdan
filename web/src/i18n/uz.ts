@@ -492,7 +492,7 @@ export const uz: DeepStringRecord<typeof kaa> = {
     subtitle: 'Davom etish uchun akkauntingizga kiring',
     username: 'Foydalanuvchi nomi',
     password: 'Parol',
-    rememberMe: 'Eslab qolish',
+    rememberMe: 'Shu kompyuterda eslab qolish',
     forgotPassword: 'Parolni unutdingizmi?',
     forgotPasswordMessage:
       "Hozircha bu imkoniyat yo'q. Parolni tiklash uchun o'qituvchingizga yoki maktab rahbariyatiga murojaat qiling.",

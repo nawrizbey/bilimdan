@@ -482,7 +482,7 @@ export const en: DeepStringRecord<typeof kaa> = {
     subtitle: 'Log in to your account to continue',
     username: 'Username',
     password: 'Password',
-    rememberMe: 'Remember me',
+    rememberMe: 'Stay signed in on this computer',
     forgotPassword: 'Forgot your password?',
     forgotPasswordMessage:
       "This feature isn't available yet. To reset your password, please contact your teacher or school administration.",

@@ -488,7 +488,7 @@ export const kaa = {
     subtitle: 'Dawam etiw ushın akkauntıńızǵa kiriń',
     username: 'Paydalanıwshı atı',
     password: 'Parol',
-    rememberMe: 'Este saqlaw',
+    rememberMe: 'Bul kompyuterde este saqlaw',
     forgotPassword: 'Paroldı umıttıńızba?',
     forgotPasswordMessage:
       "Házirshe bul múmkinshilik joq. Paroldı qayta tiklew ushın oqıtıwshıńızǵa yaki mektep basshılıǵına jolıǵıń.",
