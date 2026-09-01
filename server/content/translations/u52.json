@@ -1,0 +1,431 @@
+{
+ "unitId": 52,
+ "titleEn": "Shopping · A2",
+ "words": [
+  {
+   "en": "bargain",
+   "ipa": "/ˈbɑːrɡɪn/",
+   "kaa": "arzan alıw",
+   "uz": "arzon xarid",
+   "example": "These shoes were a real bargain.",
+   "emoji": "🏷️",
+   "_low": true
+  },
+  {
+   "en": "basket",
+   "ipa": "/ˈbɑːskɪt/",
+   "kaa": "sebet",
+   "uz": "savat",
+   "example": "Put the fruit in the basket.",
+   "emoji": "🧺"
+  },
+  {
+   "en": "belt",
+   "ipa": "/belt/",
+   "kaa": "belbew",
+   "uz": "kamar",
+   "example": "His belt is made of leather.",
+   "emoji": "👖"
+  },
+  {
+   "en": "bill",
+   "ipa": "/bɪl/",
+   "kaa": "esap",
+   "uz": "hisob",
+   "example": "Can we have the bill, please?",
+   "emoji": "🧾"
+  },
+  {
+   "en": "blanket",
+   "ipa": "/ˈblæŋkɪt/",
+   "kaa": "kórpe",
+   "uz": "ko'rpa",
+   "example": "Take another blanket, it is cold.",
+   "emoji": "🛏️"
+  },
+  {
+   "en": "bookcase",
+   "ipa": "/ˈbʊkkeɪs/",
+   "kaa": "kitap shkafı",
+   "uz": "kitob javoni",
+   "example": "The bookcase is full of books.",
+   "emoji": "📚"
+  },
+  {
+   "en": "bookshop",
+   "ipa": "/ˈbʊkʃɒp/",
+   "kaa": "kitap dúkanı",
+   "uz": "kitob do'koni",
+   "example": "There is a bookshop near the school.",
+   "emoji": "📖"
+  },
+  {
+   "en": "bra",
+   "ipa": "/brɑː/",
+   "kaa": "byustgalter",
+   "uz": "byustgalter",
+   "example": "The shop sells bras and socks.",
+   "emoji": "👚"
+  },
+  {
+   "en": "brand",
+   "ipa": "/brænd/",
+   "kaa": "brend",
+   "uz": "brend",
+   "example": "What brand are your shoes?",
+   "emoji": "®️"
+  },
+  {
+   "en": "can",
+   "ipa": "/kæn/",
+   "kaa": "banka",
+   "uz": "banka",
+   "example": "He opened a can of juice.",
+   "emoji": "🥫"
+  },
+  {
+   "en": "carrot",
+   "ipa": "/ˈkærət/",
+   "kaa": "sábiz",
+   "uz": "sabzi",
+   "example": "Rabbits like carrots.",
+   "emoji": "🥕"
+  },
+  {
+   "en": "coin",
+   "ipa": "/kɔɪn/",
+   "kaa": "teńge",
+   "uz": "tanga",
+   "example": "He found an old coin in the garden.",
+   "emoji": "🪙"
+  },
+  {
+   "en": "comb",
+   "ipa": "/koʊm/",
+   "kaa": "taraq",
+   "uz": "taroq",
+   "example": "Where is my comb?",
+   "emoji": "💇"
+  },
+  {
+   "en": "department store",
+   "ipa": "/dɪˈpɑːrtmənt stɔːr/",
+   "kaa": "universal dúkan",
+   "uz": "universal do'kon",
+   "example": "We bought a coat at the department store.",
+   "emoji": "🏬"
+  },
+  {
+   "en": "diamond",
+   "ipa": "/ˈdaɪəmənd/",
+   "kaa": "almaz",
+   "uz": "olmos",
+   "example": "The ring has a small diamond.",
+   "emoji": "💎"
+  },
+  {
+   "en": "diary",
+   "ipa": "/ˈdaɪəri/",
+   "kaa": "kúndelik",
+   "uz": "kundalik",
+   "example": "She writes in her diary every night.",
+   "emoji": "📔"
+  },
+  {
+   "en": "drug",
+   "ipa": "/drʌɡ/",
+   "kaa": "dári",
+   "uz": "dori",
+   "example": "This drug helps with pain.",
+   "emoji": "💊"
+  },
+  {
+   "en": "drugstore",
+   "ipa": "/ˈdrʌɡstɔːr/",
+   "kaa": "dárixana",
+   "uz": "dorixona",
+   "example": "Buy the medicine at the drugstore.",
+   "emoji": "🏪"
+  },
+  {
+   "en": "earring",
+   "ipa": "/ˈɪrɪŋ/",
+   "kaa": "sırǵa",
+   "uz": "sirg'a",
+   "example": "She lost one earring.",
+   "emoji": "💍"
+  },
+  {
+   "en": "fashion",
+   "ipa": "/ˈfæʃn/",
+   "kaa": "moda",
+   "uz": "moda",
+   "example": "My sister is interested in fashion.",
+   "emoji": "👗"
+  },
+  {
+   "en": "fork",
+   "ipa": "/fɔːrk/",
+   "kaa": "vilka",
+   "uz": "vilka",
+   "example": "Eat with a fork, not your hands.",
+   "emoji": "🍴"
+  },
+  {
+   "en": "glove",
+   "ipa": "/ɡlʌv/",
+   "kaa": "qolǵap",
+   "uz": "qo'lqop",
+   "example": "Wear gloves, it is very cold.",
+   "emoji": "🧤"
+  },
+  {
+   "en": "handbag",
+   "ipa": "/ˈhændbæɡ/",
+   "kaa": "qol sómke",
+   "uz": "qo'l sumka",
+   "example": "Her handbag is on the chair.",
+   "emoji": "👜"
+  },
+  {
+   "en": "mall",
+   "ipa": "/mɔːl/",
+   "kaa": "sawda orayı",
+   "uz": "savdo markazi",
+   "example": "We met at the shopping mall.",
+   "emoji": "🏬"
+  },
+  {
+   "en": "market",
+   "ipa": "/ˈmɑːrkɪt/",
+   "kaa": "bazar",
+   "uz": "bozor",
+   "example": "The market is open on Sunday.",
+   "emoji": "🛒"
+  },
+  {
+   "en": "mirror",
+   "ipa": "/ˈmɪrər/",
+   "kaa": "ayna",
+   "uz": "oyna",
+   "example": "Look at yourself in the mirror.",
+   "emoji": "🪞"
+  },
+  {
+   "en": "mug",
+   "ipa": "/mʌɡ/",
+   "kaa": "kruzhka",
+   "uz": "kruzhka",
+   "example": "I drink tea from a big mug.",
+   "emoji": "☕"
+  },
+  {
+   "en": "pack",
+   "ipa": "/pæk/",
+   "kaa": "orama",
+   "uz": "o'ram",
+   "example": "Buy a pack of biscuits.",
+   "emoji": "📦"
+  },
+  {
+   "en": "pan",
+   "ipa": "/pæn/",
+   "kaa": "taba",
+   "uz": "tova",
+   "example": "Fry the eggs in this pan.",
+   "emoji": "🍳"
+  },
+  {
+   "en": "pence",
+   "ipa": "/pens/",
+   "kaa": "pens",
+   "uz": "pens",
+   "example": "It costs fifty pence.",
+   "emoji": "🪙"
+  },
+  {
+   "en": "perfume",
+   "ipa": "/pərˈfjuːm/",
+   "kaa": "atır",
+   "uz": "atir",
+   "example": "Her perfume smells of flowers.",
+   "emoji": "🌸"
+  },
+  {
+   "en": "raincoat",
+   "ipa": "/ˈreɪnkoʊt/",
+   "kaa": "jańbır plashı",
+   "uz": "yomg'ir plashi",
+   "example": "Take your raincoat, it may rain.",
+   "emoji": "🧥"
+  },
+  {
+   "en": "receipt",
+   "ipa": "/rɪˈsiːt/",
+   "kaa": "chek",
+   "uz": "chek",
+   "example": "Keep the receipt, please.",
+   "emoji": "🧾"
+  },
+  {
+   "en": "ring",
+   "ipa": "/rɪŋ/",
+   "kaa": "júzik",
+   "uz": "uzuk",
+   "example": "She wears a gold ring.",
+   "emoji": "💍"
+  },
+  {
+   "en": "rope",
+   "ipa": "/roʊp/",
+   "kaa": "arqan",
+   "uz": "arqon",
+   "example": "Tie the box with a rope.",
+   "emoji": "🪢"
+  },
+  {
+   "en": "scarf",
+   "ipa": "/skɑːrf/",
+   "kaa": "sharf",
+   "uz": "sharf",
+   "example": "Wear a scarf in winter.",
+   "emoji": "🧣"
+  },
+  {
+   "en": "scissors",
+   "ipa": "/ˈsɪzərz/",
+   "kaa": "qayshı",
+   "uz": "qaychi",
+   "example": "Cut the paper with scissors.",
+   "emoji": "✂️"
+  },
+  {
+   "en": "shampoo",
+   "ipa": "/ʃæmˈpuː/",
+   "kaa": "shampun",
+   "uz": "shampun",
+   "example": "We need a new bottle of shampoo.",
+   "emoji": "🧴"
+  },
+  {
+   "en": "soap",
+   "ipa": "/soʊp/",
+   "kaa": "sabın",
+   "uz": "sovun",
+   "example": "Wash your hands with soap.",
+   "emoji": "🧼"
+  },
+  {
+   "en": "sock",
+   "ipa": "/sɒk/",
+   "kaa": "noski",
+   "uz": "paypoq",
+   "example": "I cannot find my other sock.",
+   "emoji": "🧦"
+  },
+  {
+   "en": "spoon",
+   "ipa": "/spuːn/",
+   "kaa": "qasıq",
+   "uz": "qoshiq",
+   "example": "Eat the soup with a spoon.",
+   "emoji": "🥄"
+  },
+  {
+   "en": "suit",
+   "ipa": "/suːt/",
+   "kaa": "kostyum",
+   "uz": "kostyum",
+   "example": "He wore a dark suit.",
+   "emoji": "🤵"
+  },
+  {
+   "en": "sunglasses",
+   "ipa": "/ˈsʌnɡlɑːsɪz/",
+   "kaa": "kún kózildirigi",
+   "uz": "quyosh ko'zoynagi",
+   "example": "Wear sunglasses on the beach.",
+   "emoji": "🕶️"
+  },
+  {
+   "en": "sweater",
+   "ipa": "/ˈswetər/",
+   "kaa": "svitir",
+   "uz": "svitr",
+   "example": "This sweater is warm.",
+   "emoji": "🧶"
+  },
+  {
+   "en": "swimming costume",
+   "ipa": "/ˈswɪmɪŋ kɒstjuːm/",
+   "kaa": "júziw kiyimi",
+   "uz": "suzish kiyimi",
+   "example": "Bring your swimming costume.",
+   "emoji": "🩱"
+  },
+  {
+   "en": "swimsuit",
+   "ipa": "/ˈswɪmsuːt/",
+   "kaa": "júziw kiyimi",
+   "uz": "suzish kiyimi",
+   "example": "Her swimsuit is blue.",
+   "emoji": "🩱"
+  },
+  {
+   "en": "tape",
+   "ipa": "/teɪp/",
+   "kaa": "lenta",
+   "uz": "lenta",
+   "example": "Fix the box with tape.",
+   "emoji": "📼"
+  },
+  {
+   "en": "tie",
+   "ipa": "/taɪ/",
+   "kaa": "galstuk",
+   "uz": "galstuk",
+   "example": "He wears a tie to work.",
+   "emoji": "👔"
+  },
+  {
+   "en": "tights",
+   "ipa": "/taɪts/",
+   "kaa": "kolgotki",
+   "uz": "kolgotki",
+   "example": "She bought black tights.",
+   "emoji": "🧦"
+  },
+  {
+   "en": "toothbrush",
+   "ipa": "/ˈtuːθbrʌʃ/",
+   "kaa": "tis shótkesi",
+   "uz": "tish cho'tkasi",
+   "example": "Change your toothbrush every month.",
+   "emoji": "🪥"
+  },
+  {
+   "en": "uniform",
+   "ipa": "/ˈjuːnɪfɔːrm/",
+   "kaa": "forma",
+   "uz": "forma",
+   "example": "We wear a school uniform.",
+   "emoji": "👔"
+  },
+  {
+   "en": "wallet",
+   "ipa": "/ˈwɒlɪt/",
+   "kaa": "hámyan",
+   "uz": "hamyon",
+   "example": "My wallet is in my pocket.",
+   "emoji": "👛"
+  },
+  {
+   "en": "wool",
+   "ipa": "/wʊl/",
+   "kaa": "jún",
+   "uz": "jun",
+   "example": "This scarf is made of wool.",
+   "emoji": "🐑"
+  }
+ ]
+}
