@@ -1,0 +1,30 @@
+{
+ "unitId": 71, "titleEn": "Daily life · B1",
+ "words": [
+  {"en":"album","ipa":"/ˈælbəm/","kaa":"albom","uz":"albom","example":"She keeps photos in an album.","emoji":"📔"},
+  {"en":"anniversary","ipa":"/ˌænɪˈvɜːrsəri/","kaa":"jıllıq","uz":"yubiley","example":"Today is their wedding anniversary.","emoji":"🎊"},
+  {"en":"birth","ipa":"/bɜːrθ/","kaa":"tuwılıw","uz":"tug'ilish","example":"Write your date of birth here.","emoji":"👶"},
+  {"en":"business","ipa":"/ˈbɪznəs/","kaa":"biznes","uz":"biznes","example":"His business is growing fast.","emoji":"💼"},
+  {"en":"career","ipa":"/kəˈrɪr/","kaa":"kásip jolı","uz":"kasb yo'li","example":"She began her career as a teacher.","emoji":"📈"},
+  {"en":"celebration","ipa":"/ˌselɪˈbreɪʃn/","kaa":"bayramlaw","uz":"nishonlash","example":"The celebration lasted all evening.","emoji":"🎉"},
+  {"en":"ceremony","ipa":"/ˈserəmoʊni/","kaa":"márasim","uz":"marosim","example":"The opening ceremony starts at ten.","emoji":"🎗️"},
+  {"en":"dirt","ipa":"/dɜːrt/","kaa":"kir","uz":"kir","example":"Wash the dirt off your hands.","emoji":"🧼"},
+  {"en":"economy","ipa":"/ɪˈkɒnəmi/","kaa":"ekonomika","uz":"iqtisodiyot","example":"Cotton is important for the economy.","emoji":"📊"},
+  {"en":"engineering","ipa":"/ˌendʒɪˈnɪrɪŋ/","kaa":"injenerlik","uz":"muhandislik","example":"He studies engineering.","emoji":"⚙️"},
+  {"en":"funeral","ipa":"/ˈfjuːnərəl/","kaa":"jerlew","uz":"dafn marosimi","example":"The whole village came to the funeral.","emoji":"🕊️"},
+  {"en":"home","ipa":"/hoʊm/","kaa":"úy","uz":"uy","example":"I go home at four o'clock.","emoji":"🏠"},
+  {"en":"household","ipa":"/ˈhaʊshoʊld/","kaa":"shańaraq","uz":"xonadon","example":"Every household got a letter.","emoji":"🏡"},
+  {"en":"housework","ipa":"/ˈhaʊswɜːrk/","kaa":"úy jumısı","uz":"uy yumushlari","example":"We share the housework at home.","emoji":"🧹"},
+  {"en":"income","ipa":"/ˈɪnkʌm/","kaa":"kirim","uz":"daromad","example":"Their income comes from farming.","emoji":"💰"},
+  {"en":"ironing","ipa":"/ˈaɪərnɪŋ/","kaa":"dázmallaw","uz":"dazmollash","example":"Ironing shirts takes a long time.","emoji":"🧺"},
+  {"en":"machine","ipa":"/məˈʃiːn/","kaa":"mashina","uz":"mashina","example":"This machine makes bread.","emoji":"⚙️"},
+  {"en":"nightlife","ipa":"/ˈnaɪtlaɪf/","kaa":"túngi turmıs","uz":"tungi hayot","example":"Big cities have busy nightlife.","emoji":"🌃"},
+  {"en":"schedule","ipa":"/ˈskedʒuːl/","kaa":"keste","uz":"jadval","example":"Look at the bus schedule.","emoji":"🗓️"},
+  {"en":"shop","ipa":"/ʃɒp/","kaa":"dúkan","uz":"do'kon","example":"The shop closes at eight.","emoji":"🏪"},
+  {"en":"unemployment","ipa":"/ˌʌnɪmˈplɔɪmənt/","kaa":"jumıssızlıq","uz":"ishsizlik","example":"Unemployment fell last year.","emoji":"📉"},
+  {"en":"wash","ipa":"/wɒʃ/","kaa":"juwıw","uz":"yuvmoq","example":"Wash your hands before eating.","emoji":"🧼"},
+  {"en":"wedding","ipa":"/ˈwedɪŋ/","kaa":"toy","uz":"to'y","example":"Their wedding is next Saturday.","emoji":"💒"},
+  {"en":"work","ipa":"/wɜːrk/","kaa":"jumıs","uz":"ish","example":"My father goes to work at seven.","emoji":"💼"},
+  {"en":"workplace","ipa":"/ˈwɜːrkpleɪs/","kaa":"jumıs orını","uz":"ish joyi","example":"Her workplace is near the station.","emoji":"🏢"}
+ ]
+}

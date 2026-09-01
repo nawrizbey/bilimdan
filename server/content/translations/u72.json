@@ -1,0 +1,30 @@
+{
+ "unitId": 72, "titleEn": "Weather · B1",
+ "words": [
+  {"en":"breeze","ipa":"/briːz/","kaa":"jeńil samal","uz":"yengil shabada","example":"A cool breeze came from the river.","emoji":"🍃"},
+  {"en":"climate","ipa":"/ˈklaɪmət/","kaa":"klimat","uz":"iqlim","example":"Our climate is dry and hot.","emoji":"🌡️"},
+  {"en":"cloud","ipa":"/klaʊd/","kaa":"bult","uz":"bulut","example":"Dark clouds mean rain.","emoji":"☁️"},
+  {"en":"cold","ipa":"/koʊld/","kaa":"suwıq","uz":"sovuq","example":"It is very cold this morning.","emoji":"🥶"},
+  {"en":"earthquake","ipa":"/ˈɜːrθkweɪk/","kaa":"jer silkiniw","uz":"zilzila","example":"The earthquake lasted ten seconds.","emoji":"🌋"},
+  {"en":"flood","ipa":"/flʌd/","kaa":"suw tasqını","uz":"suv toshqini","example":"The flood damaged many houses.","emoji":"🌊"},
+  {"en":"fog","ipa":"/fɒɡ/","kaa":"tuman","uz":"tuman","example":"Drive slowly in the fog.","emoji":"🌫️"},
+  {"en":"frost","ipa":"/frɒst/","kaa":"ayaz","uz":"ayoz","example":"There was frost on the grass.","emoji":"❄️"},
+  {"en":"rain","ipa":"/reɪn/","kaa":"jańbır","uz":"yomg'ir","example":"The rain stopped an hour ago.","emoji":"🌧️"},
+  {"en":"rainfall","ipa":"/ˈreɪnfɔːl/","kaa":"jawın muǵdarı","uz":"yog'ingarchilik","example":"Rainfall is low in our region.","emoji":"☔"},
+  {"en":"snow","ipa":"/snoʊ/","kaa":"qar","uz":"qor","example":"The snow covered the whole village.","emoji":"❄️"},
+  {"en":"snowstorm","ipa":"/ˈsnoʊstɔːrm/","kaa":"boran","uz":"qor bo'roni","example":"Schools closed because of the snowstorm.","emoji":"🌨️"},
+  {"en":"storm","ipa":"/stɔːrm/","kaa":"dawıl","uz":"bo'ron","example":"A storm is coming this evening.","emoji":"⛈️"},
+  {"en":"sun","ipa":"/sʌn/","kaa":"quyash","uz":"quyosh","example":"The sun is very strong at noon.","emoji":"☀️"},
+  {"en":"sunrise","ipa":"/ˈsʌnraɪz/","kaa":"kún shıǵıw","uz":"quyosh chiqishi","example":"We watched the sunrise from the hill.","emoji":"🌅"},
+  {"en":"sunset","ipa":"/ˈsʌnset/","kaa":"kún batıw","uz":"quyosh botishi","example":"The sunset over the sea was beautiful.","emoji":"🌇"},
+  {"en":"sunshine","ipa":"/ˈsʌnʃaɪn/","kaa":"quyash nurı","uz":"quyosh nuri","example":"There is little sunshine in winter.","emoji":"🌞"},
+  {"en":"temperature","ipa":"/ˈtemprətʃər/","kaa":"temperatura","uz":"harorat","example":"The temperature will fall tonight.","emoji":"🌡️"},
+  {"en":"thunder","ipa":"/ˈθʌndər/","kaa":"gúldirmama","uz":"momaqaldiroq","example":"The thunder woke the children.","emoji":"⚡"},
+  {"en":"thunderstorm","ipa":"/ˈθʌndərstɔːrm/","kaa":"nayzaǵaylı jańbır","uz":"momaqaldiroqli yomg'ir","example":"A thunderstorm is expected tonight.","emoji":"⛈️"},
+  {"en":"tornado","ipa":"/tɔːrˈneɪdoʊ/","kaa":"tornado","uz":"tornado","example":"A tornado destroyed the barn.","emoji":"🌪️"},
+  {"en":"warmth","ipa":"/wɔːrmθ/","kaa":"jıllılıq","uz":"issiqlik","example":"We felt the warmth of the fire.","emoji":"🔥"},
+  {"en":"weather","ipa":"/ˈweðər/","kaa":"hawa rayı","uz":"ob-havo","example":"What is the weather like today?","emoji":"🌤️"},
+  {"en":"weather forecast","ipa":"/ˈweðər fɔːrkɑːst/","kaa":"hawa rayı boljawı","uz":"ob-havo prognozi","example":"The weather forecast says rain.","emoji":"📺"},
+  {"en":"wind","ipa":"/wɪnd/","kaa":"samal","uz":"shamol","example":"The wind blew all night.","emoji":"💨"}
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "unitId": 73, "titleEn": "Services · B1",
+ "words": [
+  {"en":"cashpoint","ipa":"/ˈkæʃpɔɪnt/","kaa":"bankomat","uz":"bankomat","example":"There is a cashpoint outside the bank.","emoji":"🏧"},
+  {"en":"check-in counter","ipa":"/ˈtʃek ɪn kaʊntər/","kaa":"dizimnen ótkeriw stoyı","uz":"ro'yxatdan o'tkazish stoli","example":"Go to the check-in counter first.","emoji":"🛄"},
+  {"en":"check-in desk","ipa":"/ˈtʃek ɪn desk/","kaa":"dizimnen ótkeriw stoyı","uz":"ro'yxatdan o'tkazish stoli","example":"The check-in desk closes in ten minutes.","emoji":"🛫"},
+  {"en":"checkout","ipa":"/ˈtʃekaʊt/","kaa":"kassa","uz":"kassa","example":"Pay at the checkout, please.","emoji":"🧾"},
+  {"en":"delivery","ipa":"/dɪˈlɪvəri/","kaa":"jetkerip beriw","uz":"yetkazib berish","example":"Delivery takes two days.","emoji":"📦"},
+  {"en":"department","ipa":"/dɪˈpɑːrtmənt/","kaa":"bólim","uz":"bo'lim","example":"The shoe department is upstairs.","emoji":"🏬"},
+  {"en":"electricity","ipa":"/ɪˌlekˈtrɪsəti/","kaa":"elektr energiyası","uz":"elektr energiyasi","example":"The electricity went off last night.","emoji":"⚡"},
+  {"en":"fire station","ipa":"/ˈfaɪər steɪʃn/","kaa":"órt óshiriw bólimi","uz":"o't o'chirish bo'limi","example":"The fire station is near the market.","emoji":"🚒"},
+  {"en":"identity card","ipa":"/aɪˈdentəti kɑːrd/","kaa":"jeke kuwalıq","uz":"shaxsiy guvohnoma","example":"Bring your identity card to the exam.","emoji":"🪪"},
+  {"en":"insurance","ipa":"/ɪnˈʃʊrəns/","kaa":"qamsızlandırıw","uz":"sug'urta","example":"Car insurance is required by law.","emoji":"📄"},
+  {"en":"mailbox","ipa":"/ˈmeɪlbɒks/","kaa":"pochta yashigi","uz":"pochta qutisi","example":"There are two letters in the mailbox.","emoji":"📬"},
+  {"en":"management","ipa":"/ˈmænɪdʒmənt/","kaa":"basqarıw","uz":"boshqaruv","example":"The management changed the rules.","emoji":"📋"},
+  {"en":"security","ipa":"/sɪˈkjʊrəti/","kaa":"qáwipsizlik","uz":"xavfsizlik","example":"Security checked our bags.","emoji":"🛡️"},
+  {"en":"service","ipa":"/ˈsɜːrvɪs/","kaa":"xızmet","uz":"xizmat","example":"The service in this cafe is slow.","emoji":"🛎️"},
+  {"en":"telecommunications","ipa":"/ˌtelikəmjuːnɪˈkeɪʃnz/","kaa":"telekommunikatsiya","uz":"telekommunikatsiya","example":"He works in telecommunications.","emoji":"📡"},
+  {"en":"telegram","ipa":"/ˈtelɪɡræm/","kaa":"telegramma","uz":"telegramma","example":"People once sent news by telegram.","emoji":"📨"},
+  {"en":"travel agent","ipa":"/ˈtrævl eɪdʒənt/","kaa":"sayaxat agenti","uz":"sayohat agenti","example":"The travel agent found a cheap flight.","emoji":"🧳"}
+ ]
+}
