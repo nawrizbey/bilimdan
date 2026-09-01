@@ -1,0 +1,27 @@
+{
+ "unitId": 59, "titleEn": "Services · A2",
+ "words": [
+  {"en":"account","ipa":"/əˈkaʊnt/","kaa":"esap","uz":"hisob","example":"He opened a bank account.","emoji":"🏦"},
+  {"en":"advertisement","ipa":"/ˌædvərˈtaɪzmənt/","kaa":"reklama","uz":"reklama","example":"I saw the advertisement in a magazine.","emoji":"📢"},
+  {"en":"advertising","ipa":"/ˈædvərtaɪzɪŋ/","kaa":"reklama isi","uz":"reklama","example":"She works in advertising.","emoji":"📣"},
+  {"en":"agent","ipa":"/ˈeɪdʒənt/","kaa":"agent","uz":"agent","example":"The travel agent booked our tickets.","emoji":"🧑‍💼"},
+  {"en":"banking","ipa":"/ˈbæŋkɪŋ/","kaa":"bank isi","uz":"bank ishi","example":"Online banking is fast.","emoji":"💳"},
+  {"en":"barber","ipa":"/ˈbɑːrbər/","kaa":"shashtaraz","uz":"sartarosh","example":"The barber cut my hair short.","emoji":"💈"},
+  {"en":"bonus","ipa":"/ˈboʊnəs/","kaa":"bonus","uz":"bonus","example":"The workers got a bonus.","emoji":"🎁"},
+  {"en":"branch","ipa":"/brɑːntʃ/","kaa":"filial","uz":"filial","example":"The bank has a branch in our town.","emoji":"🏢"},
+  {"en":"budget","ipa":"/ˈbʌdʒɪt/","kaa":"byudjet","uz":"byudjet","example":"Our budget is small this month.","emoji":"📊"},
+  {"en":"cash","ipa":"/kæʃ/","kaa":"naqt aqsha","uz":"naqd pul","example":"Can I pay in cash?","emoji":"💵"},
+  {"en":"cheque","ipa":"/tʃek/","kaa":"chek","uz":"chek","example":"He wrote a cheque for the rent.","emoji":"🧾"},
+  {"en":"credit","ipa":"/ˈkredɪt/","kaa":"kredit","uz":"kredit","example":"They bought the car on credit.","emoji":"💳"},
+  {"en":"customer","ipa":"/ˈkʌstəmər/","kaa":"xarıdar","uz":"xaridor","example":"The customer asked for a receipt.","emoji":"🛍️"},
+  {"en":"gallery","ipa":"/ˈɡæləri/","kaa":"galereya","uz":"galereya","example":"The gallery shows young painters.","emoji":"🖼️"},
+  {"en":"gas","ipa":"/ɡæs/","kaa":"gaz","uz":"gaz","example":"We cook with gas.","emoji":"🔥"},
+  {"en":"ID card","ipa":"/ˌaɪ ˈdiː kɑːrd/","kaa":"jeke kuwalıq","uz":"shaxsiy guvohnoma","example":"Show your ID card at the door.","emoji":"🪪"},
+  {"en":"oil","ipa":"/ɔɪl/","kaa":"may","uz":"moy","example":"Add some oil to the pan.","emoji":"🛢️"},
+  {"en":"police station","ipa":"/pəˈliːs steɪʃn/","kaa":"politsiya bólimi","uz":"politsiya bo'limi","example":"The police station is on this street.","emoji":"🚓"},
+  {"en":"post office","ipa":"/ˈpoʊst ɒfɪs/","kaa":"pochta bólimi","uz":"pochta bo'limi","example":"Buy stamps at the post office.","emoji":"📮"},
+  {"en":"rent","ipa":"/rent/","kaa":"jalǵa alıw","uz":"ijara","example":"They pay rent every month.","emoji":"🏠"},
+  {"en":"sample","ipa":"/ˈsɑːmpl/","kaa":"úlgi","uz":"namuna","example":"She gave us a free sample.","emoji":"🧪"},
+  {"en":"traffic","ipa":"/ˈtræfɪk/","kaa":"jol qatnawı","uz":"harakat","example":"There is heavy traffic in the morning.","emoji":"🚦"}
+ ]
+}

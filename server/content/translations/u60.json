@@ -1,0 +1,25 @@
+{
+ "unitId": 60, "titleEn": "Education · A2",
+ "words": [
+  {"en":"blackboard","ipa":"/ˈblækbɔːrd/","kaa":"taxta","uz":"doska","example":"The teacher wrote on the blackboard.","emoji":"🖍️"},
+  {"en":"campus","ipa":"/ˈkæmpəs/","kaa":"kampus","uz":"kampus","example":"The university campus is very green.","emoji":"🏫"},
+  {"en":"chart","ipa":"/tʃɑːrt/","kaa":"diagramma","uz":"diagramma","example":"Look at the chart on page ten.","emoji":"📊"},
+  {"en":"debate","ipa":"/dɪˈbeɪt/","kaa":"tartıs","uz":"bahs","example":"We had a debate about sport.","emoji":"🗣️"},
+  {"en":"drill","ipa":"/drɪl/","kaa":"jattıǵıw","uz":"mashq","example":"We do a grammar drill every lesson.","emoji":"🔁"},
+  {"en":"education","ipa":"/ˌedʒuˈkeɪʃn/","kaa":"bilimlendiriw","uz":"ta'lim","example":"Education opens many doors.","emoji":"🎓"},
+  {"en":"essay","ipa":"/ˈeseɪ/","kaa":"insha","uz":"insho","example":"Write a short essay about your family.","emoji":"📝"},
+  {"en":"knowledge","ipa":"/ˈnɒlɪdʒ/","kaa":"bilim","uz":"bilim","example":"His knowledge of history is deep.","emoji":"🧠"},
+  {"en":"learner","ipa":"/ˈlɜːrnər/","kaa":"úyreniwshi","uz":"o'rganuvchi","example":"This book is for young learners.","emoji":"🧑‍🎓"},
+  {"en":"novel","ipa":"/ˈnɒvl/","kaa":"roman","uz":"roman","example":"She is reading a long novel.","emoji":"📕"},
+  {"en":"quiz","ipa":"/kwɪz/","kaa":"viktorina","uz":"viktorina","example":"We had a short quiz today.","emoji":"❓"},
+  {"en":"research","ipa":"/rɪˈsɜːrtʃ/","kaa":"izertlew","uz":"tadqiqot","example":"His research is about water.","emoji":"🔬"},
+  {"en":"schoolchild","ipa":"/ˈskuːltʃaɪld/","kaa":"mektep oqıwshısı","uz":"maktab o'quvchisi","example":"Every schoolchild gets a free book.","emoji":"🎒"},
+  {"en":"schoolwork","ipa":"/ˈskuːlwɜːrk/","kaa":"mektep jumısı","uz":"maktab ishi","example":"Finish your schoolwork first.","emoji":"📚"},
+  {"en":"semester","ipa":"/sɪˈmestər/","kaa":"semestr","uz":"semestr","example":"The first semester ends in January.","emoji":"📆"},
+  {"en":"study","ipa":"/ˈstʌdi/","kaa":"oqıw","uz":"o'qimoq","example":"I study English every evening.","emoji":"📖"},
+  {"en":"summary","ipa":"/ˈsʌməri/","kaa":"qısqasha mazmun","uz":"qisqacha mazmun","example":"Write a summary of the story.","emoji":"📄"},
+  {"en":"textbook","ipa":"/ˈtekstbʊk/","kaa":"sabaqlıq","uz":"darslik","example":"Open your textbook on page five.","emoji":"📘"},
+  {"en":"university","ipa":"/ˌjuːnɪˈvɜːrsəti/","kaa":"universitet","uz":"universitet","example":"My sister studies at a university.","emoji":"🎓"},
+  {"en":"writing","ipa":"/ˈraɪtɪŋ/","kaa":"jazıw","uz":"yozish","example":"Writing every day helps a lot.","emoji":"✍️"}
+ ]
+}

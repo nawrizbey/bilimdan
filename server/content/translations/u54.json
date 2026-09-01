@@ -1,0 +1,334 @@
+{
+ "unitId": 54,
+ "titleEn": "Food and drink · A2",
+ "words": [
+  {
+   "en": "beer",
+   "ipa": "/bɪr/",
+   "kaa": "pivo",
+   "uz": "pivo",
+   "example": "Beer is a drink for adults.",
+   "emoji": "🍺"
+  },
+  {
+   "en": "cafeteria",
+   "ipa": "/ˌkæfəˈtɪriə/",
+   "kaa": "asxana",
+   "uz": "oshxona",
+   "example": "We eat lunch in the school cafeteria.",
+   "emoji": "🍽️"
+  },
+  {
+   "en": "cereal",
+   "ipa": "/ˈsɪriəl/",
+   "kaa": "jarma",
+   "uz": "yorma",
+   "example": "I eat cereal with milk.",
+   "emoji": "🥣"
+  },
+  {
+   "en": "champagne",
+   "ipa": "/ʃæmˈpeɪn/",
+   "kaa": "shampan",
+   "uz": "shampan",
+   "example": "They opened champagne at the wedding.",
+   "emoji": "🍾"
+  },
+  {
+   "en": "chili",
+   "ipa": "/ˈtʃɪli/",
+   "kaa": "ashshı burısh",
+   "uz": "achchiq qalampir",
+   "example": "This soup has too much chili.",
+   "emoji": "🌶️"
+  },
+  {
+   "en": "cola",
+   "ipa": "/ˈkoʊlə/",
+   "kaa": "kola",
+   "uz": "kola",
+   "example": "A cold cola, please.",
+   "emoji": "🥤"
+  },
+  {
+   "en": "curry",
+   "ipa": "/ˈkʌri/",
+   "kaa": "karri",
+   "uz": "karri",
+   "example": "Curry is a spicy dish.",
+   "emoji": "🍛"
+  },
+  {
+   "en": "diet",
+   "ipa": "/ˈdaɪət/",
+   "kaa": "diyeta",
+   "uz": "parhez",
+   "example": "A good diet keeps you healthy.",
+   "emoji": "🥗"
+  },
+  {
+   "en": "fast food",
+   "ipa": "/ˌfɑːst ˈfuːd/",
+   "kaa": "tez awqat",
+   "uz": "tez tayyor ovqat",
+   "example": "Too much fast food is unhealthy.",
+   "emoji": "🍟"
+  },
+  {
+   "en": "flour",
+   "ipa": "/ˈflaʊər/",
+   "kaa": "un",
+   "uz": "un",
+   "example": "Bread is made from flour.",
+   "emoji": "🌾"
+  },
+  {
+   "en": "garlic",
+   "ipa": "/ˈɡɑːrlɪk/",
+   "kaa": "sarımsaq",
+   "uz": "sarimsoq",
+   "example": "Add garlic to the soup.",
+   "emoji": "🧄"
+  },
+  {
+   "en": "ham",
+   "ipa": "/hæm/",
+   "kaa": "vetchina",
+   "uz": "vetchina",
+   "example": "He had a ham sandwich.",
+   "emoji": "🥓"
+  },
+  {
+   "en": "honey",
+   "ipa": "/ˈhʌni/",
+   "kaa": "pal",
+   "uz": "asal",
+   "example": "Bees make honey.",
+   "emoji": "🍯"
+  },
+  {
+   "en": "jam",
+   "ipa": "/dʒæm/",
+   "kaa": "muraba",
+   "uz": "murabbo",
+   "example": "I like bread with jam.",
+   "emoji": "🍓"
+  },
+  {
+   "en": "lemon",
+   "ipa": "/ˈlemən/",
+   "kaa": "limon",
+   "uz": "limon",
+   "example": "Put lemon in your tea.",
+   "emoji": "🍋"
+  },
+  {
+   "en": "lemonade",
+   "ipa": "/ˌleməˈneɪd/",
+   "kaa": "limonad",
+   "uz": "limonad",
+   "example": "We made lemonade in summer.",
+   "emoji": "🥤"
+  },
+  {
+   "en": "lunchtime",
+   "ipa": "/ˈlʌntʃtaɪm/",
+   "kaa": "túslik waqtı",
+   "uz": "tushlik vaqti",
+   "example": "See you at lunchtime.",
+   "emoji": "🕐"
+  },
+  {
+   "en": "melon",
+   "ipa": "/ˈmelən/",
+   "kaa": "qawın",
+   "uz": "qovun",
+   "example": "Melon is sweet and juicy.",
+   "emoji": "🍈"
+  },
+  {
+   "en": "menu",
+   "ipa": "/ˈmenjuː/",
+   "kaa": "menyu",
+   "uz": "menyu",
+   "example": "The waiter brought the menu.",
+   "emoji": "📋"
+  },
+  {
+   "en": "mineral water",
+   "ipa": "/ˈmɪnərəl wɔːtər/",
+   "kaa": "mineral suw",
+   "uz": "mineral suv",
+   "example": "A bottle of mineral water, please.",
+   "emoji": "💧"
+  },
+  {
+   "en": "mushroom",
+   "ipa": "/ˈmʌʃruːm/",
+   "kaa": "góbelek",
+   "uz": "qo'ziqorin",
+   "example": "We found mushrooms in the forest.",
+   "emoji": "🍄"
+  },
+  {
+   "en": "omelet",
+   "ipa": "/ˈɒmlət/",
+   "kaa": "omlet",
+   "uz": "omlet",
+   "example": "She made an omelet with cheese.",
+   "emoji": "🍳"
+  },
+  {
+   "en": "onion",
+   "ipa": "/ˈʌnjən/",
+   "kaa": "piyaz",
+   "uz": "piyoz",
+   "example": "Cutting onions makes me cry.",
+   "emoji": "🧅"
+  },
+  {
+   "en": "pasta",
+   "ipa": "/ˈpɑːstə/",
+   "kaa": "makaron",
+   "uz": "makaron",
+   "example": "We had pasta for dinner.",
+   "emoji": "🍝"
+  },
+  {
+   "en": "pea",
+   "ipa": "/piː/",
+   "kaa": "noqat",
+   "uz": "no'xat",
+   "example": "Peas are small and green.",
+   "emoji": "🫛"
+  },
+  {
+   "en": "pear",
+   "ipa": "/per/",
+   "kaa": "almurt",
+   "uz": "nok",
+   "example": "This pear is very sweet.",
+   "emoji": "🍐"
+  },
+  {
+   "en": "pepper",
+   "ipa": "/ˈpepər/",
+   "kaa": "burısh",
+   "uz": "qalampir",
+   "example": "Add salt and pepper.",
+   "emoji": "🫑"
+  },
+  {
+   "en": "plate",
+   "ipa": "/pleɪt/",
+   "kaa": "tarelka",
+   "uz": "tarelka",
+   "example": "Put the bread on a plate.",
+   "emoji": "🍽️"
+  },
+  {
+   "en": "salt",
+   "ipa": "/sɔːlt/",
+   "kaa": "duz",
+   "uz": "tuz",
+   "example": "There is too much salt in the soup.",
+   "emoji": "🧂"
+  },
+  {
+   "en": "sauce",
+   "ipa": "/sɔːs/",
+   "kaa": "sous",
+   "uz": "sous",
+   "example": "The pasta comes with tomato sauce.",
+   "emoji": "🥫"
+  },
+  {
+   "en": "sausage",
+   "ipa": "/ˈsɒsɪdʒ/",
+   "kaa": "kolbasa",
+   "uz": "kolbasa",
+   "example": "He ate bread and sausage.",
+   "emoji": "🌭"
+  },
+  {
+   "en": "seafood",
+   "ipa": "/ˈsiːfuːd/",
+   "kaa": "teńiz azıq-awqatı",
+   "uz": "dengiz mahsulotlari",
+   "example": "Seafood is popular near the coast.",
+   "emoji": "🦐"
+  },
+  {
+   "en": "slice",
+   "ipa": "/slaɪs/",
+   "kaa": "tilim",
+   "uz": "tilim",
+   "example": "Take a slice of bread.",
+   "emoji": "🍞"
+  },
+  {
+   "en": "snack",
+   "ipa": "/snæk/",
+   "kaa": "jeńil awqat",
+   "uz": "yengil taom",
+   "example": "An apple is a healthy snack.",
+   "emoji": "🍎"
+  },
+  {
+   "en": "soda",
+   "ipa": "/ˈsoʊdə/",
+   "kaa": "gazlı suw",
+   "uz": "gazli suv",
+   "example": "He drinks too much soda.",
+   "emoji": "🥤"
+  },
+  {
+   "en": "soft drink",
+   "ipa": "/ˈsɒft drɪŋk/",
+   "kaa": "gazlı ishimlik",
+   "uz": "gazli ichimlik",
+   "example": "Soft drinks have a lot of sugar.",
+   "emoji": "🧃"
+  },
+  {
+   "en": "spaghetti",
+   "ipa": "/spəˈɡeti/",
+   "kaa": "spagetti",
+   "uz": "spagetti",
+   "example": "Spaghetti is easy to cook.",
+   "emoji": "🍝"
+  },
+  {
+   "en": "steak",
+   "ipa": "/steɪk/",
+   "kaa": "steyk",
+   "uz": "steyk",
+   "example": "He ordered a steak and salad.",
+   "emoji": "🥩"
+  },
+  {
+   "en": "supper",
+   "ipa": "/ˈsʌpər/",
+   "kaa": "keshki as",
+   "uz": "kechki ovqat",
+   "example": "We have supper at eight.",
+   "emoji": "🍲"
+  },
+  {
+   "en": "toast",
+   "ipa": "/toʊst/",
+   "kaa": "qawırılǵan nan",
+   "uz": "tost non",
+   "example": "I eat toast for breakfast.",
+   "emoji": "🍞"
+  },
+  {
+   "en": "wine",
+   "ipa": "/waɪn/",
+   "kaa": "sharap",
+   "uz": "sharob",
+   "example": "Wine is made from grapes.",
+   "emoji": "🍷"
+  }
+ ]
+}

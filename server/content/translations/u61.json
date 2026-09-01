@@ -1,0 +1,18 @@
+{
+ "unitId": 61, "titleEn": "Health and body care · A2",
+ "words": [
+  {"en":"accident","ipa":"/ˈæksɪdənt/","kaa":"apat","uz":"baxtsiz hodisa","example":"There was an accident on the road.","emoji":"🚑"},
+  {"en":"ankle","ipa":"/ˈæŋkl/","kaa":"tobıq","uz":"to'piq","example":"She hurt her ankle running.","emoji":"🦶"},
+  {"en":"cheek","ipa":"/tʃiːk/","kaa":"betlik","uz":"yonoq","example":"The child has red cheeks.","emoji":"😊","_low":true},
+  {"en":"chest","ipa":"/tʃest/","kaa":"kókirek","uz":"ko'krak","example":"He felt a pain in his chest.","emoji":"🫁"},
+  {"en":"chin","ipa":"/tʃɪn/","kaa":"iyek","uz":"iyak","example":"He rested his chin on his hand.","emoji":"🧑"},
+  {"en":"lip","ipa":"/lɪp/","kaa":"erin","uz":"lab","example":"Her lips are dry in winter.","emoji":"👄"},
+  {"en":"panic","ipa":"/ˈpænɪk/","kaa":"úrey","uz":"vahima","example":"Do not panic, everything is fine.","emoji":"😱"},
+  {"en":"patient","ipa":"/ˈpeɪʃnt/","kaa":"nawqas","uz":"bemor","example":"The doctor saw ten patients today.","emoji":"🤒"},
+  {"en":"pill","ipa":"/pɪl/","kaa":"tabletka","uz":"tabletka","example":"Take one pill after dinner.","emoji":"💊"},
+  {"en":"stomach","ipa":"/ˈstʌmək/","kaa":"qarın","uz":"oshqozon","example":"My stomach hurts.","emoji":"🫃"},
+  {"en":"stomachache","ipa":"/ˈstʌməkeɪk/","kaa":"qarın awırıw","uz":"qorin og'rig'i","example":"He has a stomachache today.","emoji":"🤢"},
+  {"en":"toe","ipa":"/toʊ/","kaa":"ayaq barmaǵı","uz":"oyoq barmog'i","example":"I hurt my toe on the chair.","emoji":"🦶"},
+  {"en":"toothache","ipa":"/ˈtuːθeɪk/","kaa":"tis awırıw","uz":"tish og'rig'i","example":"A toothache is very painful.","emoji":"🦷"}
+ ]
+}

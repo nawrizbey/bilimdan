@@ -1,0 +1,30 @@
+{
+ "unitId": 57, "titleEn": "Places · A2",
+ "words": [
+  {"en":"apartment","ipa":"/əˈpɑːrtmənt/","kaa":"kvartira","uz":"kvartira","example":"They live in a small apartment.","emoji":"🏢"},
+  {"en":"bush","ipa":"/bʊʃ/","kaa":"buta","uz":"buta","example":"A bird sat on the bush.","emoji":"🌿"},
+  {"en":"capital","ipa":"/ˈkæpɪtl/","kaa":"paytaxt","uz":"poytaxt","example":"Tashkent is the capital of Uzbekistan.","emoji":"🏛️"},
+  {"en":"continent","ipa":"/ˈkɒntɪnənt/","kaa":"materik","uz":"qit'a","example":"Asia is the largest continent.","emoji":"🌏"},
+  {"en":"country","ipa":"/ˈkʌntri/","kaa":"mámleket","uz":"mamlakat","example":"Which country are you from?","emoji":"🗺️"},
+  {"en":"countryside","ipa":"/ˈkʌntrisaɪd/","kaa":"awıl jerleri","uz":"qishloq joylari","example":"The countryside is quiet and green.","emoji":"🌾"},
+  {"en":"custom","ipa":"/ˈkʌstəm/","kaa":"dástúr","uz":"urf-odat","example":"It is our custom to greet guests.","emoji":"🎎"},
+  {"en":"dam","ipa":"/dæm/","kaa":"dambı","uz":"to'g'on","example":"The dam holds back the river.","emoji":"🌊"},
+  {"en":"earth","ipa":"/ɜːrθ/","kaa":"jer","uz":"yer","example":"The Earth goes round the sun.","emoji":"🌍"},
+  {"en":"empire","ipa":"/ˈempaɪər/","kaa":"imperiya","uz":"imperiya","example":"The empire lasted three hundred years.","emoji":"👑"},
+  {"en":"fountain","ipa":"/ˈfaʊntn/","kaa":"fontan","uz":"favvora","example":"Children play near the fountain.","emoji":"⛲"},
+  {"en":"kingdom","ipa":"/ˈkɪŋdəm/","kaa":"patshalıq","uz":"qirollik","example":"The story happens in an old kingdom.","emoji":"🏰"},
+  {"en":"museum","ipa":"/mjuˈziːəm/","kaa":"muzey","uz":"muzey","example":"Our class went to the museum.","emoji":"🏛️"},
+  {"en":"nation","ipa":"/ˈneɪʃn/","kaa":"millet","uz":"millat","example":"The whole nation watched the game.","emoji":"🏳️"},
+  {"en":"path","ipa":"/pɑːθ/","kaa":"soqpaq","uz":"so'qmoq","example":"Follow the path to the river.","emoji":"🛤️"},
+  {"en":"place","ipa":"/pleɪs/","kaa":"orın","uz":"joy","example":"This is a good place to rest.","emoji":"📍"},
+  {"en":"planet","ipa":"/ˈplænɪt/","kaa":"planeta","uz":"sayyora","example":"Mars is a red planet.","emoji":"🪐"},
+  {"en":"road","ipa":"/roʊd/","kaa":"jol","uz":"yo'l","example":"The road to the village is narrow.","emoji":"🛣️"},
+  {"en":"seaside","ipa":"/ˈsiːsaɪd/","kaa":"teńiz jaǵası","uz":"dengiz bo'yi","example":"We spent a week at the seaside.","emoji":"🏖️"},
+  {"en":"society","ipa":"/səˈsaɪəti/","kaa":"jámiyet","uz":"jamiyat","example":"Schools are important for society.","emoji":"👥"},
+  {"en":"stall","ipa":"/stɔːl/","kaa":"dúkansha","uz":"rasta","example":"She sells fruit at a market stall.","emoji":"🏪"},
+  {"en":"studio","ipa":"/ˈstuːdioʊ/","kaa":"studiya","uz":"studiya","example":"The song was recorded in a studio.","emoji":"🎙️"},
+  {"en":"village","ipa":"/ˈvɪlɪdʒ/","kaa":"awıl","uz":"qishloq","example":"My grandparents live in a village.","emoji":"🏘️"},
+  {"en":"zone","ipa":"/zoʊn/","kaa":"zona","uz":"hudud","example":"This is a quiet zone.","emoji":"📌"},
+  {"en":"zoo","ipa":"/zuː/","kaa":"haywanat baǵı","uz":"hayvonot bog'i","example":"We saw lions at the zoo.","emoji":"🦁"}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "unitId": 58, "titleEn": "Language · A2",
+ "words": [
+  {"en":"addition","ipa":"/əˈdɪʃn/","kaa":"qosıw","uz":"qo'shish","example":"Addition is easier than division.","emoji":"➕"},
+  {"en":"adjective","ipa":"/ˈædʒɪktɪv/","kaa":"sın atawısh","uz":"sifat","example":"\"Big\" is an adjective.","emoji":"📘","_low":true},
+  {"en":"alphabet","ipa":"/ˈælfəbet/","kaa":"álipbe","uz":"alifbo","example":"The English alphabet has 26 letters.","emoji":"🔤"},
+  {"en":"batch","ipa":"/bætʃ/","kaa":"topar","uz":"to'plam","example":"She baked a batch of bread.","emoji":"📦"},
+  {"en":"being","ipa":"/ˈbiːɪŋ/","kaa":"janzat","uz":"jonzot","example":"A human being needs water.","emoji":"🧍","_low":true},
+  {"en":"bit","ipa":"/bɪt/","kaa":"bólek","uz":"bo'lak","example":"Give me a bit of bread.","emoji":"🧩"},
+  {"en":"capital letter","ipa":"/ˈkæpɪtl letər/","kaa":"bas hárip","uz":"bosh harf","example":"Names start with a capital letter.","emoji":"🅰️"},
+  {"en":"context","ipa":"/ˈkɒntekst/","kaa":"kontekst","uz":"kontekst","example":"Guess the word from the context.","emoji":"📄"},
+  {"en":"deal","ipa":"/diːl/","kaa":"kelisim","uz":"kelishuv","example":"They made a good deal.","emoji":"🤝"},
+  {"en":"instance","ipa":"/ˈɪnstəns/","kaa":"mısal","uz":"misol","example":"Give me one instance of this rule.","emoji":"💡"},
+  {"en":"language","ipa":"/ˈlæŋɡwɪdʒ/","kaa":"til","uz":"til","example":"English is a world language.","emoji":"🗣️"},
+  {"en":"noun","ipa":"/naʊn/","kaa":"zat atawısh","uz":"ot","example":"\"Book\" is a noun.","emoji":"📘","_low":true},
+  {"en":"pile","ipa":"/paɪl/","kaa":"úyme","uz":"uyum","example":"There is a pile of books on the desk.","emoji":"📚"},
+  {"en":"plenty","ipa":"/ˈplenti/","kaa":"kóp","uz":"ko'p","example":"We have plenty of time.","emoji":"➕"},
+  {"en":"plural","ipa":"/ˈplʊrəl/","kaa":"kóplik","uz":"ko'plik","example":"The plural of \"child\" is \"children\".","emoji":"👥"},
+  {"en":"pronunciation","ipa":"/prəˌnʌnsiˈeɪʃn/","kaa":"aytılıw","uz":"talaffuz","example":"Her pronunciation is very clear.","emoji":"🗣️"},
+  {"en":"proverb","ipa":"/ˈprɒvɜːrb/","kaa":"naqıl","uz":"maqol","example":"We learned an English proverb today.","emoji":"📜"},
+  {"en":"punctuation","ipa":"/ˌpʌŋktʃuˈeɪʃn/","kaa":"tınıs belgileri","uz":"tinish belgilari","example":"Check the punctuation in your sentence.","emoji":"❓"},
+  {"en":"question","ipa":"/ˈkwestʃən/","kaa":"soraw","uz":"savol","example":"Ask me a question.","emoji":"❓"},
+  {"en":"singular","ipa":"/ˈsɪŋɡjələr/","kaa":"birlik","uz":"birlik","example":"\"Child\" is singular.","emoji":"🧍"},
+  {"en":"text","ipa":"/tekst/","kaa":"tekst","uz":"matn","example":"Read the text and answer.","emoji":"📄"},
+  {"en":"text message","ipa":"/ˈtekst mesɪdʒ/","kaa":"SMS xabar","uz":"SMS xabar","example":"She sent me a text message.","emoji":"💬"},
+  {"en":"verb","ipa":"/vɜːrb/","kaa":"feyil","uz":"fe'l","example":"\"Run\" is a verb.","emoji":"🏃","_low":true},
+  {"en":"vocabulary","ipa":"/vəˈkæbjəleri/","kaa":"sózlik qorı","uz":"lug'at boyligi","example":"Reading grows your vocabulary.","emoji":"📖"}
+ ]
+}

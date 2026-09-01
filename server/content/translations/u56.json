@@ -1,0 +1,30 @@
+{
+ "unitId": 56, "titleEn": "Relations with other people · A2",
+ "words": [
+  {"en":"ancestor","ipa":"/ˈænsestər/","kaa":"ata-baba","uz":"ajdod","example":"Our ancestors lived near the river.","emoji":"👴"},
+  {"en":"association","ipa":"/əˌsoʊsiˈeɪʃn/","kaa":"birlespe","uz":"uyushma","example":"He joined a sports association.","emoji":"🤝"},
+  {"en":"attack","ipa":"/əˈtæk/","kaa":"hújim","uz":"hujum","example":"The team made a fast attack.","emoji":"⚔️"},
+  {"en":"court","ipa":"/kɔːrt/","kaa":"sud","uz":"sud","example":"The case went to court.","emoji":"⚖️"},
+  {"en":"crime","ipa":"/kraɪm/","kaa":"jınayat","uz":"jinoyat","example":"Stealing is a crime.","emoji":"🚔"},
+  {"en":"envy","ipa":"/ˈenvi/","kaa":"qızǵanısh","uz":"hasad","example":"Envy is not a good feeling.","emoji":"😒"},
+  {"en":"friendship","ipa":"/ˈfrendʃɪp/","kaa":"dostlıq","uz":"do'stlik","example":"Their friendship lasted many years.","emoji":"🤝"},
+  {"en":"government","ipa":"/ˈɡʌvərnmənt/","kaa":"húkimet","uz":"hukumat","example":"The government built a new school.","emoji":"🏛️"},
+  {"en":"killer","ipa":"/ˈkɪlər/","kaa":"óltiriwshi","uz":"qotil","example":"The police caught the killer.","emoji":"🚨"},
+  {"en":"law","ipa":"/lɔː/","kaa":"nızam","uz":"qonun","example":"Everyone must follow the law.","emoji":"📜"},
+  {"en":"member","ipa":"/ˈmembər/","kaa":"aǵza","uz":"a'zo","example":"She is a member of the club.","emoji":"🧑‍🤝‍🧑"},
+  {"en":"murder","ipa":"/ˈmɜːrdər/","kaa":"óltiriw","uz":"qotillik","example":"The film is about a murder.","emoji":"🔪"},
+  {"en":"pal","ipa":"/pæl/","kaa":"dos","uz":"o'rtoq","example":"He is an old pal of mine.","emoji":"👬"},
+  {"en":"penfriend","ipa":"/ˈpenfrend/","kaa":"xat dosı","uz":"xat do'sti","example":"I have a penfriend in England.","emoji":"✉️"},
+  {"en":"police","ipa":"/pəˈliːs/","kaa":"politsiya","uz":"politsiya","example":"Call the police if you see it.","emoji":"🚓"},
+  {"en":"police officer","ipa":"/pəˈliːs ɒfɪsər/","kaa":"politsiya xızmetkeri","uz":"politsiya xodimi","example":"A police officer helped the child.","emoji":"👮"},
+  {"en":"policeman","ipa":"/pəˈliːsmən/","kaa":"politsiyashı","uz":"militsioner","example":"The policeman stopped the car.","emoji":"👮‍♂️"},
+  {"en":"policewoman","ipa":"/pəˈliːswʊmən/","kaa":"hayal politsiyashı","uz":"ayol politsiyachi","example":"A policewoman gave us directions.","emoji":"👮‍♀️"},
+  {"en":"queen","ipa":"/kwiːn/","kaa":"xanım patsha","uz":"qirolicha","example":"The queen visited the city.","emoji":"👸","_low":true},
+  {"en":"robbery","ipa":"/ˈrɒbəri/","kaa":"urlıq","uz":"o'g'irlik","example":"There was a robbery at the bank.","emoji":"💰"},
+  {"en":"slave","ipa":"/sleɪv/","kaa":"qul","uz":"qul","example":"Long ago slaves had no rights.","emoji":"⛓️"},
+  {"en":"soldier","ipa":"/ˈsoʊldʒər/","kaa":"áskeri","uz":"askar","example":"His brother is a soldier.","emoji":"🪖"},
+  {"en":"stamp","ipa":"/stæmp/","kaa":"marka","uz":"marka","example":"Put a stamp on the letter.","emoji":"📮"},
+  {"en":"superstar","ipa":"/ˈsuːpərstɑːr/","kaa":"juldız","uz":"yulduz","example":"He became a football superstar.","emoji":"🌟"},
+  {"en":"thief","ipa":"/θiːf/","kaa":"urı","uz":"o'g'ri","example":"The thief took her bag.","emoji":"🥷"}
+ ]
+}
