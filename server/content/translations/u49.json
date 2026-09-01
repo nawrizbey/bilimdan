@@ -1,0 +1,127 @@
+{
+ "unitId": 49,
+ "titleEn": "Relations with other people · A1",
+ "words": [
+  {
+   "en": "classmate",
+   "ipa": "/ˈklɑːsmeɪt/",
+   "kaa": "klasslası",
+   "uz": "sinfdosh",
+   "example": "My classmate helped me with maths.",
+   "emoji": "👫",
+   "_low": true
+  },
+  {
+   "en": "club",
+   "ipa": "/klʌb/",
+   "kaa": "klub",
+   "uz": "to'garak",
+   "example": "I go to the chess club on Friday.",
+   "emoji": "♟️"
+  },
+  {
+   "en": "fight",
+   "ipa": "/faɪt/",
+   "kaa": "urısıw",
+   "uz": "janjal",
+   "example": "Do not fight with your brother.",
+   "emoji": "🥊"
+  },
+  {
+   "en": "friend",
+   "ipa": "/frend/",
+   "kaa": "dos",
+   "uz": "do'st",
+   "example": "She is my best friend.",
+   "emoji": "🤝"
+  },
+  {
+   "en": "group",
+   "ipa": "/ɡruːp/",
+   "kaa": "topar",
+   "uz": "guruh",
+   "example": "Work in a group of four.",
+   "emoji": "👥"
+  },
+  {
+   "en": "guest",
+   "ipa": "/ɡest/",
+   "kaa": "mıyman",
+   "uz": "mehmon",
+   "example": "We have guests this evening.",
+   "emoji": "🧑‍🤝‍🧑"
+  },
+  {
+   "en": "interview",
+   "ipa": "/ˈɪntərvjuː/",
+   "kaa": "sáwbet",
+   "uz": "suhbat",
+   "example": "He has a job interview tomorrow.",
+   "emoji": "🎙️"
+  },
+  {
+   "en": "king",
+   "ipa": "/kɪŋ/",
+   "kaa": "patsha",
+   "uz": "qirol",
+   "example": "The king lived in a big palace.",
+   "emoji": "👑"
+  },
+  {
+   "en": "leader",
+   "ipa": "/ˈliːdər/",
+   "kaa": "basshı",
+   "uz": "rahbar",
+   "example": "She is the leader of our team.",
+   "emoji": "🧭"
+  },
+  {
+   "en": "meeting",
+   "ipa": "/ˈmiːtɪŋ/",
+   "kaa": "jıynalıs",
+   "uz": "yig'ilish",
+   "example": "The meeting starts at two.",
+   "emoji": "📅"
+  },
+  {
+   "en": "neighbor",
+   "ipa": "/ˈneɪbər/",
+   "kaa": "qońsı",
+   "uz": "qo'shni",
+   "example": "Our neighbor has a big dog.",
+   "emoji": "🏘️"
+  },
+  {
+   "en": "prince",
+   "ipa": "/prɪns/",
+   "kaa": "shaqzada",
+   "uz": "shahzoda",
+   "example": "The prince is the king's son.",
+   "emoji": "🤴"
+  },
+  {
+   "en": "princess",
+   "ipa": "/ˌprɪnˈses/",
+   "kaa": "malika",
+   "uz": "malika",
+   "example": "The princess lives in the palace.",
+   "emoji": "👸"
+  },
+  {
+   "en": "problem",
+   "ipa": "/ˈprɒbləm/",
+   "kaa": "másele",
+   "uz": "muammo",
+   "example": "We solved the problem together.",
+   "emoji": "❓"
+  },
+  {
+   "en": "war",
+   "ipa": "/wɔːr/",
+   "kaa": "urıs",
+   "uz": "urush",
+   "example": "The book is about a long war.",
+   "emoji": "⚔️"
+  }
+ ]
+}

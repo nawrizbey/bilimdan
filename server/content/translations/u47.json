@@ -1,0 +1,24 @@
+{
+ "unitId": 47, "titleEn": "Education · A1",
+ "words": [
+  {"en":"class","ipa":"/klɑːs/","kaa":"klass","uz":"sinf","example":"Our class has twenty students.","emoji":"👩‍🏫"},
+  {"en":"classroom","ipa":"/ˈklɑːsruːm/","kaa":"klass bólmesi","uz":"sinfxona","example":"The classroom is clean and bright.","emoji":"🏫"},
+  {"en":"college","ipa":"/ˈkɒlɪdʒ/","kaa":"kollej","uz":"kollej","example":"My sister studies at a college.","emoji":"🎓"},
+  {"en":"course","ipa":"/kɔːrs/","kaa":"kurs","uz":"kurs","example":"He is taking an English course.","emoji":"📘"},
+  {"en":"dictionary","ipa":"/ˈdɪkʃəneri/","kaa":"sózlik","uz":"lug'at","example":"Look up the word in a dictionary.","emoji":"📖"},
+  {"en":"grade","ipa":"/ɡreɪd/","kaa":"klass","uz":"sinf","example":"I am in the fifth grade.","emoji":"🔢"},
+  {"en":"grammar","ipa":"/ˈɡræmər/","kaa":"grammatika","uz":"grammatika","example":"English grammar is not so hard.","emoji":"📐"},
+  {"en":"history","ipa":"/ˈhɪstri/","kaa":"tariyx","uz":"tarix","example":"History is my favourite subject.","emoji":"🏺"},
+  {"en":"homework","ipa":"/ˈhoʊmwɜːrk/","kaa":"úy jumısı","uz":"uy vazifasi","example":"Do your homework before dinner.","emoji":"📝"},
+  {"en":"lesson","ipa":"/ˈlesn/","kaa":"sabaq","uz":"dars","example":"The lesson starts at nine.","emoji":"📚"},
+  {"en":"math","ipa":"/mæθ/","kaa":"matematika","uz":"matematika","example":"We have math on Monday.","emoji":"➗"},
+  {"en":"paragraph","ipa":"/ˈpærəɡrɑːf/","kaa":"abzats","uz":"xatboshi","example":"Read the first paragraph again.","emoji":"📄"},
+  {"en":"poem","ipa":"/ˈpoʊəm/","kaa":"qosıq","uz":"she'r","example":"She learned a short poem by heart.","emoji":"🖋️"},
+  {"en":"science","ipa":"/ˈsaɪəns/","kaa":"ilim","uz":"fan","example":"Science helps us understand the world.","emoji":"🔬"},
+  {"en":"sentence","ipa":"/ˈsentəns/","kaa":"gáp","uz":"gap","example":"Write one sentence about your family.","emoji":"✍️"},
+  {"en":"student","ipa":"/ˈstuːdnt/","kaa":"oqıwshı","uz":"o'quvchi","example":"Every student needs a notebook.","emoji":"🧑‍🎓"},
+  {"en":"subject","ipa":"/ˈsʌbdʒɪkt/","kaa":"pán","uz":"fan","example":"What is your favourite subject?","emoji":"📚"},
+  {"en":"teacher","ipa":"/ˈtiːtʃər/","kaa":"muǵallim","uz":"o'qituvchi","example":"Our teacher speaks English well.","emoji":"👨‍🏫"},
+  {"en":"test","ipa":"/test/","kaa":"sınaq","uz":"test","example":"We have a test on Friday.","emoji":"📋"}
+ ]
+}

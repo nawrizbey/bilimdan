@@ -1,0 +1,29 @@
+{
+ "unitId": 45, "titleEn": "Health and body care · A1",
+ "words": [
+  {"en":"arm","ipa":"/ɑːrm/","kaa":"qol","uz":"qo'l","example":"He broke his arm last year.","emoji":"💪"},
+  {"en":"back","ipa":"/bæk/","kaa":"arqa","uz":"orqa","example":"My back hurts after work.","emoji":"🧍"},
+  {"en":"body","ipa":"/ˈbɒdi/","kaa":"dene","uz":"tana","example":"Sport is good for your body.","emoji":"🧍"},
+  {"en":"brain","ipa":"/breɪn/","kaa":"mıy","uz":"miya","example":"Sleep is important for your brain.","emoji":"🧠"},
+  {"en":"care","ipa":"/ker/","kaa":"ǵamxorlıq","uz":"g'amxo'rlik","example":"The nurse takes care of the children.","emoji":"🤲"},
+  {"en":"ear","ipa":"/ɪr/","kaa":"qulaq","uz":"quloq","example":"We hear with our ears.","emoji":"👂"},
+  {"en":"eye","ipa":"/aɪ/","kaa":"kóz","uz":"ko'z","example":"Her eyes are dark brown.","emoji":"👁️"},
+  {"en":"face","ipa":"/feɪs/","kaa":"bet","uz":"yuz","example":"Wash your face in the morning.","emoji":"😊"},
+  {"en":"fever","ipa":"/ˈfiːvər/","kaa":"qızıw","uz":"isitma","example":"The child has a high fever.","emoji":"🤒"},
+  {"en":"hair","ipa":"/her/","kaa":"shash","uz":"soch","example":"She has long black hair.","emoji":"💇"},
+  {"en":"hand","ipa":"/hænd/","kaa":"qol","uz":"qo'l","example":"Wash your hands before dinner.","emoji":"✋"},
+  {"en":"head","ipa":"/hed/","kaa":"bas","uz":"bosh","example":"Put the hat on your head.","emoji":"🧑"},
+  {"en":"headache","ipa":"/ˈhedeɪk/","kaa":"bas awırıw","uz":"bosh og'rig'i","example":"I have a headache today.","emoji":"🤕"},
+  {"en":"health","ipa":"/helθ/","kaa":"densawlıq","uz":"salomatlik","example":"Good food is important for health.","emoji":"❤️"},
+  {"en":"heart","ipa":"/hɑːrt/","kaa":"júrek","uz":"yurak","example":"Running is good for the heart.","emoji":"❤️"},
+  {"en":"hospital","ipa":"/ˈhɒspɪtl/","kaa":"emlewxana","uz":"kasalxona","example":"My aunt works in a hospital.","emoji":"🏥"},
+  {"en":"knee","ipa":"/niː/","kaa":"tize","uz":"tizza","example":"He hurt his knee playing football.","emoji":"🦵"},
+  {"en":"leg","ipa":"/leɡ/","kaa":"ayaq","uz":"oyoq","example":"The dog has four legs.","emoji":"🦵"},
+  {"en":"medicine","ipa":"/ˈmedsn/","kaa":"dári","uz":"dori","example":"Take this medicine twice a day.","emoji":"💊"},
+  {"en":"mouth","ipa":"/maʊθ/","kaa":"awız","uz":"og'iz","example":"Close your mouth when you eat.","emoji":"👄"},
+  {"en":"neck","ipa":"/nek/","kaa":"moyın","uz":"bo'yin","example":"A giraffe has a long neck.","emoji":"🦒"},
+  {"en":"nose","ipa":"/noʊz/","kaa":"murın","uz":"burun","example":"We smell with our nose.","emoji":"👃"},
+  {"en":"shoulder","ipa":"/ˈʃoʊldər/","kaa":"iyin","uz":"yelka","example":"The bag hangs on my shoulder.","emoji":"🧍"},
+  {"en":"tooth","ipa":"/tuːθ/","kaa":"tis","uz":"tish","example":"Brush your teeth every night.","emoji":"🦷"}
+ ]
+}

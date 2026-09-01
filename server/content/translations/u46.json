@@ -1,0 +1,28 @@
+{
+ "unitId": 46, "titleEn": "Travel · A1",
+ "words": [
+  {"en":"airplane","ipa":"/ˈerpleɪn/","kaa":"ushaq","uz":"samolyot","example":"The airplane lands at six.","emoji":"✈️"},
+  {"en":"airport","ipa":"/ˈerpɔːrt/","kaa":"aeroport","uz":"aeroport","example":"We met her at the airport.","emoji":"🛫"},
+  {"en":"bike","ipa":"/baɪk/","kaa":"velosiped","uz":"velosiped","example":"I ride my bike to school.","emoji":"🚲"},
+  {"en":"boat","ipa":"/boʊt/","kaa":"qayıq","uz":"qayiq","example":"The boat is on the river.","emoji":"🛶"},
+  {"en":"bus","ipa":"/bʌs/","kaa":"avtobus","uz":"avtobus","example":"The bus comes every ten minutes.","emoji":"🚌"},
+  {"en":"camera","ipa":"/ˈkæmrə/","kaa":"fotoapparat","uz":"fotoapparat","example":"He took a photo with his camera.","emoji":"📷"},
+  {"en":"car","ipa":"/kɑːr/","kaa":"mashina","uz":"mashina","example":"Our car is old but good.","emoji":"🚗"},
+  {"en":"drive","ipa":"/draɪv/","kaa":"aydaw","uz":"haydamoq","example":"My father drives to work.","emoji":"🚘"},
+  {"en":"hotel","ipa":"/hoʊˈtel/","kaa":"mıymanxana","uz":"mehmonxona","example":"We stayed in a small hotel.","emoji":"🏨"},
+  {"en":"jet","ipa":"/dʒet/","kaa":"reaktiv ushaq","uz":"reaktiv samolyot","example":"A jet flew over the city.","emoji":"🛩️"},
+  {"en":"map","ipa":"/mæp/","kaa":"karta","uz":"xarita","example":"Show me the road on the map.","emoji":"🗺️"},
+  {"en":"plane","ipa":"/pleɪn/","kaa":"ushaq","uz":"samolyot","example":"The plane is ready to go.","emoji":"✈️"},
+  {"en":"ride","ipa":"/raɪd/","kaa":"minip júriw","uz":"minmoq","example":"Can you ride a horse?","emoji":"🏇"},
+  {"en":"row","ipa":"/roʊ/","kaa":"esiw","uz":"eshkak eshmoq","example":"They row the boat together.","emoji":"🚣","_low":true},
+  {"en":"ship","ipa":"/ʃɪp/","kaa":"keme","uz":"kema","example":"A big ship came to the port.","emoji":"🚢"},
+  {"en":"station","ipa":"/ˈsteɪʃn/","kaa":"stansiya","uz":"bekat","example":"We waited at the bus station.","emoji":"🚉"},
+  {"en":"subway","ipa":"/ˈsʌbweɪ/","kaa":"metro","uz":"metro","example":"The subway is fast and cheap.","emoji":"🚇"},
+  {"en":"taxi","ipa":"/ˈtæksi/","kaa":"taksi","uz":"taksi","example":"Let us take a taxi home.","emoji":"🚕"},
+  {"en":"train","ipa":"/treɪn/","kaa":"poyız","uz":"poyezd","example":"The train leaves at nine.","emoji":"🚆"},
+  {"en":"trip","ipa":"/trɪp/","kaa":"sayaxat","uz":"sayohat","example":"Our school trip was great.","emoji":"🧳"},
+  {"en":"truck","ipa":"/trʌk/","kaa":"júk mashinası","uz":"yuk mashinasi","example":"The truck carries fruit to the city.","emoji":"🚚"},
+  {"en":"way","ipa":"/weɪ/","kaa":"jol","uz":"yo'l","example":"Do you know the way to the park?","emoji":"🛤️"},
+  {"en":"wheel","ipa":"/wiːl/","kaa":"dóńgelek","uz":"g'ildirak","example":"A bicycle has two wheels.","emoji":"🎡"}
+ ]
+}

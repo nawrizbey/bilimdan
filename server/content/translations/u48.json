@@ -1,0 +1,20 @@
+{
+ "unitId": 48, "titleEn": "Services · A1",
+ "words": [
+  {"en":"bank","ipa":"/bæŋk/","kaa":"bank","uz":"bank","example":"The bank opens at nine.","emoji":"🏦"},
+  {"en":"call","ipa":"/kɔːl/","kaa":"qońıraw etiw","uz":"qo'ng'iroq qilmoq","example":"Please call me after school.","emoji":"📞"},
+  {"en":"check","ipa":"/tʃek/","kaa":"tekseriw","uz":"tekshirmoq","example":"Check your answers again.","emoji":"✅"},
+  {"en":"copy","ipa":"/ˈkɒpi/","kaa":"kóshirme","uz":"nusxa","example":"Make a copy of this page.","emoji":"📑"},
+  {"en":"email","ipa":"/ˈiːmeɪl/","kaa":"elektron pochta","uz":"elektron pochta","example":"Send me an email tomorrow.","emoji":"📧"},
+  {"en":"haircut","ipa":"/ˈherkʌt/","kaa":"shash aldırıw","uz":"soch olish","example":"He got a haircut yesterday.","emoji":"💇"},
+  {"en":"information","ipa":"/ˌɪnfərˈmeɪʃn/","kaa":"maǵlıwmat","uz":"ma'lumot","example":"I need information about the trip.","emoji":"ℹ️"},
+  {"en":"letter","ipa":"/ˈletər/","kaa":"xat","uz":"xat","example":"She wrote a letter to her friend.","emoji":"✉️"},
+  {"en":"mail","ipa":"/meɪl/","kaa":"pochta","uz":"pochta","example":"The mail comes in the morning.","emoji":"📬"},
+  {"en":"message","ipa":"/ˈmesɪdʒ/","kaa":"xabar","uz":"xabar","example":"I sent him a short message.","emoji":"💬"},
+  {"en":"office","ipa":"/ˈɒfɪs/","kaa":"ofis","uz":"ofis","example":"My mother works in an office.","emoji":"🏢"},
+  {"en":"phone","ipa":"/foʊn/","kaa":"telefon","uz":"telefon","example":"My phone is not working.","emoji":"📱"},
+  {"en":"post","ipa":"/poʊst/","kaa":"pochta","uz":"pochta","example":"I will post the letter today.","emoji":"📮"},
+  {"en":"telephone","ipa":"/ˈtelɪfoʊn/","kaa":"telefon","uz":"telefon","example":"There is a telephone in the hall.","emoji":"☎️"},
+  {"en":"word","ipa":"/wɜːrd/","kaa":"sóz","uz":"so'z","example":"I learned ten new words today.","emoji":"🔤"}
+ ]
+}
