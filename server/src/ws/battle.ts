@@ -6,6 +6,7 @@ import { verifyToken } from '../lib/auth';
 import { awardProgress } from '../lib/progress';
 import { recordActivity } from '../lib/activity';
 import { wordFitsTopic } from '../lib/wordTopicCheck';
+import { parseFrame } from './frame';
 
 const ROUND_SECONDS = 60;
 const MATCH_START_DELAY_MS = 3000;
@@ -30,6 +31,11 @@ const BOT_WORD_INTERVAL_MAX_MS = 4500;
 // knows the topic, instead of instantly listing every valid word.
 const BOT_MAX_WORD_FRACTION = 0.65;
 const AUTH_TIMEOUT_MS = 5_000;
+// Every frame this protocol accepts is a small JSON object; `ws` otherwise
+// defaults to 100 MiB, which an UNAUTHENTICATED socket could send in one go
+// and have `raw.toString()` + JSON.parse allocate before the auth timeout
+// above ever fires.
+const MAX_FRAME_BYTES = 8 * 1024;
 const ROOM_TTL_MS = 10 * 60 * 1000;
 const ROOM_CODE_LENGTH = 4;
 // Excludes 0/O and 1/I — easy to misread aloud or mistype when a kid is
@@ -672,11 +678,16 @@ function tryResume(conn: Connection): boolean {
 }
 
 export function setupBattleWebSocket(server: HttpServer) {
-  const wss = new WebSocketServer({ noServer: true });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME_BYTES });
 
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url ?? '', 'http://localhost');
-    if (url.pathname !== '/ws/battle') return;
+    // Not ours. Destroy rather than return: an ignored upgrade leaves a live
+    // socket with no timeout and nothing that will ever close it.
+    if (url.pathname !== '/ws/battle') {
+      socket.destroy();
+      return;
+    }
     // No token check here — the connection upgrades bare and must authenticate
     // via a first-message `{ type: 'auth', token }` frame instead of a query
     // param, so the token never lands in nginx/server access logs.
@@ -689,13 +700,10 @@ export function setupBattleWebSocket(server: HttpServer) {
     let authTimer: ReturnType<typeof setTimeout> | null = setTimeout(() => ws.close(), AUTH_TIMEOUT_MS);
 
     const onAuthMessage = async (raw: Buffer | ArrayBuffer | Buffer[]) => {
-      let data: { type?: string; token?: string };
-      try {
-        data = JSON.parse(raw.toString());
-      } catch {
-        return;
-      }
+      const data = parseFrame(raw);
+      if (!data) return;
       if (data.type !== 'auth' || typeof data.token !== 'string') return; // wait for a real auth frame; ignore anything else
+      const authToken = data.token;
 
       if (authTimer) {
         clearTimeout(authTimer);
@@ -705,7 +713,7 @@ export function setupBattleWebSocket(server: HttpServer) {
 
       let userId: number;
       try {
-        userId = verifyToken(data.token).userId;
+        userId = verifyToken(authToken).userId;
       } catch {
         ws.close();
         return;
@@ -736,12 +744,8 @@ export function setupBattleWebSocket(server: HttpServer) {
       tryResume(conn); // no-op (returns false) if there's no match to resume into
 
       ws.on('message', (raw2) => {
-        let msg: { type?: string; [key: string]: unknown };
-        try {
-          msg = JSON.parse(raw2.toString());
-        } catch {
-          return;
-        }
+        const msg = parseFrame(raw2);
+        if (!msg) return;
 
         if (msg.type === 'queue:join') {
           if (userToMatchId.has(userId) || pairingInProgress.has(userId)) return; // already in/entering a match
