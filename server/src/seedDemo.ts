@@ -387,7 +387,10 @@ async function simulateStudent(
       });
 
       await prisma.learnBlockProgress.create({
-        data: { userId, unitId: lesson.unitId, lessonIndex: lesson.lessonIndex, block, completedAt },
+        // Same word ids the session was built from, so the demo's cleared
+        // blocks are checkable against their lesson exactly like a real
+        // student's (see LearnBlockProgress.wordIds).
+        data: { userId, unitId: lesson.unitId, lessonIndex: lesson.lessonIndex, block, wordIds: lesson.wordIds, completedAt },
       });
     }
   }

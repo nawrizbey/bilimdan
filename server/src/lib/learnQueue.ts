@@ -78,6 +78,11 @@ export interface LessonStatus {
    * so a student can see what is still holding the next unit shut. */
   knownCount: number;
   complete: boolean;
+  /** The student has already opened this lesson (a block was cleared, or one
+   * of its words has progress). Kept separate from `complete` because it is
+   * what keeps a lesson reachable after the lesson itself has CHANGED — see
+   * `isLessonStartable`. */
+  started: boolean;
   blocks: LearnBlockStatus[];
 }
 
@@ -115,16 +120,41 @@ export function blockProgressMapKey(unitId: number, lessonIndex: number): string
  * authoritative and the level-based fallback never overrides it again. */
 function computeLessonBlocks(
   lessonWordIds: number[],
-  doneBlocks: Set<BlockKey>,
+  doneBlocks: Map<BlockKey, number[]>,
   progressMap: Map<number, ProgressLite | undefined>,
 ): LearnBlockStatus[] {
   const legacyComplete = doneBlocks.size === 0 && isLegacyLessonComplete(lessonWordIds, progressMap);
-  const effectiveDone = legacyComplete ? new Set(BLOCK_ORDER) : doneBlocks;
+  const effectiveDone = legacyComplete
+    ? new Set(BLOCK_ORDER)
+    : new Set([...doneBlocks].filter(([, wordIds]) => stillCoversLesson(wordIds, lessonWordIds)).map(([key]) => key));
   return BLOCK_ORDER.map((key, i) => ({
     key,
     done: effectiveDone.has(key),
     locked: i > 0 && !effectiveDone.has(BLOCK_ORDER[i - 1]),
   }));
+}
+
+/** Does a recorded block completion still describe the lesson as it is now?
+ *
+ * `lessonIndex` on its own is a POSITION in the unit's reviewed word list, and
+ * that list grows one approval at a time — the whole point of the review gate
+ * is that imported vocabulary arrives `reviewed: false` and is approved in
+ * batches. Approving a word in the middle of a unit shifts every later
+ * lesson's membership by one, at which point a stored row keyed only by
+ * position starts asserting that the student cleared a block for words they
+ * have never seen, and (because the words are unknown) a finished unit
+ * silently reports itself incomplete. Recording the ids makes the claim
+ * checkable: if the lesson has gained or lost a word since, that block is
+ * simply not done any more and is offered again, with the new word in it.
+ *
+ * An empty `recorded` is a row written before the ids were stored. Those are
+ * trusted as-is: they were earned against the 179 hand-authored words, whose
+ * units are fully reviewed and therefore cannot shift. */
+export function stillCoversLesson(recorded: number[], lessonWordIds: number[]): boolean {
+  if (recorded.length === 0) return true;
+  if (recorded.length !== lessonWordIds.length) return false;
+  const wanted = new Set(lessonWordIds);
+  return recorded.every((id) => wanted.has(id));
 }
 
 /** Units unlock sequentially: unit N is locked until unit N-1 is complete (first
@@ -134,7 +164,7 @@ function computeLessonBlocks(
 export function computeUnitsStatus(
   units: UnitInput[],
   progressMap: Map<number, ProgressLite | undefined>,
-  blockProgressMap: Map<string, Set<BlockKey>> = new Map(),
+  blockProgressMap: Map<string, Map<BlockKey, number[]>> = new Map(),
 ): UnitStatus[] {
   const sorted = [...units].sort((a, b) => a.order - b.order);
   const result: UnitStatus[] = [];
@@ -143,7 +173,7 @@ export function computeUnitsStatus(
   for (const unit of sorted) {
     const lessonChunks = chunkLessons(unit.wordIds);
     const lessons: LessonStatus[] = lessonChunks.map((ids, index) => {
-      const doneBlocks = blockProgressMap.get(blockProgressMapKey(unit.id, index)) ?? new Set<BlockKey>();
+      const doneBlocks = blockProgressMap.get(blockProgressMapKey(unit.id, index)) ?? new Map<BlockKey, number[]>();
       const blocks = computeLessonBlocks(ids, doneBlocks, progressMap);
       const knownCount = ids.filter((id) => (progressMap.get(id)?.level ?? 0) >= KNOWN_AT_LEVEL).length;
       return {
@@ -155,12 +185,22 @@ export function computeUnitsStatus(
         // sitting; reaching KNOWN_AT_LEVEL takes repeated successful recall
         // across FSRS reviews, which is the thing actually being taught.
         complete: blocks.every((b) => b.done) && knownCount === ids.length,
+        started: doneBlocks.size > 0 || ids.some((id) => progressMap.has(id)),
         blocks,
       };
     });
     const knownCount = lessons.reduce((sum, l) => sum + l.knownCount, 0);
     const complete = unit.wordIds.length === 0 || lessons.every((l) => l.complete);
-    const locked = !previousComplete;
+    // Access is monotone: a unit the student has already been inside stays
+    // open even if it later reports itself incomplete. `complete` is not
+    // stable over time — it depends on the unit's current word list, and the
+    // corpus grows by approval — so without this, approving one word into a
+    // finished unit takes that unit AND every unit after it away from a
+    // student who had earned them. Progress on one of its words can only
+    // exist if the unit was legitimately open when it was earned, so it is a
+    // safe "you have been here" signal.
+    const started = unit.wordIds.some((id) => progressMap.has(id));
+    const locked = !previousComplete && !started;
 
     result.push({
       id: unit.id,
@@ -180,12 +220,15 @@ export function computeUnitsStatus(
 }
 
 /** A lesson is startable if its unit isn't locked and every earlier lesson in
- * that unit is already complete (no skipping ahead within a unit). */
+ * that unit is already complete (no skipping ahead within a unit) — or if the
+ * student has already been in this lesson, which for the same reason as
+ * `UnitStatus.locked` must not be revoked by a later content change. */
 export function isLessonStartable(unit: UnitStatus, lessonIndex: number): boolean {
   if (unit.locked) return false;
   const lesson = unit.lessons[lessonIndex];
   if (!lesson) return false;
   if (lessonIndex === 0) return true;
+  if (lesson.started) return true;
   return unit.lessons[lessonIndex - 1].complete;
 }
 

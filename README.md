@@ -92,16 +92,18 @@ you want populated dashboards to look at.
 ## Tests and checks
 
 ```bash
-cd server && npm test         # 122 tests, node:test via tsx
+cd server && npm test         # 153 tests, node:test via tsx
 cd server && npm run typecheck # build, tests and scripts
 cd web    && npm run lint      # zero errors, zero warnings
 ```
 
 The server suite has no test framework and no mocking library: it runs on
 Node's built-in test runner. What it covers is the logic that would be
-expensive to get wrong — the FSRS scheduling ladder, the learn queue and its
-mastery gate, the at-risk-student detector, group identity parsing, and the
-wordlist importer. CI (`.github/workflows/ci.yml`) runs both packages
+expensive to get wrong — the FSRS scheduling ladder and what one answer does
+to a word's stored progress, the learn queue and its mastery gate (including
+what happens to a cleared lesson when a word is approved into it), the
+at-risk-student detector, group identity parsing, the battle socket's frame
+parser, and the wordlist importer. CI (`.github/workflows/ci.yml`) runs both packages
 independently on every push and pull request.
 
 ## Vocabulary sources

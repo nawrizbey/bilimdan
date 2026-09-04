@@ -1,0 +1,15 @@
+-- Records which words a cleared learn block was cleared FOR.
+--
+-- `LearnBlockProgress` was keyed by (userId, unitId, lessonIndex, block), and
+-- `lessonIndex` is a position in the unit's reviewed word list. That list is
+-- not stable: the review gate (`Word.reviewed`) exists precisely so imported
+-- vocabulary can be approved in batches, and approving a word in the middle
+-- of a unit shifts every later lesson's membership by one. Existing rows then
+-- assert that a student cleared a block for words they have never seen, and
+-- the unit reports itself incomplete — which used to re-lock it and every
+-- unit after it.
+--
+-- Empty for every existing row. Those were earned against the 179
+-- hand-authored words, whose units are fully reviewed and therefore cannot
+-- shift, so `stillCoversLesson` treats an empty list as "trust the index".
+ALTER TABLE "LearnBlockProgress" ADD COLUMN "wordIds" INTEGER[];

@@ -282,6 +282,20 @@ model LearnBlockProgress {
   unitId      Int
   lessonIndex Int
   block       String
+  // The lesson's word ids at the moment this block was cleared.
+  //
+  // `lessonIndex` on its own is a POSITION in the unit's reviewed word list,
+  // and that list grows one approval at a time — imported vocabulary arrives
+  // `reviewed: false` and is approved in batches (see `Word.reviewed`). An
+  // approval in the middle of a unit shifts every later lesson's membership,
+  // at which point a row keyed only by position claims the student cleared a
+  // block for words they never saw. Storing the ids makes the claim
+  // checkable: see `stillCoversLesson` in src/lib/learnQueue.ts.
+  //
+  // Empty on rows written before this column existed — trusted as-is,
+  // because they were earned against the 179 hand-authored words, whose
+  // units are fully reviewed and so cannot shift.
+  wordIds     Int[]
   completedAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id])

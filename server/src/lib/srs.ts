@@ -91,6 +91,91 @@ export function nextLevel(current: number, correct: boolean): number {
   return Math.min(5, current + 1);
 }
 
+/** The stored per-word row this module reasons about: the SRS columns plus the
+ * mastery ladder and the "has been learned" marker that live alongside them on
+ * UserWordProgress. */
+export interface WordProgressRow extends SrsState {
+  level: number;
+  known: boolean;
+  knownAt: Date | null;
+}
+
+export interface WordProgressUpdate {
+  level: number;
+  known: boolean;
+  knownAt: Date | null;
+  /** True only on the attempt that first pushes the word to `knownAtLevel` —
+   * what `User.wordsKnownCount` and daily quest 2 are counted from. */
+  newlyKnown: boolean;
+  /** The word's next review date, whether or not this attempt moved it. */
+  due: Date;
+  /** The new SRS state to persist, or null when this attempt must leave the
+   * stored row exactly as it is (see the `intro` replay case below). Callers
+   * must skip the write entirely when this is null rather than writing back
+   * what they read. */
+  srs: SrsState | null;
+}
+
+/** Decides what one graded attempt does to a word's stored progress.
+ *
+ * Extracted from routes/learn.ts POST /answer so the three cases can be
+ * asserted without a database — the middle one was a real regression:
+ *
+ *  - **no row yet** -> seed at level 1 with an initial FSRS state. Reached by
+ *    a first `intro`, and defensively by any exercise that somehow arrives
+ *    before a row exists.
+ *  - **`intro` on a row that already exists** -> a REPLAY of the reading step.
+ *    Nothing moves. `intro` is BLOCK_ORDER[0] and therefore never locked
+ *    (lib/learnQueue.ts), so replaying a finished lesson is an ordinary
+ *    supported flow, and POST /answer's `practice` guard does not cover it
+ *    because that only inspects the CURRENT session's answers. Seeding here
+ *    unconditionally is what let one tap on a completed lesson drop five
+ *    level-5 words back to level 1, wipe their FSRS history, reset `lapses`
+ *    to 0 (so a word the student keeps missing silently left the hard-words
+ *    pool) and, because the unit was then incomplete, re-lock it and the unit
+ *    after it. Tapping through word cards demonstrates no recall, so it earns
+ *    no mastery either way.
+ *  - **anything else** -> one step on the ladder plus one FSRS review.
+ *
+ * `knownAtLevel` is passed in rather than imported so this module stays free
+ * of a cycle with lib/learnQueue.ts, which imports this one. */
+export function nextWordProgress(
+  existing: WordProgressRow | null,
+  exercise: string,
+  correct: boolean,
+  now: Date,
+  knownAtLevel: number,
+): WordProgressUpdate {
+  if (!existing) {
+    const srs = initialSrsState(now);
+    const known = 1 >= knownAtLevel;
+    return { level: 1, known, knownAt: known ? now : null, newlyKnown: known, due: srs.due, srs };
+  }
+
+  if (exercise === 'intro') {
+    return {
+      level: existing.level,
+      known: existing.known,
+      knownAt: existing.knownAt,
+      newlyKnown: false,
+      due: existing.due,
+      srs: null,
+    };
+  }
+
+  const level = nextLevel(existing.level, correct);
+  const srs = reviewWord(existing, correct, now);
+  const newlyKnown = !existing.known && level >= knownAtLevel;
+  return {
+    level,
+    known: existing.known || newlyKnown,
+    knownAt: newlyKnown ? now : existing.knownAt,
+    newlyKnown,
+    due: srs.due,
+    srs,
+  };
+}
+
 /** Picks which exercise a word should use next, based on its mastery level and
  * (for level 5) whether it has already been reviewed once at that level. */
 export function exerciseForLevel(level: number, state: number, rng: () => number = Math.random): ExerciseType {

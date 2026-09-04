@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import type { Prisma } from '@prisma/client';
+import type { LearnSession, Prisma } from '@prisma/client';
 import { prisma } from '../db';
 import { requireAuth } from '../middleware/auth';
 import { rateLimit } from '../middleware/rateLimit';
 import { awardProgress } from '../lib/progress';
 import { serializeUser } from '../lib/serialize';
 import { badRequest, notFound } from '../lib/errors';
-import { initialSrsState, nextLevel, reviewWord, type SrsState } from '../lib/srs';
+import { nextWordProgress } from '../lib/srs';
 import { gradeTypedAnswer } from '../lib/typing';
 import { recordBlockCompleted, recordCorrectAnswer, recordNewWordLearned } from '../lib/quests';
 import { recordActivity } from '../lib/activity';
@@ -104,6 +104,13 @@ function toPublicItems(storedItems: StoredItem[], allWords: WordRow[], lang: Wor
   });
 }
 
+/** The distinct word ids a session's queue covers, in queue order — what a
+ * cleared block records so its completion can be checked against the lesson's
+ * membership later (see LearnBlockProgress.wordIds). */
+function itemWordIds(items: QueueItem[]): number[] {
+  return [...new Set(items.map((i) => i.wordId))];
+}
+
 async function fetchUnitsStatus(userId: number, uiLang: UiLang) {
   const units = await prisma.unit.findMany({
     orderBy: { order: 'asc' },
@@ -118,15 +125,18 @@ async function fetchUnitsStatus(userId: number, uiLang: UiLang) {
 
   const blockRows = await prisma.learnBlockProgress.findMany({
     where: { userId },
-    select: { unitId: true, lessonIndex: true, block: true },
+    select: { unitId: true, lessonIndex: true, block: true, wordIds: true },
   });
-  const blockProgressMap = new Map<string, Set<BlockKey>>();
+  // block -> the word ids it was cleared for, so computeUnitsStatus can tell
+  // whether the lesson still contains those words (lib/learnQueue.ts's
+  // `stillCoversLesson`).
+  const blockProgressMap = new Map<string, Map<BlockKey, number[]>>();
   for (const row of blockRows) {
     const key = blockProgressMapKey(row.unitId, row.lessonIndex);
     if (!isBlockKey(row.block)) continue;
-    const set = blockProgressMap.get(key) ?? new Set<BlockKey>();
-    set.add(row.block);
-    blockProgressMap.set(key, set);
+    const blocks = blockProgressMap.get(key) ?? new Map<BlockKey, number[]>();
+    blocks.set(row.block, row.wordIds);
+    blockProgressMap.set(key, blocks);
   }
 
   const unitInputs: UnitInput[] = units.map((u) => ({
@@ -191,30 +201,29 @@ learnRouter.post('/session-start', requireAuth, rateLimit(15, 60_000), async (re
     // Only one session may be in flight at a time — starting a new one abandons
     // whatever was left unfinished, so the student always gets a clean slate.
     //
-    // How it is abandoned matters. A session with real answers is closed: the
-    // work happened, it just was never finished. One with no answers at all is
-    // deleted, never stamped — `completedAt` is not a bookkeeping flag, it is
-    // the teacher-facing "last activity" signal (rosterQuery.ts reads any
-    // non-null completedAt) and the input to average session duration
-    // (metrics.ts subtracts startedAt from it). Stamping an unworked session
-    // would let a client looping session-start (15/min) manufacture both from
-    // zero work — exactly what /session-complete already refuses to do on its
-    // own no-work path. Deleting frees /session-active just as well.
-    const inFlight = await prisma.learnSession.findMany({
-      where: { userId, completedAt: null },
-      select: { id: true, answered: true },
-    });
-    const workedIds: number[] = [];
-    const unworkedIds: number[] = [];
-    for (const s of inFlight) {
-      const entries = s.answered as unknown as AnsweredEntry[];
-      (Array.isArray(entries) && entries.length > 0 ? workedIds : unworkedIds).push(s.id);
-    }
-    if (workedIds.length > 0) {
-      await prisma.learnSession.updateMany({ where: { id: { in: workedIds } }, data: { completedAt: now } });
-    }
-    if (unworkedIds.length > 0) {
-      await prisma.learnSession.deleteMany({ where: { id: { in: unworkedIds } } });
+    // How it is abandoned matters, and it is settled by exactly the same
+    // function /session-complete uses. This used to stamp `completedAt` and
+    // leave `xpAwarded` at 0, which — because the client's
+    // `abandonLearnSession` is local-only and never calls /session-complete —
+    // made THIS the ordinary abandon path and silently voided the XP and
+    // goal-minutes for answers that had really been graded. A session with no
+    // answers at all is still deleted rather than stamped: `completedAt` is
+    // not a bookkeeping flag, it is the teacher-facing "last activity" signal
+    // (rosterQuery.ts reads any non-null completedAt) and the input to
+    // average session duration (metrics.ts subtracts startedAt from it), so
+    // stamping an unworked session would let a client looping session-start
+    // (15/min) manufacture both from zero work. settleLearnSession does that
+    // deletion itself.
+    const inFlight = await prisma.learnSession.findMany({ where: { userId, completedAt: null } });
+    for (const stale of inFlight) {
+      try {
+        await settleLearnSession(stale, userId);
+      } catch (err) {
+        // Crediting a leftover session must never stop the student starting
+        // the next one — that would turn a bookkeeping failure into "the app
+        // will not open a lesson".
+        console.error(`failed to settle abandoned learn session ${stale.id}:`, err);
+      }
     }
 
     if (type === 'lesson') {
@@ -404,42 +413,10 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
     }
 
     const existing = await prisma.userWordProgress.findUnique({ where: { userId_wordId: { userId, wordId: wordIdNum } } });
-    let level: number;
-    let srs: SrsState;
-    let newlyKnown = false;
-    let known = existing?.known ?? false;
-    let knownAt = existing?.knownAt ?? null;
-
-    if (exercise === 'intro' || !existing) {
-      // First-ever exposure: the intro step (or, defensively, any exercise that
-      // somehow arrives before a progress row exists) seeds the word at level 1.
-      level = 1;
-      srs = initialSrsState(now);
-    } else {
-      level = nextLevel(existing.level, correct);
-      srs = reviewWord(
-        {
-          state: existing.state,
-          due: existing.due,
-          stability: existing.stability,
-          difficulty: existing.difficulty,
-          elapsedDays: existing.elapsedDays,
-          scheduledDays: existing.scheduledDays,
-          learningSteps: existing.learningSteps,
-          reps: existing.reps,
-          lapses: existing.lapses,
-          lastReview: existing.lastReview,
-        },
-        correct,
-        now,
-      );
-    }
-
-    if (!known && level >= KNOWN_AT_LEVEL) {
-      known = true;
-      knownAt = now;
-      newlyKnown = true;
-    }
+    // What this attempt does to the stored row — including the case where the
+    // honest answer is "nothing" (`srs === null`, an `intro` replayed on a
+    // word that already has history). See lib/srs.ts `nextWordProgress`.
+    const { level, known, knownAt, newlyKnown, due, srs } = nextWordProgress(existing, exercise, correct, now, KNOWN_AT_LEVEL);
 
     const entry: AnsweredEntry = {
       wordId: wordIdNum,
@@ -483,41 +460,46 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
       return;
     }
 
-    await prisma.userWordProgress.upsert({
-      where: { userId_wordId: { userId, wordId: wordIdNum } },
-      create: {
-        userId,
-        wordId: wordIdNum,
-        level,
-        known,
-        knownAt,
-        state: srs.state,
-        due: srs.due,
-        stability: srs.stability,
-        difficulty: srs.difficulty,
-        elapsedDays: srs.elapsedDays,
-        scheduledDays: srs.scheduledDays,
-        learningSteps: srs.learningSteps,
-        reps: srs.reps,
-        lapses: srs.lapses,
-        lastReview: srs.lastReview,
-      },
-      update: {
-        level,
-        known,
-        knownAt,
-        state: srs.state,
-        due: srs.due,
-        stability: srs.stability,
-        difficulty: srs.difficulty,
-        elapsedDays: srs.elapsedDays,
-        scheduledDays: srs.scheduledDays,
-        learningSteps: srs.learningSteps,
-        reps: srs.reps,
-        lapses: srs.lapses,
-        lastReview: srs.lastReview,
-      },
-    });
+    // Skipped entirely when `srs` is null: an intro replay leaves the row
+    // alone, and writing back what was just read would still bump nothing but
+    // is the shape that made the old bug invisible.
+    if (srs) {
+      await prisma.userWordProgress.upsert({
+        where: { userId_wordId: { userId, wordId: wordIdNum } },
+        create: {
+          userId,
+          wordId: wordIdNum,
+          level,
+          known,
+          knownAt,
+          state: srs.state,
+          due: srs.due,
+          stability: srs.stability,
+          difficulty: srs.difficulty,
+          elapsedDays: srs.elapsedDays,
+          scheduledDays: srs.scheduledDays,
+          learningSteps: srs.learningSteps,
+          reps: srs.reps,
+          lapses: srs.lapses,
+          lastReview: srs.lastReview,
+        },
+        update: {
+          level,
+          known,
+          knownAt,
+          state: srs.state,
+          due: srs.due,
+          stability: srs.stability,
+          difficulty: srs.difficulty,
+          elapsedDays: srs.elapsedDays,
+          scheduledDays: srs.scheduledDays,
+          learningSteps: srs.learningSteps,
+          reps: srs.reps,
+          lapses: srs.lapses,
+          lastReview: srs.lastReview,
+        },
+      });
+    }
 
     // Aggregate counters that feed badges (lib/badges.ts). `speakAttemptsCount`
     // is incremented here — at the same non-practice, non-replay chokepoint
@@ -549,7 +531,7 @@ learnRouter.post('/answer', requireAuth, rateLimit(120, 60_000), async (req, res
     // collected for this event, never a client heartbeat.
     await recordActivity(userId, { answerCount: 1, activeMs: entry.responseMs, newWordCount: newlyKnown ? 1 : 0 }, now);
 
-    res.json({ level, due: srs.due, correct, correctIndex: storedItem.correctIndex, almost });
+    res.json({ level, due, correct, correctIndex: storedItem.correctIndex, almost });
   } catch (err) {
     next(err);
   }
@@ -587,6 +569,160 @@ learnRouter.get('/session-active', requireAuth, async (req, res, next) => {
   }
 });
 
+/** What settling a session produced. `awardedUser` is set only when this call
+ * is the one that actually closed the session AND there was real work to pay
+ * for — every other outcome (already closed, lost the race, nothing answered)
+ * reports the numbers without a second award. */
+interface SettledSession {
+  xpGained: number;
+  correctCount: number;
+  itemsTotal: number;
+  newWordsLearned: number;
+  awardedUser?: ReturnType<typeof serializeUser>;
+}
+
+/** Closes one learn session and pays for the work recorded in it.
+ *
+ * Shared by POST /session-complete and by /session-start's abandon path,
+ * because the same answers must pay the same either way. They used not to:
+ * /session-start stamped an in-flight session `completedAt` and left
+ * `xpAwarded` at its 0 default, and since the client's `abandonLearnSession`
+ * is local-only and never calls /session-complete, THAT was the ordinary
+ * abandon path, not an edge case. A student who answered four of the five
+ * items in a block and then tapped another lesson forfeited every XP and
+ * goal-minute for work that had really been done and really been graded —
+ * levels, FSRS, quests and skill bands were all applied per answer — and it
+ * was unrecoverable, because a later /session-complete for that id took the
+ * already-completed branch and reported `xpAwarded` = 0. One function, one
+ * set of rules.
+ */
+async function settleLearnSession(session: LearnSession, userId: number): Promise<SettledSession> {
+  const items = session.items as unknown as QueueItem[];
+  const answered = session.answered as unknown as AnsweredEntry[];
+  const graded = answered.filter((a) => a.exercise !== 'intro');
+  const correctCount = graded.filter((a) => a.correct).length;
+  const itemsTotal = items.filter((i) => i.exercise !== 'intro').length;
+  const newWordsLearned = answered.filter((a) => a.newlyKnown).length;
+  const totals = { correctCount, itemsTotal, newWordsLearned };
+
+  // Did the student actually work through this session? No exercise in the
+  // app has a skip button and the client only completes once its cursor has
+  // passed every item, so a legitimate session has an /answer entry for
+  // every stored item. Without this check a client could call
+  // session-start → session-complete in a loop and walk the entire learn
+  // path — every block ✓, the lesson "complete", the flat bonus, the daily
+  // quest and an ActivityDay session — having answered nothing, which would
+  // put fabricated numbers in the leaderboard, the teacher roster and the
+  // TASK.md C1 metrics alike.
+  const answeredKeys = new Set(answered.map((a) => `${a.wordId}:${a.exercise}`));
+  const workedThrough = items.every((i) => answeredKeys.has(`${i.wordId}:${i.exercise}`));
+
+  if (session.completedAt) {
+    return { xpGained: session.xpAwarded, ...totals };
+  }
+
+  // Per-item XP is already derived from real graded answers, so it is 0 for
+  // an unworked session on its own. The flat bonuses below are the part that
+  // has to be gated explicitly.
+  let xpGain = answered.reduce((sum, a) => (a.correct ? sum + (XP_TABLE[a.exercise] ?? 0) : sum), 0);
+  if (session.type === 'lesson' && session.isPractice) {
+    xpGain = Math.round(xpGain / 2);
+  } else if (workedThrough && session.type === 'lesson' && session.block === 'write') {
+    // The completion bonus belongs to finishing the whole lesson row, not
+    // any single block — 'write' is the last block in BLOCK_ORDER, so
+    // completing it means the lesson is done. Earlier blocks (intro
+    // especially, which awards 0 XP per item) only earn their per-item XP.
+    xpGain += 20;
+  } else if (workedThrough && (session.type === 'review' || session.type === 'hard')) {
+    xpGain += 10;
+  }
+
+  // The intro block is a pure reading step (tap through 5 word cards) —
+  // counting it at the same rate as a real retrieval block would credit
+  // goal-minutes for near-zero effort. Scaled off `answered`, not `items`,
+  // so goal-minutes track work actually done rather than work merely
+  // scheduled.
+  const minutes =
+    answered.length === 0
+      ? 0
+      : session.type === 'lesson' && session.block === 'intro'
+        ? 1
+        : Math.min(Math.ceil(answered.length / 2), SESSION_MINUTES_CAP);
+  // `answered.length === 0` means not a single item was ever graded — a
+  // client could otherwise call session-start -> session-complete in a
+  // tight loop with an empty `answered` and, even though xpGain/minutes
+  // compute to 0 either way, still (a) trigger awardProgress's daily streak
+  // rollover for free and (b) stamp LearnSession.completedAt, which
+  // rosterQuery.ts reads directly as the teacher-facing "last activity"
+  // signal — fabricating both from zero real work. Gate on real answers,
+  // not `workedThrough`, so a legitimately abandoned-partway session still
+  // gets credit for what was actually answered.
+  const hasRealWork = answered.length > 0;
+
+  // Claim the session atomically before ANY side effect below. The
+  // `session.completedAt` check further up is a read-then-write and loses
+  // the same race /answer's atomic `answered` claim and quests.ts's
+  // conditional updateMany were both hardened against: two concurrent
+  // completes for one sessionId both see NULL there and would otherwise
+  // both award full XP (flat lesson bonus included), both upsert block
+  // progress, and both tick daily quest ①. Only the request that actually
+  // flips NULL -> now proceeds. `deleteMany` rather than `delete` on the
+  // no-work path for the same reason: a concurrent duplicate would
+  // otherwise hit P2025 on the already-deleted row and 500.
+  if (hasRealWork) {
+    const claimed = await prisma.learnSession.updateMany({
+      // Always closed, even when workedThrough is false — leaving it open
+      // would let /session-active resume a session the student has already
+      // left behind.
+      where: { id: session.id, completedAt: null },
+      data: { completedAt: new Date(), xpAwarded: xpGain },
+    });
+    if (claimed.count === 0) {
+      // Lost the race — report the winner's numbers, never a second award.
+      const done = await prisma.learnSession.findUnique({ where: { id: session.id }, select: { xpAwarded: true } });
+      return { xpGained: done?.xpAwarded ?? 0, ...totals };
+    }
+  } else {
+    // No real answers — nothing to credit and nothing worth remembering as
+    // activity, so delete rather than stamp a fabricated completedAt.
+    // Deleting still frees /session-active to start a fresh session. Whether
+    // this call or a concurrent duplicate did the deleting makes no
+    // difference to what is reported: zero either way.
+    await prisma.learnSession.deleteMany({ where: { id: session.id, completedAt: null } });
+    return { xpGained: 0, ...totals };
+  }
+
+  if (workedThrough && session.type === 'lesson' && session.block && session.unitId != null && session.lessonIndex != null) {
+    await prisma.learnBlockProgress.upsert({
+      where: {
+        userId_unitId_lessonIndex_block: {
+          userId,
+          unitId: session.unitId,
+          lessonIndex: session.lessonIndex,
+          block: session.block,
+        },
+      },
+      create: { userId, unitId: session.unitId, lessonIndex: session.lessonIndex, block: session.block, wordIds: itemWordIds(items) },
+      update: { wordIds: itemWordIds(items) },
+    });
+    // Daily quest ① (3 learn blocks) — every fresh block completion counts,
+    // practice replays included (a practice write-block is still real work).
+    await recordBlockCompleted(userId);
+  }
+
+  const awardedUser = await awardProgress(userId, { minutes, xpGain });
+
+  // Usage analytics (TASK.md C1) — a completed session is the one place we
+  // have a genuine session boundary; count it once here. An unworked
+  // session is not a session, or DAU and avg-session-duration would count
+  // it as one.
+  if (workedThrough) {
+    await recordActivity(userId, { sessionCount: 1 });
+  }
+
+  return { xpGained: xpGain, ...totals, awardedUser };
+}
+
 learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async (req, res, next) => {
   try {
     const userId = req.userId!;
@@ -596,167 +732,20 @@ learnRouter.post('/session-complete', requireAuth, rateLimit(15, 60_000), async 
     const session = await prisma.learnSession.findUnique({ where: { id: sessionIdNum } });
     if (!session || session.userId !== userId) throw notFound('Sessiya tabılmadı', 'SESSION_NOT_FOUND');
 
-    const items = session.items as unknown as QueueItem[];
-    const answered = session.answered as unknown as AnsweredEntry[];
-    const graded = answered.filter((a) => a.exercise !== 'intro');
-    const correctCount = graded.filter((a) => a.correct).length;
-    const itemsTotal = items.filter((i) => i.exercise !== 'intro').length;
-    const newWordsLearned = answered.filter((a) => a.newlyKnown).length;
+    const settled = await settleLearnSession(session, userId);
+    const user =
+      settled.awardedUser ??
+      serializeUser(
+        await prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { region: true, district: true, school: true } }),
+      );
 
-    // Did the student actually work through this session? No exercise in the
-    // app has a skip button and the client only completes once its cursor has
-    // passed every item, so a legitimate session has an /answer entry for
-    // every stored item. Without this check a client could call
-    // session-start → session-complete in a loop and walk the entire learn
-    // path — every block ✓, the lesson "complete", the flat bonus, the daily
-    // quest and an ActivityDay session — having answered nothing, which would
-    // put fabricated numbers in the leaderboard, the teacher roster and the
-    // TASK.md C1 metrics alike.
-    const answeredKeys = new Set(answered.map((a) => `${a.wordId}:${a.exercise}`));
-    const workedThrough = items.every((i) => answeredKeys.has(`${i.wordId}:${i.exercise}`));
-
-    if (session.completedAt) {
-      const user = await prisma.user.findUniqueOrThrow({
-        where: { id: userId },
-        include: { region: true, district: true, school: true },
-      });
-      res.json({
-        user: serializeUser(user),
-        xpGained: session.xpAwarded,
-        correctCount,
-        itemsTotal,
-        newWordsLearned,
-      });
-      return;
-    }
-
-    // Per-item XP is already derived from real graded answers, so it is 0 for
-    // an unworked session on its own. The flat bonuses below are the part that
-    // has to be gated explicitly.
-    let xpGain = answered.reduce((sum, a) => (a.correct ? sum + (XP_TABLE[a.exercise] ?? 0) : sum), 0);
-    if (session.type === 'lesson' && session.isPractice) {
-      xpGain = Math.round(xpGain / 2);
-    } else if (workedThrough && session.type === 'lesson' && session.block === 'write') {
-      // The completion bonus belongs to finishing the whole lesson row, not
-      // any single block — 'write' is the last block in BLOCK_ORDER, so
-      // completing it means the lesson is done. Earlier blocks (intro
-      // especially, which awards 0 XP per item) only earn their per-item XP.
-      xpGain += 20;
-    } else if (workedThrough && (session.type === 'review' || session.type === 'hard')) {
-      xpGain += 10;
-    }
-
-    // The intro block is a pure reading step (tap through 5 word cards) —
-    // counting it at the same rate as a real retrieval block would credit
-    // goal-minutes for near-zero effort. Scaled off `answered`, not `items`,
-    // so goal-minutes track work actually done rather than work merely
-    // scheduled.
-    const minutes =
-      answered.length === 0
-        ? 0
-        : session.type === 'lesson' && session.block === 'intro'
-          ? 1
-          : Math.min(Math.ceil(answered.length / 2), SESSION_MINUTES_CAP);
-    // `answered.length === 0` means not a single item was ever graded — a
-    // client could otherwise call session-start -> session-complete in a
-    // tight loop with an empty `answered` and, even though xpGain/minutes
-    // compute to 0 either way, still (a) trigger awardProgress's daily streak
-    // rollover for free and (b) stamp LearnSession.completedAt, which
-    // rosterQuery.ts reads directly as the teacher-facing "last activity"
-    // signal — fabricating both from zero real work. Gate on real answers,
-    // not `workedThrough`, so a legitimately abandoned-partway session still
-    // gets credit for what was actually answered.
-    const hasRealWork = answered.length > 0;
-
-    // Claim the session atomically before ANY side effect below. The
-    // `session.completedAt` check further up is a read-then-write and loses
-    // the same race /answer's atomic `answered` claim and quests.ts's
-    // conditional updateMany were both hardened against: two concurrent
-    // completes for one sessionId both see NULL there and would otherwise
-    // both award full XP (flat lesson bonus included), both upsert block
-    // progress, and both tick daily quest ①. Only the request that actually
-    // flips NULL -> now proceeds. `deleteMany` rather than `delete` on the
-    // no-work path for the same reason: a concurrent duplicate would
-    // otherwise hit P2025 on the already-deleted row and 500.
-    if (hasRealWork) {
-      const claimed = await prisma.learnSession.updateMany({
-        // Always closed, even when workedThrough is false — leaving it open
-        // would let /session-active resume a session the student has already
-        // left behind.
-        where: { id: sessionIdNum, completedAt: null },
-        data: { completedAt: new Date(), xpAwarded: xpGain },
-      });
-      if (claimed.count === 0) {
-        // Lost the race — report the winner's numbers, never a second award.
-        const [current, done] = await Promise.all([
-          prisma.user.findUniqueOrThrow({
-            where: { id: userId },
-            include: { region: true, district: true, school: true },
-          }),
-          prisma.learnSession.findUnique({ where: { id: sessionIdNum }, select: { xpAwarded: true } }),
-        ]);
-        res.json({
-          user: serializeUser(current),
-          xpGained: done?.xpAwarded ?? 0,
-          correctCount,
-          itemsTotal,
-          newWordsLearned,
-        });
-        return;
-      }
-    } else {
-      // No real answers — nothing to credit and nothing worth remembering as
-      // activity, so delete rather than stamp a fabricated completedAt.
-      // Deleting still frees /session-active to start a fresh session.
-      const removed = await prisma.learnSession.deleteMany({ where: { id: sessionIdNum, completedAt: null } });
-      if (removed.count === 0) {
-        const current = await prisma.user.findUniqueOrThrow({
-          where: { id: userId },
-          include: { region: true, district: true, school: true },
-        });
-        res.json({ user: serializeUser(current), xpGained: 0, correctCount, itemsTotal, newWordsLearned });
-        return;
-      }
-    }
-
-    if (workedThrough && session.type === 'lesson' && session.block && session.unitId != null && session.lessonIndex != null) {
-      await prisma.learnBlockProgress.upsert({
-        where: {
-          userId_unitId_lessonIndex_block: {
-            userId,
-            unitId: session.unitId,
-            lessonIndex: session.lessonIndex,
-            block: session.block,
-          },
-        },
-        create: { userId, unitId: session.unitId, lessonIndex: session.lessonIndex, block: session.block },
-        update: {},
-      });
-      // Daily quest ① (3 learn blocks) — every fresh block completion counts,
-      // practice replays included (a practice write-block is still real work).
-      await recordBlockCompleted(userId);
-    }
-
-    let user;
-    if (hasRealWork) {
-      user = await awardProgress(userId, { minutes, xpGain });
-    } else {
-      const current = await prisma.user.findUniqueOrThrow({
-        where: { id: userId },
-        include: { region: true, district: true, school: true },
-      });
-      user = serializeUser(current);
-    }
-
-    // Usage analytics (TASK.md C1) — a completed session is the one place we
-    // have a genuine session boundary; count it once here. An unworked
-    // session is not a session, or DAU and avg-session-duration would count
-    // it as one.
-    if (workedThrough) {
-      await recordActivity(userId, { sessionCount: 1 });
-    }
-
-    res.json({ user, xpGained: xpGain, correctCount, itemsTotal, newWordsLearned });
+    res.json({
+      user,
+      xpGained: settled.xpGained,
+      correctCount: settled.correctCount,
+      itemsTotal: settled.itemsTotal,
+      newWordsLearned: settled.newWordsLearned,
+    });
   } catch (err) {
     next(err);
   }

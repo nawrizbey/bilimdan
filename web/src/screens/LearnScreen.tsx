@@ -29,12 +29,18 @@ const BLOCK_LABEL_KEY: Record<BlockKey, string> = {
 };
 
 /** A lesson row is only reachable at all if its unit isn't locked and every
- * earlier lesson in the unit is complete — mirrors the server's
- * `isLessonStartable` (see server/src/lib/learnQueue.ts). Individual block
+ * earlier lesson in the unit is complete — or if the student has already been
+ * in this one, which a later change to an earlier lesson's word list must not
+ * revoke. Mirrors the server's `isLessonStartable` (see
+ * server/src/lib/learnQueue.ts) clause for clause; the server is what actually
+ * enforces it, this only decides what the row looks like. Individual block
  * lock/unlock *within* a reachable row comes straight from `block.locked`. */
 function isLessonReachable(unit: LearnUnitStatus, lessonIndex: number): boolean {
   if (unit.locked) return false;
+  const lesson = unit.lessons[lessonIndex];
+  if (!lesson) return false;
   if (lessonIndex === 0) return true;
+  if (lesson.started) return true;
   return unit.lessons[lessonIndex - 1].complete;
 }
 

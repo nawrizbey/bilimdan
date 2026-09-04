@@ -124,6 +124,11 @@ export interface LearnLessonStatus {
    * server/src/lib/learnQueue.ts. */
   knownCount: number;
   complete: boolean;
+  /** The student has already opened this lesson. Kept separate from
+   * `complete` because it is what keeps the lesson reachable after its own
+   * word list has changed — see `isLessonReachable` and the server's
+   * `isLessonStartable`. */
+  started: boolean;
   blocks: LearnBlockStatus[];
 }
 
