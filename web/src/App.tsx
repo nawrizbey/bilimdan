@@ -36,7 +36,15 @@ function App() {
   const loadSession = useAppStore((s) => s.loadSession);
 
   useEffect(() => {
-    loadSession();
+    void loadSession();
+    // A cold start with no signal leaves authStatus 'offline' with the token
+    // intact (see the store's loadSession). Retry the moment the browser says
+    // connectivity is back, rather than leaving a child to find a button.
+    function handleOnline() {
+      if (useAppStore.getState().authStatus === 'offline') void useAppStore.getState().loadSession();
+    }
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
   }, [loadSession]);
 
   return (

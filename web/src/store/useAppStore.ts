@@ -49,7 +49,10 @@ interface SettingsToggles {
   notify: boolean;
 }
 
-type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
+/** `offline` is deliberately distinct from `unauthenticated`: the token is
+ * still believed good, we just could not reach the server to confirm it. Only
+ * the server saying 401 may take a student's session away — see `loadSession`. */
+type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated' | 'offline';
 
 /** The unit Learn/Dashboard should point a student at: the first not-yet-complete
  * unit that actually has words, falling back to the first playable unit if every
@@ -359,9 +362,22 @@ export const useAppStore = create<AppState>((set, get) => {
     try {
       const { user } = await api.get<{ user: ApiUser }>('/api/auth/me');
       set({ ...userToFields(user), authStatus: 'authenticated' });
-    } catch {
-      setToken(null);
-      set({ authStatus: 'unauthenticated' });
+    } catch (err) {
+      // Only a 401 means the token is actually no good. A bare catch here used
+      // to treat a dropped connection and a 502 the same way and clear it —
+      // which on the target device (a cheap phone on rural mobile data) meant
+      // opening the app with no signal logged the child out of a session they
+      // could not restore until signal came back, on a device that was
+      // otherwise perfectly able to run an offline lesson. It also stranded
+      // the offline answer queue: replay without a token 401s, the entries
+      // wait for a login, and by then their session is closed and the work is
+      // dropped. So: keep the token, say `offline`, and retry.
+      if (err instanceof ApiError && err.status === 401) {
+        setToken(null);
+        set({ authStatus: 'unauthenticated' });
+        return;
+      }
+      set({ authStatus: 'offline' });
     }
   },
 
