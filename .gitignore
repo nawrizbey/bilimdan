@@ -19,6 +19,7 @@ server/.env
 
 # Local working folders and the status note — not part of the product.
 HOLAT.md
+KOD-TEKSHIRUV-*.md
 ariza/
 video/
 words-for-images/
